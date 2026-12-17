@@ -1,0 +1,96 @@
+{% extends "admin/base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block admin_content %}
+{% set is_new = not article.id %}
+{% set form_action = "/admin/articles/" ~ article.id ~ "/edit" if article.id else "/admin/articles/new" %}
+
+<header class="admin-head">
+  <h1>{{ "مطلب جدید" if is_new else "ویرایش مطلب" }}</h1>
+  <a class="btn btn--light btn--sm" href="/admin/articles">{{ icon("arrow-right") }}<span>بازگشت به فهرست مطالب</span></a>
+</header>
+
+{% if saved %}
+<div class="alert alert--success" role="status">
+  {{ icon("check") }}<span>مطلب با موفقیت ذخیره شد.</span>
+</div>
+{% endif %}
+
+<section class="panel">
+  <h2 class="panel__title">{{ icon("file-text") }}<span>{{ "ایجاد مطلب" if is_new else "مشخصات مطلب" }}</span></h2>
+
+  <form method="post" action="{{ form_action }}" class="form-grid">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+    <div class="field">
+      <label for="article-title">عنوان مطلب</label>
+      <input id="article-title" name="title" type="text" value="{{ article.title or '' }}" required>
+    </div>
+
+    <div class="field">
+      <label for="article-slug">نامک (اسلاگ)</label>
+      <input id="article-slug" name="slug" type="text" dir="ltr" value="{{ article.slug or '' }}">
+      <span class="field__hint">در صورت خالی بودن، از عنوان ساخته می‌شود. فقط از حروف انگلیسی، عدد و خط تیره استفاده کنید.</span>
+    </div>
+
+    <div class="field">
+      <label for="article-kind">نوع مطلب</label>
+      <select id="article-kind" name="kind">
+        <option value="blog" {% if article.kind == "blog" %}selected{% endif %}>وبلاگ</option>
+        <option value="guide" {% if article.kind == "guide" %}selected{% endif %}>راهنمای خرید</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="article-reading-time">زمان مطالعه (دقیقه)</label>
+      <input id="article-reading-time" name="reading_time" type="number" min="0" value="{{ article.reading_time }}">
+    </div>
+
+    <div class="field">
+      <label for="article-sort-order">ترتیب نمایش</label>
+      <input id="article-sort-order" name="sort_order" type="number" value="{{ article.sort_order }}">
+      <span class="field__hint">مطالب با عدد کوچک‌تر بالاتر نمایش داده می‌شوند.</span>
+    </div>
+
+    <div class="field">
+      <label for="article-cover">آدرس تصویر جلد</label>
+      <input id="article-cover" name="cover" type="text" dir="ltr" value="{{ article.cover or '' }}">
+      <span class="field__hint">آدرس کامل تصویر (اختیاری).</span>
+    </div>
+
+    <div class="field field--full">
+      <label class="switch">
+        <input type="checkbox" name="is_published" value="1" {% if article.is_published %}checked{% endif %}>
+        <span>انتشار مطلب</span>
+      </label>
+      <span class="field__hint">مطالب منتشرنشده به‌عنوان پیش‌نویس ذخیره می‌شوند و در سایت دیده نمی‌شوند.</span>
+    </div>
+
+    <div class="field field--full">
+      <label for="article-excerpt">خلاصه مطلب</label>
+      <textarea id="article-excerpt" name="excerpt" rows="2" style="min-height:70px">{{ article.excerpt or '' }}</textarea>
+      <span class="field__hint">در فهرست مطالب و کارت مطلب نمایش داده می‌شود.</span>
+    </div>
+
+    <div class="field field--full">
+      <label for="article-body">متن کامل مطلب</label>
+      <textarea id="article-body" name="body" rows="14" style="min-height:260px">{{ article.body or '' }}</textarea>
+      <span class="field__hint">هر خط خالی، یک پاراگراف جدید را شروع می‌کند؛ برای جدا کردن پاراگراف‌ها دو بار Enter بزنید.</span>
+    </div>
+
+    <div class="field field--full">
+      <button class="btn btn--primary" type="submit">ذخیره مطلب</button>
+    </div>
+  </form>
+</section>
+
+{% if article.id %}
+<section class="panel">
+  <h2 class="panel__title">{{ icon("trash") }}<span>حذف مطلب</span></h2>
+  <form method="post" action="/admin/articles/{{ article.id }}/delete" onsubmit="return confirm('این مطلب حذف شود؟ این عمل قابل بازگشت نیست.')">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button type="submit" class="btn btn--outline">{{ icon("trash") }}<span>حذف این مطلب</span></button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

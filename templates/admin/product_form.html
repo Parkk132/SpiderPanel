@@ -1,0 +1,157 @@
+{% extends "admin/base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block admin_content %}
+<header class="admin-head">
+  <div>
+    <h1>{% if product.id %}ویرایش محصول{% else %}افزودن محصول{% endif %}</h1>
+  </div>
+  <a class="btn btn--light btn--sm" href="/admin/products">{{ icon("arrow-right") }}بازگشت به فهرست محصولات</a>
+</header>
+
+{% if saved %}
+<div class="alert alert--success">{{ icon("check") }}ذخیره شد</div>
+{% endif %}
+
+<form method="post" action="{% if product.id %}/admin/products/{{ product.id }}/edit{% else %}/admin/products/new{% endif %}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+  <section class="panel">
+    <h2 class="panel__title">{{ icon("package") }}اطلاعات اصلی محصول</h2>
+    <div class="form-grid">
+      <div class="field">
+        <label for="name">نام محصول</label>
+        <input type="text" id="name" name="name" value="{{ product.name }}" required>
+      </div>
+      <div class="field">
+        <label for="slug">نامک (اسلاگ)</label>
+        <input type="text" id="slug" name="slug" value="{{ product.slug }}" dir="ltr">
+        <span class="field__hint">در صورت خالی بودن، از نام محصول ساخته می‌شود.</span>
+      </div>
+      <div class="field">
+        <label for="brand">برند</label>
+        <input type="text" id="brand" name="brand" value="{{ product.brand }}">
+      </div>
+      <div class="field">
+        <label for="category_slug">دسته‌بندی</label>
+        <select id="category_slug" name="category_slug">
+          <option value="">— انتخاب دسته‌بندی —</option>
+          {% for c in categories %}
+          <option value="{{ c.slug }}" {% if c.slug == product.category_slug %}selected{% endif %}>{{ c.title }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="generation">نسل شبکه</label>
+        <select id="generation" name="generation">
+          <option value="" {% if not product.generation %}selected{% endif %}>— بدون انتخاب —</option>
+          <option value="5g" {% if product.generation == "5g" %}selected{% endif %}>5G</option>
+          <option value="4g" {% if product.generation == "4g" %}selected{% endif %}>4G</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="price">قیمت (تومان)</label>
+        <input type="number" id="price" name="price" min="0" value="{{ product.price or '' }}">
+      </div>
+      <div class="field">
+        <label for="old_price">قیمت پیش از تخفیف (تومان)</label>
+        <input type="number" id="old_price" name="old_price" min="0" value="{{ product.old_price or '' }}">
+      </div>
+      <div class="field">
+        <label for="stock">موجودی</label>
+        <select id="stock" name="stock">
+          <option value="ask" {% if product.stock == "ask" %}selected{% endif %}>استعلام موجودی</option>
+          <option value="in_stock" {% if product.stock == "in_stock" %}selected{% endif %}>موجود در انبار</option>
+          <option value="out_of_stock" {% if product.stock == "out_of_stock" %}selected{% endif %}>ناموجود</option>
+          <option value="preorder" {% if product.stock == "preorder" %}selected{% endif %}>پیش‌خرید</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="badge">برچسب محصول</label>
+        <input type="text" id="badge" name="badge" value="{{ product.badge }}">
+      </div>
+      <div class="field">
+        <label for="sort_order">ترتیب نمایش</label>
+        <input type="number" id="sort_order" name="sort_order" min="0" value="{{ product.sort_order or 0 }}">
+      </div>
+      <div class="field">
+        <span class="field__hint" style="margin-top:8px">تنظیمات نمایش</span>
+        <label class="switch" for="is_featured">
+          <input type="checkbox" id="is_featured" name="is_featured" value="1" {% if product.is_featured %}checked{% endif %}>
+          محصول ویژه
+        </label>
+        <label class="switch" for="is_active">
+          <input type="checkbox" id="is_active" name="is_active" value="1" {% if product.is_active %}checked{% endif %}>
+          نمایش در فروشگاه (فعال)
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 class="panel__title">{{ icon("file-text") }}توضیحات</h2>
+    <div class="form-grid">
+      <div class="field field--full">
+        <label for="short_description">توضیح کوتاه</label>
+        <textarea id="short_description" name="short_description">{{ product.short_description }}</textarea>
+      </div>
+      <div class="field field--full">
+        <label for="description">توضیح کامل</label>
+        <textarea id="description" name="description">{{ product.description }}</textarea>
+      </div>
+      <div class="field">
+        <label for="warranty">گارانتی</label>
+        <input type="text" id="warranty" name="warranty" value="{{ product.warranty }}">
+      </div>
+      <div class="field">
+        <label for="shipping_info">اطلاعات ارسال</label>
+        <input type="text" id="shipping_info" name="shipping_info" value="{{ product.shipping_info }}">
+      </div>
+      <div class="field field--full">
+        <label for="compatibility">سازگاری</label>
+        <textarea id="compatibility" name="compatibility">{{ product.compatibility }}</textarea>
+      </div>
+      <div class="field field--full">
+        <label for="images">آدرس تصاویر</label>
+        <textarea id="images" name="images" dir="ltr">{{ product.images|join("
+") }}</textarea>
+        <span class="field__hint">هر خط، یک آدرس تصویر (URL).</span>
+      </div>
+      <div class="field field--full">
+        <label for="advantages">مزایای محصول</label>
+        <textarea id="advantages" name="advantages">{{ product.advantages|join("
+") }}</textarea>
+        <span class="field__hint">هر خط، یک مزیت.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 class="panel__title">{{ icon("cpu") }}مشخصات فنی</h2>
+    <div class="form-grid">
+      {% for key, label in spec_fields %}
+      <div class="field">
+        <label for="spec_{{ key }}">{{ label }}</label>
+        <input type="text" id="spec_{{ key }}" name="spec_{{ key }}" value="{{ product.specs.get(key, '') }}">
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <div class="panel" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+    <button type="submit" class="btn btn--primary">{{ icon("check") }}ذخیره محصول</button>
+    <a class="btn btn--light" href="/admin/products">انصراف</a>
+  </div>
+</form>
+
+{% if product.id %}
+<form method="post" action="/admin/products/{{ product.id }}/delete" onsubmit="return confirm('این محصول برای همیشه حذف می‌شود. مطمئن هستید؟')">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <div class="panel" style="border-color:#f6cccc">
+    <h2 class="panel__title" style="color:#a52c2c">{{ icon("trash") }}حذف محصول</h2>
+    <p style="margin-bottom:14px;color:var(--muted);font-size:.875rem">با حذف محصول، امکان بازگشت آن وجود ندارد.</p>
+    <button type="submit" class="btn btn--outline btn--sm" style="color:#a52c2c;border-color:#f6cccc">{{ icon("trash") }}حذف محصول</button>
+  </div>
+</form>
+{% endif %}
+{% endblock %}

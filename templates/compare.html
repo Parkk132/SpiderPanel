@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">خانه</a>
+      <span class="breadcrumb__sep">/</span>
+      <a href="/shop">فروشگاه</a>
+      <span class="breadcrumb__sep">/</span>
+      <span>مقایسه محصولات</span>
+    </nav>
+    <h1 class="page-title">مقایسه محصولات</h1>
+    <p class="page-sub">مشخصات تأییدشده مدل‌های منتخب را کنار هم ببینید. مشخصه‌هایی که هنوز توسط تیم فنی ما تأیید نشده‌اند، به‌جای حدس زدن، با عبارت «اطلاعات تکمیلی به‌زودی» نمایش داده می‌شوند.</p>
+  </div>
+</section>
+
+<div class="container" style="padding-bottom:40px">
+
+  {% if products %}
+  <div class="compare-panel">
+    <div class="compare-scroll">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th scope="col">مشخصه</th>
+            {% for p in products %}
+            <th scope="col">
+              <a class="compare-head" href="/product/{{ p.slug }}">
+                <img src="{{ p.image }}" alt="{{ p.name }}" loading="lazy" width="92" height="92">
+                <span class="compare-head__name">{{ p.name }}</span>
+              </a>
+            </th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for key, label in compare_fields %}
+          <tr>
+            <th scope="row">{{ label }}</th>
+            {% for p in products %}
+            {% set value = p.specs.get(key) %}
+            <td>{% if value %}{{ value }}{% else %}<em class="unknown">{{ UNKNOWN_SPEC }}</em>{% endif %}</td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+          <tr>
+            <th scope="row">قیمت</th>
+            {% for p in products %}
+            <td>
+              <strong>{{ p.price | money }}</strong> <span>تومان</span>
+              {% if p.discount_percent %}<span class="price-old">{{ p.old_price | money }}</span>{% endif %}
+            </td>
+            {% endfor %}
+          </tr>
+          <tr>
+            <th scope="row">موجودی</th>
+            {% for p in products %}
+            <td><span class="stock stock--{{ p.stock }}">{{ p.stock_label }}</span></td>
+            {% endfor %}
+          </tr>
+          <tr>
+            <th scope="row">جزئیات</th>
+            {% for p in products %}
+            <td><a class="btn btn--light btn--sm" href="/product/{{ p.slug }}">مشاهده محصول</a></td>
+            {% endfor %}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <span class="empty-state__icon">{{ icon("compare") }}</span>
+    <h3>محصولی برای مقایسه انتخاب نشده است</h3>
+    <p>از فهرست زیر حداکثر ۳ محصول را انتخاب کنید تا مشخصات آن‌ها را کنار هم ببینید.</p>
+  </div>
+  {% endif %}
+
+  <div class="panel">
+    <h2 class="panel__title">{{ icon("compare") }}انتخاب محصولات برای مقایسه</h2>
+    <p class="page-sub" style="margin-bottom:18px">حداکثر ۳ محصول را از فهرست زیر انتخاب کنید و دکمه «مقایسه» را بزنید.</p>
+    <form action="/compare" method="get" data-compare-form>
+      <div class="radio-list">
+        {% for item in all_products %}
+        <label class="radio-card">
+          <input type="checkbox" name="pick" value="{{ item.slug }}">
+          <span>
+            <strong>{{ item.name }}</strong>
+            <span>{{ item.brand }}{% if item.brand %} — {% endif %}{{ item.price | money }} تومان</span>
+          </span>
+        </label>
+        {% endfor %}
+      </div>
+      <p class="form-note" data-compare-note>مشخصه‌هایی که توسط تیم فنی ما تأیید نشده باشند، در جدول با عبارت «اطلاعات تکمیلی به‌زودی» مشخص می‌شوند.</p>
+      <button class="btn btn--primary" type="submit">{{ icon("compare") }}<span>مقایسه</span></button>
+    </form>
+  </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function () {
+    var form = document.querySelector("[data-compare-form]");
+    if (!form) return;
+    var note = form.querySelector("[data-compare-note]");
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var picks = [].slice.call(form.querySelectorAll('input[name="pick"]:checked'))
+        .map(function (input) { return input.value; })
+        .slice(0, 3);
+      if (!picks.length) {
+        if (note) { note.className = "form-note is-error"; note.textContent = "حداقل یک محصول را انتخاب کنید."; }
+        return;
+      }
+      window.location.href = "/compare?ids=" + encodeURIComponent(picks.join(","));
+    });
+  })();
+</script>
+{% endblock %}

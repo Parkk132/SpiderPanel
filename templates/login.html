@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block content %}
+<div class="container">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <h1 class="auth-card__title">ورود به حساب کاربری</h1>
+      <p class="auth-card__sub">برای پیگیری سفارش‌ها و مدیریت خرید وارد شوید.</p>
+
+      {% if error %}
+      <div class="alert alert--error" role="alert">
+        {{ icon("alert") }}<span>ایمیل یا رمز عبور درست نیست.</span>
+      </div>
+      {% endif %}
+
+      <form method="post" action="/login">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="next" value="{{ next_url }}">
+
+        <div class="field">
+          <label for="login-email">ایمیل</label>
+          <input id="login-email" name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" required>
+        </div>
+
+        <div class="field">
+          <label for="login-password">رمز عبور</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+
+        <div class="field">
+          <button class="btn btn--primary btn--block" type="submit">ورود</button>
+        </div>
+      </form>
+
+      <p class="auth-foot">حساب کاربری ندارید؟ <a href="/register">ثبت‌نام کنید</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

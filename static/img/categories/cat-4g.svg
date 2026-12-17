@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" role="img" aria-label="مودم‌های 4G">
+  <defs>
+    <linearGradient id="c4bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3f8ff"/>
+      <stop offset="1" stop-color="#dceafd"/>
+    </linearGradient>
+    <linearGradient id="c4txt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#42B7FF"/>
+      <stop offset="1" stop-color="#1061D1"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="340" rx="30" fill="url(#c4bg)"/>
+  <g fill="none" stroke="#1677FF" stroke-width="3" opacity="0.28">
+    <circle cx="86" cy="70" r="44"/>
+    <circle cx="86" cy="70" r="74"/>
+  </g>
+  <g fill="none" stroke="#42B7FF" stroke-width="7" stroke-linecap="round" opacity="0.55">
+    <path d="M64 196a58 58 0 0 1 0 80"/>
+    <path d="M40 176a88 88 0 0 1 0 120"/>
+  </g>
+  <text x="256" y="228" text-anchor="middle" font-family="Vazirmatn, system-ui, sans-serif" font-size="150" font-weight="800" fill="url(#c4txt)" letter-spacing="-6">4G</text>
+</svg>

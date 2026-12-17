@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">خانه</a>
+      <span class="breadcrumb__sep">/</span>
+      <span>سفارش {{ order.code }}</span>
+    </nav>
+
+    <h1 class="page-title">سفارش شما ثبت شد</h1>
+
+    <div class="alert alert--success">
+      {{ icon("check") }}
+      <span>سفارش شما با موفقیت ثبت شد. کد سفارش را برای پیگیری نگه دارید؛ همکاران ما برای هماهنگی پرداخت و ارسال با شما تماس می‌گیرند.</span>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+
+  <div class="order-row">
+    <div>
+      <span class="order-row__meta">کد سفارش</span>
+      <p class="order-row__code">{{ order.code }}</p>
+    </div>
+    <span class="status-pill status-pill--{{ order.status }}">{{ order.status | order_status_label }}</span>
+  </div>
+
+  <div class="panel">
+    <h2 class="panel__title">{{ icon("package") }}اقلام سفارش</h2>
+    <table class="spec-table">
+      <tbody>
+        {% for item in order['items'] %}
+        <tr>
+          <th scope="row">
+            <a href="/product/{{ item.slug }}">
+              <img src="{{ item.image }}" alt="{{ item.name }}" loading="lazy" width="72" height="72">
+              {{ item.name }}
+            </a>
+          </th>
+          <td>{{ item.quantity | fa }} عدد</td>
+          <td><strong>{{ item.price * item.quantity | money }}</strong> تومان</td>
+        </tr>
+        {% endfor %}
+        <tr>
+          <th scope="row">جمع کالاها</th>
+          <td colspan="2">{{ order.subtotal | money }} تومان</td>
+        </tr>
+        {% if order.discount %}
+        <tr>
+          <th scope="row">تخفیف{% if order.coupon_code %} (کد: {{ order.coupon_code }}){% endif %}</th>
+          <td colspan="2">{{ order.discount | money }} تومان</td>
+        </tr>
+        {% endif %}
+        <tr>
+          <th scope="row">هزینه ارسال</th>
+          <td colspan="2">{% if order.shipping_cost %}{{ order.shipping_cost | money }} تومان{% else %}پس از تأیید سفارش{% endif %}</td>
+        </tr>
+        <tr>
+          <th scope="row">مبلغ نهایی</th>
+          <td colspan="2"><strong>{{ order.total | money }}</strong> تومان</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2 class="panel__title">{{ icon("map-pin") }}اطلاعات تحویل</h2>
+    <table class="spec-table">
+      <tbody>
+        <tr>
+          <th scope="row">گیرنده</th>
+          <td>{{ order.full_name }}</td>
+        </tr>
+        <tr>
+          <th scope="row">شماره تماس</th>
+          <td>{{ order.phone | fa }}</td>
+        </tr>
+        {% if order.email %}
+        <tr>
+          <th scope="row">ایمیل</th>
+          <td>{{ order.email }}</td>
+        </tr>
+        {% endif %}
+        {% if order.province or order.city %}
+        <tr>
+          <th scope="row">استان و شهر</th>
+          <td>{{ order.province }}{% if order.province and order.city %}، {% endif %}{{ order.city }}</td>
+        </tr>
+        {% endif %}
+        <tr>
+          <th scope="row">نشانی</th>
+          <td>{{ order.address }}</td>
+        </tr>
+        {% if order.postal_code %}
+        <tr>
+          <th scope="row">کد پستی</th>
+          <td>{{ order.postal_code | fa }}</td>
+        </tr>
+        {% endif %}
+        {% if order.note %}
+        <tr>
+          <th scope="row">یادداشت سفارش</th>
+          <td>{{ order.note }}</td>
+        </tr>
+        {% endif %}
+        <tr>
+          <th scope="row">روش پرداخت</th>
+          <td>{{ payment_methods.get(order.payment_method, order.payment_method) }}</td>
+        </tr>
+        <tr>
+          <th scope="row">تاریخ ثبت</th>
+          <td>{{ order.created_at | jlong }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="/track?code={{ order.code }}">پیگیری سفارش</a>
+      <a class="btn btn--light" href="/shop">ادامه خرید</a>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

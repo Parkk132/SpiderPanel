@@ -13,7 +13,7 @@ from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 
 from kangan import content, repo
-from kangan.app import build_context, templates
+from kangan.web import build_context, templates
 from kangan.csrf import verify_csrf
 from kangan.db import execute
 from kangan.formatting import ORDER_STATUS_LABELS, digits_to_ascii, money

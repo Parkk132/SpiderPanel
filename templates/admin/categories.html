@@ -1,0 +1,86 @@
+{% extends "admin/base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block admin_content %}
+<header class="admin-head">
+  <div>
+    <h1>دسته‌بندی‌ها</h1>
+  </div>
+</header>
+
+<div class="panel">
+  <h2 class="panel__title">{{ icon("plus") }}افزودن دسته‌بندی جدید</h2>
+  <form method="post" action="/admin/categories/new" class="inline-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="field">
+      <label for="title">عنوان</label>
+      <input type="text" id="title" name="title" required>
+    </div>
+    <div class="field">
+      <label for="slug">نامک (اسلاگ)</label>
+      <input type="text" id="slug" name="slug" dir="ltr">
+    </div>
+    <div class="field">
+      <label for="description">توضیح</label>
+      <input type="text" id="description" name="description">
+    </div>
+    <div class="field">
+      <label for="image">آدرس تصویر</label>
+      <input type="text" id="image" name="image" dir="ltr">
+    </div>
+    <div class="field">
+      <label for="sort_order">ترتیب نمایش</label>
+      <input type="number" id="sort_order" name="sort_order" min="0" value="0">
+    </div>
+    <button type="submit" class="btn btn--primary btn--sm">افزودن</button>
+  </form>
+</div>
+
+{% if categories %}
+<div class="panel">
+  <div class="table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>تصویر</th>
+          <th>نامک</th>
+          <th>عنوان</th>
+          <th>توضیح</th>
+          <th>ترتیب نمایش</th>
+          <th>عملیات</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in categories %}
+        <tr>
+          <td>
+            {% if c.image %}
+            <img src="{{ c.image }}" alt="" width="52" height="52" style="object-fit:cover;border-radius:8px;background:#f7fbff">
+            {% else %}
+            <span style="display:inline-grid;place-items:center;width:52px;height:52px;border-radius:8px;background:var(--ice);color:var(--blue-strong)">{{ icon("layers") }}</span>
+            {% endif %}
+          </td>
+          <td dir="ltr">{{ c.slug }}</td>
+          <td><strong>{{ c.title }}</strong></td>
+          <td>{% if c.description %}{{ c.description }}{% else %}—{% endif %}</td>
+          <td>{{ c.sort_order }}</td>
+          <td class="actions">
+            <form method="post" action="/admin/categories/{{ c.id }}/delete" onsubmit="return confirm('این دسته‌بندی حذف می‌شود. مطمئن هستید؟')">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <button type="submit" class="btn btn--outline btn--sm">{{ icon("trash") }}حذف</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="empty-state">
+  <div class="empty-state__icon">{{ icon("layers") }}</div>
+  <h3>دسته‌بندی‌ای ثبت نشده است</h3>
+  <p>با فرم بالا نخستین دسته‌بندی فروشگاه را اضافه کنید.</p>
+</div>
+{% endif %}
+{% endblock %}

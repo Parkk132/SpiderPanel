@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block content %}
+<div class="container">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <h1 class="auth-card__title">ورود به پنل مدیریت</h1>
+      <p class="auth-card__sub">دسترسی مخصوص مدیران کنگان مودم</p>
+
+      {% if error %}
+      <div class="alert alert--error" role="alert">
+        {{ icon("alert") }}<span>ایمیل یا رمز عبور مدیر درست نیست. دوباره تلاش کنید.</span>
+      </div>
+      {% endif %}
+
+      <form method="post" action="/admin/login">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <div class="field">
+          <label for="admin-email">ایمیل مدیر</label>
+          <input id="admin-email" name="email" type="email" dir="ltr" inputmode="email" autocomplete="username" required>
+        </div>
+
+        <div class="field">
+          <label for="admin-password">رمز عبور</label>
+          <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+
+        <div class="field">
+          <button class="btn btn--primary btn--block" type="submit">
+            {{ icon("lock") }}<span>ورود به پنل</span>
+          </button>
+        </div>
+      </form>
+
+      <p class="auth-foot"><a href="/">بازگشت به فروشگاه</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

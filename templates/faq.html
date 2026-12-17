@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block content %}
+
+{# =========================================================== PAGE HERO #}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">خانه</a>
+      <span class="breadcrumb__sep">/</span>
+      <span aria-current="page">سوالات متداول</span>
+    </nav>
+    <h1 class="page-title">سوالات متداول</h1>
+    <p class="page-sub">پاسخ کوتاه به پرسش‌های پرتکرار درباره مودم‌های سیم‌کارتی، سازگاری سیم‌کارت و روند ثبت سفارش.</p>
+  </div>
+</section>
+
+{# ================================================================ FAQ #}
+<section class="section section--tight">
+  <div class="container">
+    {% if faqs %}
+    <div class="faq-list">
+      {% for question, answer in faqs %}
+      <div class="faq-item{% if loop.first %} is-open{% endif %}">
+        <button class="faq-q" type="button" aria-expanded="{{ 'true' if loop.first else 'false' }}">
+          <span>{{ question }}</span>
+          <span class="faq-q__icon">{{ icon("plus") }}</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a__inner">
+            <p>{{ answer }}</p>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <span class="empty-state__icon">{{ icon("lifebuoy") }}</span>
+      <h3>هنوز پرسشی ثبت نشده است</h3>
+      <p>برای دریافت پاسخ سریع‌تر می‌توانید با پشتیبانی تماس بگیرید یا از فرم تماس با ما پیام بفرستید.</p>
+      <a class="btn btn--primary" href="/contact">تماس با ما</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{# ============================================================ SUPPORT #}
+<section class="section section--tight">
+  <div class="container">
+    <div class="support">
+      <div class="support__inner">
+        <div>
+          <h2 class="support__title">پاسخ سوال خود را پیدا نکردید؟</h2>
+          <p class="support__desc">با پشتیبانی کنگان مودم تماس بگیرید یا پیام خود را از طریق فرم تماس ثبت کنید تا بررسی کنیم.</p>
+          {% if support_phone_raw %}
+          <a class="support__phone" href="tel:{{ support_phone_raw }}">{{ icon("phone") }}<span>{{ support_phone_display }}</span></a>
+          {% endif %}
+          <div class="support__actions">
+            {% if whatsapp_link %}
+            <a class="btn btn--light" href="{{ whatsapp_link }}" target="_blank" rel="noopener">{{ icon("whatsapp") }}<span>گفتگو در واتساپ</span></a>
+            {% endif %}
+            <a class="btn btn--ghost" href="/contact">{{ icon("mail") }}<span>ارسال پیام</span></a>
+          </div>
+        </div>
+        <div class="support-card">
+          <h3 class="support-card__title">پیش از تماس این موارد را آماده کنید</h3>
+          <p class="support-card__text">این اطلاعات به ما کمک می‌کند پرسش شما را دقیق‌تر و سریع‌تر بررسی کنیم.</p>
+          <div class="support-card__list">
+            <span class="support-card__item">{{ icon("check") }}<span>نام و مدل مودمی که درباره آن سوال دارید</span></span>
+            <span class="support-card__item">{{ icon("check") }}<span>اپراتور و نوع سیم‌کارت شما</span></span>
+            <span class="support-card__item">{{ icon("check") }}<span>محل استفاده و شرایط پوشش شبکه</span></span>
+            <span class="support-card__item">{{ icon("check") }}<span>کد پیگیری سفارش، در صورت داشتن سفارش ثبت‌شده</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

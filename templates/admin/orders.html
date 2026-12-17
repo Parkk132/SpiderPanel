@@ -1,0 +1,62 @@
+{% extends "admin/base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block admin_content %}
+
+<header class="admin-head">
+  <h1>سفارش‌ها</h1>
+  <nav class="chips" aria-label="فیلتر بر اساس وضعیت سفارش">
+    <a class="chip{% if not active_status %} is-active{% endif %}" href="/admin/orders">همه</a>
+    {% for key, label in statuses.items() %}
+    <a class="chip{% if active_status == key %} is-active{% endif %}" href="/admin/orders?status={{ key }}">{{ label }}</a>
+    {% endfor %}
+  </nav>
+</header>
+
+{% if orders %}
+<div class="panel">
+  <div class="table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th scope="col">کد سفارش</th>
+          <th scope="col">مشتری</th>
+          <th scope="col">تاریخ ثبت</th>
+          <th scope="col">تعداد اقلام</th>
+          <th scope="col">مبلغ کل</th>
+          <th scope="col">وضعیت</th>
+          <th scope="col"><span class="sr-only">عملیات</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for o in orders %}
+        <tr>
+          <td><span class="order-row__code">{{ o.code }}</span></td>
+          <td>
+            <strong>{{ o.full_name }}</strong><br>
+            <span class="order-row__meta">{{ o.phone | fa }}</span>
+          </td>
+          <td>{{ o.created_at | jlong }}</td>
+          <td>{{ o.item_count | fa }}</td>
+          <td>{{ o.total | money }} تومان</td>
+          <td>
+            <span class="status-pill status-pill--{{ o.status }}">{{ o.status | order_status_label }}</span>
+          </td>
+          <td>
+            <a class="btn btn--sm btn--outline" href="/admin/orders/{{ o.id }}">جزئیات</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="empty-state">
+  <span class="empty-state__icon">{{ icon("cart") }}</span>
+  <h3>سفارشی یافت نشد</h3>
+  <p>هنوز سفارشی با این وضعیت ثبت نشده است.</p>
+</div>
+{% endif %}
+
+{% endblock %}

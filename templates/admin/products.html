@@ -1,0 +1,84 @@
+{% extends "admin/base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block admin_content %}
+<header class="admin-head">
+  <div>
+    <h1>محصولات</h1>
+    <p>در مجموع {{ products|length }} محصول ثبت شده است.</p>
+  </div>
+  <a class="btn btn--primary" href="/admin/products/new">{{ icon("plus") }}افزودن محصول</a>
+</header>
+
+{% if saved %}
+<div class="alert alert--success">{{ icon("check") }}محصول با موفقیت ذخیره شد.</div>
+{% endif %}
+
+{% if products %}
+<div class="panel">
+  <div class="table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>تصویر</th>
+          <th>نام محصول</th>
+          <th>دسته‌بندی</th>
+          <th>نسل شبکه</th>
+          <th>قیمت</th>
+          <th>موجودی</th>
+          <th>ویژه</th>
+          <th>وضعیت</th>
+          <th>عملیات</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in products %}
+        <tr>
+          <td>
+            {% if p.image %}
+            <img src="{{ p.image }}" alt="" width="52" height="52" style="object-fit:contain;border-radius:8px;background:#f7fbff">
+            {% else %}
+            <span style="display:inline-grid;place-items:center;width:52px;height:52px;border-radius:8px;background:var(--ice);color:var(--blue-strong)">{{ icon("package") }}</span>
+            {% endif %}
+          </td>
+          <td>
+            <strong>{{ p.name }}</strong>
+            {% if p.brand %}<br><small style="color:var(--muted)">{{ p.brand }}</small>{% endif %}
+          </td>
+          <td>
+            {% set cat = categories|selectattr("slug", "equalto", p.category_slug)|list|first %}
+            {% if cat %}{{ cat.title }}{% elif p.category_slug %}{{ p.category_slug }}{% else %}—{% endif %}
+          </td>
+          <td>{% if p.generation %}{{ p.generation|upper }}{% else %}—{% endif %}</td>
+          <td>{{ p.price|money }} تومان</td>
+          <td><span class="stock stock--{{ p.stock }}">{{ p.stock_label }}</span></td>
+          <td>{% if p.is_featured %}{{ icon("star") }}{% else %}—{% endif %}</td>
+          <td>
+            {% if p.is_active %}
+            <span class="status-pill status-pill--confirmed">فعال</span>
+            {% else %}
+            <span class="status-pill status-pill--cancelled">غیرفعال</span>
+            {% endif %}
+          </td>
+          <td class="actions">
+            <a class="btn btn--light btn--sm" href="/admin/products/{{ p.id }}/edit">{{ icon("edit") }}ویرایش</a>
+            <form method="post" action="/admin/products/{{ p.id }}/delete" onsubmit="return confirm('این محصول برای همیشه حذف می‌شود. مطمئن هستید؟')">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <button type="submit" class="btn btn--outline btn--sm">{{ icon("trash") }}حذف</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="empty-state">
+  <div class="empty-state__icon">{{ icon("package") }}</div>
+  <h3>محصولی ثبت نشده است</h3>
+  <p>برای شروع، نخستین محصول فروشگاه را اضافه کنید.</p>
+  <a class="btn btn--primary" href="/admin/products/new">{{ icon("plus") }}افزودن محصول</a>
+</div>
+{% endif %}
+{% endblock %}

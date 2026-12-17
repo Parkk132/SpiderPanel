@@ -1,0 +1,48 @@
+{% from "partials/icons.html" import icon %}
+{% set chips = [] %}
+{% if p.generation == "5g" %}{% set _ = chips.append("نسل ۵G") %}{% elif p.generation == "4g" %}{% set _ = chips.append("نسل ۴G") %}{% endif %}
+{% if p.category_slug == "network" %}{% set _ = chips.append("تجهیزات شبکه") %}{% endif %}
+{% if p.category_slug == "sim" %}{% set _ = chips.append("قابل حمل") %}{% endif %}
+{% if p.category_slug == "5g" or p.category_slug == "4g" %}{% set _ = chips.append("رومیزی") %}{% endif %}
+
+<article class="product-card reveal">
+  <div class="product-card__media">
+    <a href="/product/{{ p.slug }}" aria-label="{{ p.name }}">
+      <img src="{{ p.image }}" alt="{{ p.name }}" loading="lazy" width="400" height="400">
+    </a>
+    {% if p.discount_percent %}
+    <span class="product-badge product-badge--sale">٪{{ p.discount_percent | fa }} تخفیف</span>
+    {% elif p.badge %}
+    <span class="product-badge">{{ p.badge }}</span>
+    {% endif %}
+    <button class="fav-btn" type="button" data-fav="{{ p.slug }}" aria-label="افزودن به علاقه‌مندی‌ها" aria-pressed="false">
+      {{ icon("heart") }}
+    </button>
+  </div>
+
+  <div class="product-card__body">
+    {% if p.brand %}<span class="product-card__brand">{{ p.brand }}</span>{% endif %}
+    <a class="product-card__title" href="/product/{{ p.slug }}">{{ p.name }}</a>
+    {% if chips %}
+    <div class="product-card__specs">
+      {% for chip in chips[:3] %}<span class="spec-chip">{{ chip }}</span>{% endfor %}
+    </div>
+    {% endif %}
+    <div class="price-row">
+      <span class="price">{{ p.price | money }}<span class="price__unit">تومان</span></span>
+      {% if p.discount_percent %}<span class="price-old">{{ p.old_price | money }}</span>{% endif %}
+    </div>
+    <span class="stock stock--{{ p.stock }}">{{ p.stock_label }}</span>
+    <div class="product-card__actions">
+      <button class="btn btn--primary btn--sm" type="button"
+              data-add-to-cart
+              data-slug="{{ p.slug }}"
+              data-name="{{ p.name }}"
+              data-price="{{ p.price }}"
+              data-image="{{ p.image }}">
+        افزودن به سبد
+      </button>
+      <a class="btn btn--light btn--sm" href="/product/{{ p.slug }}">جزئیات</a>
+    </div>
+  </div>
+</article>

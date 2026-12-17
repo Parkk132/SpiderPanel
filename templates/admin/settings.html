@@ -1,0 +1,183 @@
+{% extends "admin/base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block admin_content %}
+<header class="admin-head">
+  <h1>تنظیمات</h1>
+</header>
+
+{% if saved %}
+<div class="alert alert--success" role="status">
+  {{ icon("check") }}<span>تنظیمات با موفقیت ذخیره شد.</span>
+</div>
+{% endif %}
+
+<section class="panel">
+  <h2 class="panel__title">{{ icon("settings") }}<span>تنظیمات فروشگاه</span></h2>
+
+  <form method="post" action="/admin/settings" class="form-grid">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+    <h3 class="panel__title field--full">{{ icon("store") }}<span>برند</span></h3>
+
+    <div class="field">
+      <label for="setting-brand-name">نام برند</label>
+      <input id="setting-brand-name" name="brand_name" type="text" value="{{ settings.get('brand_name','') }}">
+    </div>
+
+    <div class="field">
+      <label for="setting-brand-tagline">شعار برند</label>
+      <input id="setting-brand-tagline" name="brand_tagline" type="text" value="{{ settings.get('brand_tagline','') }}">
+    </div>
+
+    <div class="field field--full">
+      <label for="setting-brand-promise">وعد برند</label>
+      <input id="setting-brand-promise" name="brand_promise" type="text" value="{{ settings.get('brand_promise','') }}">
+    </div>
+
+    <div class="field field--full">
+      <label for="setting-seo-title">عنوان سئو</label>
+      <input id="setting-seo-title" name="seo_title" type="text" value="{{ settings.get('seo_title','') }}">
+    </div>
+
+    <div class="field field--full">
+      <label for="setting-seo-description">توضیحات سئو</label>
+      <textarea id="setting-seo-description" name="seo_description" rows="2" style="min-height:70px">{{ settings.get('seo_description','') }}</textarea>
+    </div>
+
+    <h3 class="panel__title field--full">{{ icon("zap") }}<span>هیرو</span></h3>
+
+    <div class="field">
+      <label for="setting-hero-eyebrow">عنوان کوچک بالای هیرو</label>
+      <input id="setting-hero-eyebrow" name="hero_eyebrow" type="text" value="{{ settings.get('hero_eyebrow','') }}">
+    </div>
+
+    <div class="field">
+      <label for="setting-hero-title">عنوان هیرو</label>
+      <input id="setting-hero-title" name="hero_title" type="text" value="{{ settings.get('hero_title','') }}">
+    </div>
+
+    <div class="field">
+      <label for="setting-hero-subtitle">زیرعنوان هیرو</label>
+      <input id="setting-hero-subtitle" name="hero_subtitle" type="text" value="{{ settings.get('hero_subtitle','') }}">
+    </div>
+
+    <div class="field field--full">
+      <label for="setting-hero-description">توضیح هیرو</label>
+      <textarea id="setting-hero-description" name="hero_description" rows="2" style="min-height:70px">{{ settings.get('hero_description','') }}</textarea>
+    </div>
+
+    <h3 class="panel__title field--full">{{ icon("file-text") }}<span>متن‌ها</span></h3>
+
+    <div class="field">
+      <label for="setting-promo-title">عنوان بخش تبلیغاتی</label>
+      <input id="setting-promo-title" name="promo_title" type="text" value="{{ settings.get('promo_title','') }}">
+    </div>
+
+    <div class="field">
+      <label for="setting-promo-subtitle">زیرعنوان بخش تبلیغاتی</label>
+      <input id="setting-promo-subtitle" name="promo_subtitle" type="text" value="{{ settings.get('promo_subtitle','') }}">
+    </div>
+
+    <div class="field">
+      <label for="setting-newsletter-title">عنوان خبرنامه</label>
+      <input id="setting-newsletter-title" name="newsletter_title" type="text" value="{{ settings.get('newsletter_title','') }}">
+    </div>
+
+    <div class="field">
+      <label for="setting-newsletter-description">توضیح خبرنامه</label>
+      <input id="setting-newsletter-description" name="newsletter_description" type="text" value="{{ settings.get('newsletter_description','') }}">
+    </div>
+
+    <div class="field">
+      <label for="setting-support-note">یادداشت پشتیبانی</label>
+      <input id="setting-support-note" name="support_note" type="text" value="{{ settings.get('support_note','') }}">
+    </div>
+
+    <div class="field">
+      <label for="setting-shipping-note">یادداشت ارسال</label>
+      <input id="setting-shipping-note" name="shipping_note" type="text" value="{{ settings.get('shipping_note','') }}">
+    </div>
+
+    <h3 class="panel__title field--full">{{ icon("phone") }}<span>تماس</span></h3>
+
+    <div class="field">
+      <label for="setting-support-phone">شماره پشتیبانی</label>
+      <input id="setting-support-phone" name="support_phone" type="text" dir="ltr" value="{{ settings.get('support_phone','') }}">
+    </div>
+
+    <div class="field">
+      <label for="setting-whatsapp-number">شماره واتساپ</label>
+      <input id="setting-whatsapp-number" name="whatsapp_number" type="text" dir="ltr" value="{{ settings.get('whatsapp_number','') }}">
+      <span class="field__hint">با فرمت بین‌المللی و بدون علامت + وارد کنید؛ مثال: 989123456789</span>
+    </div>
+
+    <div class="field">
+      <label for="setting-contact-email">ایمیل تماس</label>
+      <input id="setting-contact-email" name="contact_email" type="text" dir="ltr" value="{{ settings.get('contact_email','') }}">
+    </div>
+
+    <div class="field">
+      <label for="setting-contact-address">آدرس</label>
+      <input id="setting-contact-address" name="contact_address" type="text" value="{{ settings.get('contact_address','') }}">
+    </div>
+
+    <h3 class="panel__title field--full">{{ icon("globe") }}<span>شبکه‌های اجتماعی</span></h3>
+
+    {% for key, label in SOCIAL_FIELDS %}
+    <div class="field">
+      <label for="setting-{{ key }}">{{ label }}</label>
+      <input id="setting-{{ key }}" name="{{ key }}" type="text" dir="ltr" value="{{ settings.get(key,'') }}">
+    </div>
+    {% endfor %}
+
+    <h3 class="panel__title field--full">{{ icon("truck") }}<span>ارسال و آمار</span></h3>
+
+    <div class="field">
+      <label for="setting-shipping-cost">هزینه ارسال (تومان)</label>
+      <input id="setting-shipping-cost" name="shipping_cost" type="number" min="0" value="{{ settings.get('shipping_cost','') }}">
+      <span class="field__hint">اگر هزینه ارسال پس از تأیید سفارش اعلام می‌شود، عدد ۰ را نگه دارید.</span>
+    </div>
+
+    <div class="field">
+      <label class="switch">
+        <input type="checkbox" name="stats_enabled" value="1" {% if settings.get('stats_enabled') == '1' %}checked{% endif %}>
+        <span>نمایش آمار در سایت</span>
+      </label>
+      <span class="field__hint">با فعال بودن این گزینه، آمار زیر در صفحه اصلی نمایش داده می‌شود.</span>
+    </div>
+
+    <div class="field">
+      <label for="setting-stat-products">آمار: تعداد محصولات</label>
+      <input id="setting-stat-products" name="stat_products" type="number" min="0" value="{{ settings.get('stat_products','') }}">
+    </div>
+
+    <div class="field">
+      <label for="setting-stat-orders">آمار: تعداد سفارش‌ها</label>
+      <input id="setting-stat-orders" name="stat_orders" type="number" min="0" value="{{ settings.get('stat_orders','') }}">
+    </div>
+
+    <div class="field">
+      <label for="setting-stat-customers">آمار: تعداد مشتریان</label>
+      <input id="setting-stat-customers" name="stat_customers" type="number" min="0" value="{{ settings.get('stat_customers','') }}">
+    </div>
+
+    <div class="field">
+      <label for="setting-stat-years">آمار: سال‌های فعالیت</label>
+      <input id="setting-stat-years" name="stat_years" type="number" min="0" value="{{ settings.get('stat_years','') }}">
+    </div>
+
+    <h3 class="panel__title field--full">{{ icon("badge-check") }}<span>کپی‌رایت</span></h3>
+
+    <div class="field">
+      <label for="setting-copyright-year">سال کپی‌رایت</label>
+      <input id="setting-copyright-year" name="copyright_year" type="text" dir="ltr" value="{{ settings.get('copyright_year','') }}">
+      <span class="field__hint">در پاصفحه سایت کنار نام برند نمایش داده می‌شود.</span>
+    </div>
+
+    <div class="field field--full">
+      <button class="btn btn--primary" type="submit">ذخیره تنظیمات</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

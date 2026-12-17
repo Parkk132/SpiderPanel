@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}{{ page_title or settings.get('seo_title', brand_name) }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ page_description or settings.get('seo_description', '') }}{% endblock %}">
+  <meta name="theme-color" content="#071c3a">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <meta property="og:title" content="{{ page_title or brand_name }}">
+  <meta property="og:description" content="{{ page_description or settings.get('seo_description', '') }}">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/static/img/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/img/brand/logo-mark.svg">
+  <link rel="preload" href="/static/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/site.css?v=2">
+  {% block head %}{% endblock %}
+</head>
+<body class="{{ body_class or '' }}">
+  <a class="sr-only" href="#main">رفتن به محتوای اصلی</a>
+
+  {% include "partials/header.html" %}
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "partials/footer.html" %}
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/static/js/site.js?v=2" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

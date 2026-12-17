@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">خانه</a>
+      <span class="breadcrumb__sep">/</span>
+      <span>علاقه‌مندی‌ها</span>
+    </nav>
+    <h1 class="page-title">علاقه‌مندی‌های من</h1>
+    <p class="page-sub">محصولاتی که با آیکن قلب ذخیره کرده‌اید در همین مرورگر نگه داشته می‌شوند؛ هر زمان بخواهید می‌توانید آن‌ها را به سبد خرید اضافه کنید.</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="product-grid" data-favorites-grid></div>
+
+    <div class="empty-state" data-favorites-empty>
+      <span class="empty-state__icon">{{ icon("heart") }}</span>
+      <h3>هنوز محصولی به علاقه‌مندی‌ها اضافه نکرده‌اید</h3>
+      <p data-favorites-note>روی هر محصول آیکن قلب را بزنید تا برای بررسی بعدی در این صفحه ذخیره شود.</p>
+      <a class="btn btn--primary" href="/shop">مشاهده محصولات</a>
+    </div>
+  </div>
+</section>
+
+{# آیکن قلب برای کارت‌هایی که در جاوااسکریپت ساخته می‌شوند #}
+<template data-fav-icon>{{ icon("heart") }}</template>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  "use strict";
+
+  var FAV_KEY = "kangan_favs";
+  var grid = document.querySelector("[data-favorites-grid]");
+  var empty = document.querySelector("[data-favorites-empty]");
+  var note = document.querySelector("[data-favorites-note]");
+  var iconTpl = document.querySelector("[data-fav-icon]");
+
+  if (!grid || !empty) return;
+
+  var DEFAULT_NOTE = note ? note.textContent : "";
+
+  function readFavs() {
+    try {
+      var raw = JSON.parse(window.localStorage.getItem(FAV_KEY) || "[]");
+      if (!Array.isArray(raw)) return [];
+      return raw.filter(function (slug) {
+        return typeof slug === "string" && slug;
+      });
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function setEmpty(show, message) {
+    empty.hidden = !show;
+    if (note) note.textContent = message || DEFAULT_NOTE;
+  }
+
+  function productUrl(product) {
+    return product.url || "/product/" + product.slug;
+  }
+
+  function heartIcon() {
+    if (!iconTpl || !iconTpl.content) return null;
+    var svg = iconTpl.content.querySelector("svg");
+    return svg ? svg.cloneNode(true) : null;
+  }
+
+  function buildCard(product) {
+    var url = productUrl(product);
+
+    var card = document.createElement("article");
+    card.className = "product-card";
+
+    /* media */
+    var media = document.createElement("div");
+    media.className = "product-card__media";
+
+    var mediaLink = document.createElement("a");
+    mediaLink.href = url;
+    mediaLink.setAttribute("aria-label", product.name);
+
+    var img = document.createElement("img");
+    img.src = product.image;
+    img.alt = product.name;
+    img.loading = "lazy";
+    img.width = 400;
+    img.height = 400;
+    mediaLink.appendChild(img);
+    media.appendChild(mediaLink);
+
+    var favBtn = document.createElement("button");
+    favBtn.type = "button";
+    favBtn.className = "fav-btn is-active";
+    favBtn.setAttribute("data-fav", product.slug);
+    favBtn.setAttribute("data-name", product.name);
+    favBtn.setAttribute("aria-label", "حذف از علاقه‌مندی‌ها");
+    favBtn.setAttribute("aria-pressed", "true");
+    var svg = heartIcon();
+    if (svg) favBtn.appendChild(svg);
+    media.appendChild(favBtn);
+
+    /* body */
+    var body = document.createElement("div");
+    body.className = "product-card__body";
+
+    var title = document.createElement("a");
+    title.className = "product-card__title";
+    title.href = url;
+    title.textContent = product.name;
+    body.appendChild(title);
+
+    var priceRow = document.createElement("div");
+    priceRow.className = "price-row";
+    var price = document.createElement("span");
+    price.className = "price";
+    price.textContent = product.price_display || "";
+    var unit = document.createElement("span");
+    unit.className = "price__unit";
+    unit.textContent = "تومان";
+    price.appendChild(unit);
+    priceRow.appendChild(price);
+    if (product.old_price_display) {
+      var oldPrice = document.createElement("span");
+      oldPrice.className = "price-old";
+      oldPrice.textContent = product.old_price_display;
+      priceRow.appendChild(oldPrice);
+    }
+    body.appendChild(priceRow);
+
+    var stock = document.createElement("span");
+    stock.className = "stock stock--" + (product.stock || "ask");
+    stock.textContent = product.stock_label || "";
+    body.appendChild(stock);
+
+    var actions = document.createElement("div");
+    actions.className = "product-card__actions";
+
+    var addBtn = document.createElement("button");
+    addBtn.type = "button";
+    addBtn.className = "btn btn--primary btn--sm";
+    addBtn.setAttribute("data-add-to-cart", "");
+    addBtn.setAttribute("data-slug", product.slug);
+    addBtn.setAttribute("data-name", product.name);
+    addBtn.setAttribute("data-price", product.price);
+    addBtn.setAttribute("data-image", product.image);
+    addBtn.textContent = "افزودن به سبد";
+
+    var details = document.createElement("a");
+    details.className = "btn btn--light btn--sm";
+    details.href = url;
+    details.textContent = "جزئیات";
+
+    actions.appendChild(addBtn);
+    actions.appendChild(details);
+    body.appendChild(actions);
+
+    card.appendChild(media);
+    card.appendChild(body);
+    return card;
+  }
+
+  function render(products) {
+    var favs = readFavs();
+    var bySlug = {};
+    products.forEach(function (product) {
+      if (product && product.slug) bySlug[product.slug] = product;
+    });
+
+    grid.innerHTML = "";
+    var shown = 0;
+    favs.forEach(function (slug) {
+      var product = bySlug[slug];
+      if (!product) return;
+      grid.appendChild(buildCard(product));
+      shown += 1;
+    });
+
+    if (shown === 0) {
+      setEmpty(
+        true,
+        favs.length
+          ? "محصولات ذخیره‌شده در فروشگاه پیدا نشدند؛ ممکن است از فروش خارج شده باشند."
+          : DEFAULT_NOTE
+      );
+    } else {
+      setEmpty(false);
+    }
+  }
+
+  function load() {
+    var favs = readFavs();
+    if (!favs.length) {
+      setEmpty(true);
+      return;
+    }
+
+    setEmpty(false);
+
+    fetch("/api/products", {
+      headers: { Accept: "application/json" },
+      credentials: "same-origin"
+    })
+      .then(function (response) {
+        if (!response.ok) throw new Error("bad response");
+        return response.json();
+      })
+      .then(function (data) {
+        var products = data && Array.isArray(data.products) ? data.products : [];
+        render(products);
+      })
+      .catch(function () {
+        setEmpty(true, "دریافت اطلاعات محصولات انجام نشد. لطفاً صفحه را دوباره بارگذاری کنید.");
+      });
+  }
+
+  /* حذف کارت پس از برداشتن محصول از علاقه‌مندی‌ها (site.js وضعیت را ذخیره می‌کند) */
+  grid.addEventListener("click", function (event) {
+    var btn = event.target.closest("[data-fav]");
+    if (!btn || !grid.contains(btn)) return;
+    var card = btn.closest(".product-card");
+    if (!card) return;
+    window.setTimeout(function () {
+      if (card.parentNode === grid) card.remove();
+      if (!grid.children.length) setEmpty(true);
+    }, 0);
+  });
+
+  load();
+})();
+</script>
+{% endblock %}

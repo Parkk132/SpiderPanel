@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-label="نمای زاویه‌دار مودم سیم‌کارتی 5G زد ال تی مدل ZLT X28">
+  <defs>
+    <linearGradient id="zaBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#f1f7ff"/>
+      <stop offset="1" stop-color="#d7e5f7"/>
+    </linearGradient>
+    <linearGradient id="zaSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b9cde6"/>
+      <stop offset="1" stop-color="#dfeaf8"/>
+    </linearGradient>
+    <linearGradient id="zaPanel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdfeff"/>
+      <stop offset="1" stop-color="#e6f0fc"/>
+    </linearGradient>
+    <radialGradient id="zaGlow" cx="0.52" cy="0.4" r="0.5">
+      <stop offset="0" stop-color="#1677FF" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#1677FF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="zaBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <circle cx="330" cy="296" r="250" fill="url(#zaGlow)"/>
+  <ellipse cx="330" cy="548" rx="146" ry="18" fill="#0B2A57" opacity="0.2" filter="url(#zaBlur)"/>
+
+  <g transform="translate(330 340) rotate(-9) translate(-330 -340)">
+    <polygon points="212,168 176,196 176,512 212,494" fill="url(#zaSide)"/>
+    <rect x="212" y="150" width="206" height="352" rx="28" fill="url(#zaBody)" stroke="#d2e0f3" stroke-width="2"/>
+    <rect x="236" y="196" width="158" height="262" rx="18" fill="url(#zaPanel)" stroke="#e3edf9" stroke-width="1.5"/>
+
+    <circle cx="262" cy="230" r="6" fill="#1677FF"/>
+    <circle cx="262" cy="256" r="6" fill="#42B7FF"/>
+    <circle cx="262" cy="282" r="6" fill="#42B7FF" opacity="0.7"/>
+    <circle cx="262" cy="308" r="6" fill="#c3d6ec"/>
+
+    <g stroke="#42B7FF" stroke-width="5.5" stroke-linecap="round" fill="none" opacity="0.8">
+      <path d="M320 340a32 32 0 0 1 0 44"/>
+      <path d="M306 330a48 48 0 0 1 0 64"/>
+      <path d="M292 320a64 64 0 0 1 0 84"/>
+    </g>
+    <circle cx="332" cy="362" r="6.5" fill="#1677FF"/>
+
+    <g stroke="#dbe7f7" stroke-width="4" stroke-linecap="round">
+      <line x1="250" y1="414" x2="380" y2="414"/>
+      <line x1="250" y1="430" x2="380" y2="430"/>
+    </g>
+    <rect x="240" y="490" width="150" height="13" rx="6.5" fill="#cfdff2"/>
+  </g>
+</svg>

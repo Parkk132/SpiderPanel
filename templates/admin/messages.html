@@ -1,0 +1,57 @@
+{% extends "admin/base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block admin_content %}
+<header class="admin-head">
+  <h1>پیام‌های تماس</h1>
+</header>
+
+<section class="panel">
+  <h2 class="panel__title">{{ icon("mail") }}<span>پیام‌های دریافتی از فرم تماس</span></h2>
+
+  {% if messages %}
+  <div class="table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th scope="col">نام</th>
+          <th scope="col">شماره تماس</th>
+          <th scope="col">ایمیل</th>
+          <th scope="col">پیام</th>
+          <th scope="col">تاریخ</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in messages %}
+        <tr>
+          <td>{{ m.full_name }}</td>
+          <td>
+            {% if m.phone %}
+            <a href="tel:{{ m.phone }}" dir="ltr">{{ m.phone | fa }}</a>
+            {% else %}
+            —
+            {% endif %}
+          </td>
+          <td>
+            {% if m.email %}
+            <a href="mailto:{{ m.email }}" dir="ltr">{{ m.email }}</a>
+            {% else %}
+            —
+            {% endif %}
+          </td>
+          <td style="max-width:420px;white-space:pre-line">{{ m.message }}</td>
+          <td>{{ m.created_at | jlong }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <span class="empty-state__icon">{{ icon("mail") }}</span>
+    <h3>هنوز پیامی دریافت نشده است</h3>
+    <p>پیام‌هایی که از فرم «تماس با ما» ارسال شوند، در این بخش نمایش داده می‌شوند.</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

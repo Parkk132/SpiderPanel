@@ -1,0 +1,71 @@
+{% extends "admin/base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block admin_content %}
+<header class="admin-head">
+  <h1>مطالب</h1>
+  <a class="btn btn--primary" href="/admin/articles/new">{{ icon("plus") }}<span>مطلب جدید</span></a>
+</header>
+
+{% if saved %}
+<div class="alert alert--success" role="status">
+  {{ icon("check") }}<span>مطلب با موفقیت ذخیره شد.</span>
+</div>
+{% endif %}
+
+<section class="panel">
+  <h2 class="panel__title">{{ icon("file-text") }}<span>فهرست مطالب</span></h2>
+
+  {% if articles %}
+  <div class="table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th scope="col">تصویر</th>
+          <th scope="col">عنوان</th>
+          <th scope="col">نوع مطلب</th>
+          <th scope="col">زمان مطالعه</th>
+          <th scope="col">وضعیت</th>
+          <th scope="col">ترتیب</th>
+          <th scope="col"><span class="sr-only">عملیات</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in articles %}
+        <tr>
+          <td>
+            {% if a.cover %}
+            <img src="{{ a.cover }}" alt="" width="56" height="40" style="object-fit:cover;border-radius:8px">
+            {% else %}
+            <span style="display:inline-flex;width:56px;height:40px;align-items:center;justify-content:center;border-radius:8px;background:#f1f6fc;color:#7a96b8">{{ icon("file-text") }}</span>
+            {% endif %}
+          </td>
+          <td>{{ a.title }}</td>
+          <td>{{ "راهنمای خرید" if a.kind == "guide" else "وبلاگ" }}</td>
+          <td>{{ a.reading_time | fa }} دقیقه</td>
+          <td>
+            <span class="status-pill status-pill--{{ "delivered" if a.is_published else "pending" }}">{{ "منتشرشده" if a.is_published else "پیش‌نویس" }}</span>
+          </td>
+          <td>{{ a.sort_order | fa }}</td>
+          <td class="actions">
+            <a class="btn btn--light btn--sm" href="/admin/articles/{{ a.id }}/edit">{{ icon("edit") }}<span>ویرایش</span></a>
+            <form method="post" action="/admin/articles/{{ a.id }}/delete" onsubmit="return confirm('این مطلب حذف شود؟ این عمل قابل بازگشت نیست.')">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <button type="submit" class="btn btn--ghost btn--sm">{{ icon("trash") }}<span>حذف</span></button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <span class="empty-state__icon">{{ icon("file-text") }}</span>
+    <h3>هنوز مطلبی ثبت نشده است</h3>
+    <p>برای انتشار راهنمای خرید یا یادداشت وبلاگ، اولین مطلب را بسازید.</p>
+    <a class="btn btn--primary" href="/admin/articles/new">ایجاد اولین مطلب</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

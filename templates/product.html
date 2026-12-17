@@ -1,0 +1,235 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% set gallery_images = product.images or [product.image] %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">خانه</a>
+      <span class="breadcrumb__sep">/</span>
+      <a href="/shop">فروشگاه</a>
+      <span class="breadcrumb__sep">/</span>
+      <span>{{ product.name }}</span>
+    </nav>
+  </div>
+</section>
+
+<div class="container">
+  <div class="pdp">
+
+    {# ------------------------------------------------------------ gallery #}
+    <div class="gallery" data-gallery>
+      <div class="gallery__main">
+        <img data-gallery-main src="{{ gallery_images[0] }}" alt="{{ product.name }}" width="640" height="640">
+      </div>
+      {% if gallery_images | length > 1 %}
+      <div class="gallery__thumbs">
+        {% for img in gallery_images %}
+        <button class="gallery__thumb{% if loop.first %} is-active{% endif %}" type="button" data-gallery-thumb data-src="{{ img }}" aria-label="نمای {{ loop.index | fa }} {{ product.name }}">
+          <img src="{{ img }}" alt="نمای {{ loop.index | fa }} {{ product.name }}" loading="lazy" width="72" height="72">
+        </button>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+
+    {# -------------------------------------------------------- product info #}
+    <div>
+      <div class="pdp__head">
+        {% if product.brand %}<span class="spec-chip">{{ product.brand }}</span>{% endif %}
+        {% if product.badge %}<span class="spec-chip">{{ product.badge }}</span>{% endif %}
+        {% if product.generation == "5g" %}<span class="spec-chip">نسل ۵G</span>
+        {% elif product.generation == "4g" %}<span class="spec-chip">نسل ۴G</span>
+        {% endif %}
+      </div>
+
+      <h1 class="pdp__title">{{ product.name }}</h1>
+
+      <div class="pdp__rating">
+        {% if rating.average %}
+        <span class="stars" aria-label="امتیاز {{ rating.average | fa }} از ۵">
+          {% set filled = rating.average | round(0) | int %}
+          {% for i in range(5) %}{{ icon("star", "" if i < filled else "stars--muted") }}{% endfor %}
+        </span>
+        <span class="result-count">امتیاز {{ rating.average | fa }} از ۵ بر اساس {{ rating.total | fa }} نظر</span>
+        {% else %}
+        <span class="result-count">هنوز امتیازی برای این محصول ثبت نشده است.</span>
+        {% endif %}
+        <span class="stock stock--{{ product.stock }}">{{ product.stock_label }}</span>
+      </div>
+
+      <p class="pdp__short">{{ product.short_description }}</p>
+
+      <div class="pdp__price-box">
+        <span class="pdp__price">{{ product.price | money }}<span class="price__unit">تومان</span></span>
+        {% if product.discount_percent %}
+        <span class="price-old">{{ product.old_price | money }}</span>
+        <span class="spec-chip">٪{{ product.discount_percent | fa }} تخفیف</span>
+        {% endif %}
+        <span class="stock stock--{{ product.stock }}">{{ product.stock_label }}</span>
+      </div>
+
+      <div class="pdp__actions">
+        <button class="btn btn--primary" type="button"
+                data-add-to-cart
+                data-slug="{{ product.slug }}"
+                data-name="{{ product.name }}"
+                data-price="{{ product.price }}"
+                data-image="{{ product.image }}">
+          {{ icon("cart") }}<span>افزودن به سبد خرید</span>
+        </button>
+        <button class="btn btn--navy" type="button"
+                data-buy-now
+                data-slug="{{ product.slug }}"
+                data-name="{{ product.name }}"
+                data-price="{{ product.price }}"
+                data-image="{{ product.image }}">
+          {{ icon("zap") }}<span>خرید سریع</span>
+        </button>
+        {% if support_phone_raw %}
+        <a class="btn btn--light" href="tel:{{ support_phone_raw }}">
+          {{ icon("headset") }}<span>مشاوره تلفنی</span>
+        </a>
+        {% else %}
+        <a class="btn btn--light" href="/contact">
+          {{ icon("headset") }}<span>مشاوره خرید</span>
+        </a>
+        {% endif %}
+      </div>
+
+      {% if product.advantages %}
+      <ul class="pdp__points">
+        {% for point in product.advantages %}
+        <li class="pdp__point">{{ icon("check") }}<span>{{ point }}</span></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      <div class="info-cards">
+        <div class="info-card">
+          <strong>{{ icon("shield-check") }} گارانتی</strong>
+          {{ product.warranty or "شرایط گارانتی این محصول در زمان خرید اعلام می‌شود." }}
+        </div>
+        <div class="info-card">
+          <strong>{{ icon("truck") }} ارسال</strong>
+          {{ product.shipping_info or "ارسال به سراسر کشور؛ جزئیات پس از تأیید سفارش اعلام می‌شود." }}
+        </div>
+        <div class="info-card">
+          <strong>{{ icon("sim") }} سازگاری سیم‌کارت</strong>
+          {{ product.compatibility or "سازگاری سیم‌کارت و باندهای شبکه پیش از خرید قابل استعلام است." }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {# ---------------------------------------------------------- tech specs #}
+  <div class="panel">
+    <h2 class="panel__title">{{ icon("settings") }}مشخصات فنی</h2>
+    <table class="spec-table">
+      <tbody>
+        {% for label, value in product.spec_rows %}
+        <tr>
+          <th scope="row">{{ label }}</th>
+          <td>{% if value == UNKNOWN_SPEC %}<em class="unknown">{{ value }}</em>{% else %}{{ value }}{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="form-note">مشخصه‌های تأییدنشده با عبارت «{{ UNKNOWN_SPEC }}» نمایش داده می‌شوند؛ برای اطمینان با پشتیبانی تماس بگیرید.</p>
+  </div>
+
+  {# ------------------------------------------------------- description #}
+  {% if product.description %}
+  <div class="panel">
+    <h2 class="panel__title">{{ icon("file-text") }}توضیحات</h2>
+    {% for para in product.description.split("\n\n") %}
+    {% if para.strip() %}<p class="pdp__short">{{ para.strip() }}</p>{% endif %}
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {# ------------------------------------------------------------- reviews #}
+  <div class="panel">
+    <h2 class="panel__title">{{ icon("users") }}نظرات کاربران</h2>
+
+    {% if reviews %}
+    <div>
+      {% for review in reviews %}
+      <article class="review">
+        <div class="review__head">
+          <span class="review__person">
+            <span class="avatar">{{ review.customer_name[:1] }}</span>
+            <span>{{ review.customer_name }}</span>
+          </span>
+          <span class="stars" aria-label="امتیاز {{ review.rating | fa }} از ۵">
+            {% for i in range(5) %}{{ icon("star", "" if i < review.rating else "stars--muted") }}{% endfor %}
+          </span>
+        </div>
+        <p class="review__body">{{ review.body }}</p>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:8px">
+          <span class="field__hint">{{ review.created_at | jdate }}</span>
+          {% if review.is_sample %}<span class="sample-note">نمونه نمایشی</span>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="review__body">هنوز نظری برای این محصول ثبت نشده است؛ اولین نفری باشید که تجربه خود را به اشتراک می‌گذارد.</p>
+    {% endif %}
+
+    <div style="margin-top:24px">
+      <p class="filter-group__title">ثبت نظر شما</p>
+      <form data-review-form novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="product_slug" value="{{ product.slug }}">
+        <div class="form-grid">
+          <div class="field">
+            <label for="review-name">نام شما</label>
+            <input id="review-name" name="customer_name" type="text" placeholder="نام و نام خانوادگی" required>
+          </div>
+          <div class="field">
+            <label for="review-rating">امتیاز شما</label>
+            <select id="review-rating" name="rating">
+              <option value="5">۵ — عالی</option>
+              <option value="4">۴ — خوب</option>
+              <option value="3">۳ — متوسط</option>
+              <option value="2">۲ — ضعیف</option>
+              <option value="1">۱ — خیلی ضعیف</option>
+            </select>
+          </div>
+          <div class="field field--full">
+            <label for="review-body">متن نظر</label>
+            <textarea id="review-body" name="body" placeholder="تجربه خود از این محصول را بنویسید..." required></textarea>
+            <span class="field__hint">نظر شما پس از بررسی کارشناسان در صفحه محصول منتشر می‌شود.</span>
+          </div>
+        </div>
+        <div style="margin-top:16px">
+          <button class="btn btn--primary" type="submit">{{ icon("edit") }}<span>ثبت نظر</span></button>
+        </div>
+        <p class="form-note" data-review-note></p>
+      </form>
+    </div>
+  </div>
+
+  {# ------------------------------------------------------------- related #}
+  {% if related %}
+  <div class="section-head">
+    <div class="section-head__text">
+      <span class="eyebrow">پیشنهاد مشابه</span>
+      <h2 class="section-title">محصولات مرتبط</h2>
+    </div>
+    <a class="link-more" href="/shop">همه محصولات {{ icon("arrow-left") }}</a>
+  </div>
+  <div class="product-grid">
+    {% for p in related %}
+      {% include "partials/product_card.html" %}
+    {% endfor %}
+  </div>
+  {% endif %}
+
+</div>
+
+{% endblock %}

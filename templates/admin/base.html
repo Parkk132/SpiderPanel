@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% set here = request.url.path %}
+{% set admin_nav = [
+  ("/admin", "grid", "پیشخوان"),
+  ("/admin/products", "package", "محصولات"),
+  ("/admin/categories", "layers", "دسته‌بندی‌ها"),
+  ("/admin/orders", "cart", "سفارش‌ها"),
+  ("/admin/articles", "file-text", "مطالب"),
+  ("/admin/reviews", "star", "نظرات"),
+  ("/admin/coupons", "tag", "کدهای تخفیف"),
+  ("/admin/banners", "sparkles", "بنرها"),
+  ("/admin/messages", "mail", "پیام‌ها"),
+  ("/admin/users", "users", "کاربران"),
+  ("/admin/settings", "settings", "تنظیمات")
+] %}
+
+{% block content %}
+<div class="container">
+  <div class="admin-shell">
+    <aside class="admin-side" aria-label="منوی پنل مدیریت">
+      <div class="admin-side__brand">
+        <img src="/static/img/brand/logo-mark.svg" alt="" width="34" height="34" style="border-radius:10px">
+        <span>{{ brand_name }}<br><small style="font-weight:500;font-size:.6875rem;color:#9db9d9">پنل مدیریت</small></span>
+      </div>
+
+      {% for href, icon_name, label in admin_nav %}
+      <a href="{{ href }}"{% if here == href or (href != "/admin" and here.startswith(href)) %} class="is-active"{% endif %}>
+        {{ icon(icon_name) }}<span>{{ label }}</span>
+      </a>
+      {% endfor %}
+
+      <a href="/" target="_blank" rel="noopener">{{ icon("store") }}<span>مشاهده فروشگاه</span></a>
+
+      <form method="post" action="/admin/logout" style="margin-top:10px;border-top:1px solid rgba(255,255,255,.1);padding-top:10px">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit" style="display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border-radius:var(--r-sm);color:#a9c9ee;font-size:.875rem">
+          {{ icon("logout") }}<span>خروج از حساب</span>
+        </button>
+      </form>
+    </aside>
+
+    <div class="admin-main">
+      {% block admin_content %}{% endblock %}
+    </div>
+  </div>
+</div>
+{% endblock %}

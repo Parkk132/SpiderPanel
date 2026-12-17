@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">خانه</a>
+      <span class="breadcrumb__sep">/</span>
+      <span>پیگیری سفارش</span>
+    </nav>
+    <h1 class="page-title">پیگیری سفارش</h1>
+    <p class="page-sub">کد سفارش خود را وارد کنید تا وضعیت فعلی آن نمایش داده شود.</p>
+  </div>
+</section>
+
+<div class="container">
+
+  <div class="panel">
+    <form class="inline-form" method="get" action="/track">
+      <div class="field">
+        <label for="code">کد سفارش</label>
+        <input type="text" id="code" name="code" value="{{ code_value }}" placeholder="کد سفارش را وارد کنید">
+      </div>
+      <button class="btn btn--primary" type="submit">پیگیری</button>
+    </form>
+  </div>
+
+  {% if searched and not order %}
+  <div class="alert alert--error">
+    {{ icon("alert") }}
+    <span>سفارشی با این کد پیدا نشد. لطفاً کد سفارش را بررسی کنید یا با پشتیبانی تماس بگیرید.</span>
+  </div>
+  {% endif %}
+
+  {% if order %}
+
+  <div class="order-row">
+    <div>
+      <span class="order-row__meta">کد سفارش</span>
+      <p class="order-row__code">{{ order.code }}</p>
+    </div>
+    <span class="status-pill status-pill--{{ order.status }}">{{ order.status | order_status_label }}</span>
+  </div>
+
+  <div class="panel">
+    <h2 class="panel__title">{{ icon("file-text") }}وضعیت سفارش</h2>
+    <table class="spec-table">
+      <tbody>
+        <tr>
+          <th scope="row">تاریخ ثبت سفارش</th>
+          <td>{{ order.created_at | jlong }}</td>
+        </tr>
+        <tr>
+          <th scope="row">تعداد اقلام</th>
+          <td>{{ order.item_count | fa }} عدد</td>
+        </tr>
+        <tr>
+          <th scope="row">جمع کالاها</th>
+          <td>{{ order.subtotal | money }} تومان</td>
+        </tr>
+        {% if order.discount %}
+        <tr>
+          <th scope="row">تخفیف</th>
+          <td>{{ order.discount | money }} تومان</td>
+        </tr>
+        {% endif %}
+        <tr>
+          <th scope="row">هزینه ارسال</th>
+          <td>{% if order.shipping_cost %}{{ order.shipping_cost | money }} تومان{% else %}پس از تأیید سفارش{% endif %}</td>
+        </tr>
+        <tr>
+          <th scope="row">مبلغ نهایی</th>
+          <td><strong>{{ order.total | money }}</strong> تومان</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  {% if order.status == 'cancelled' %}
+
+  <div class="alert alert--error">
+    {{ icon("alert") }}
+    <span>این سفارش لغو شده است. اگر فکر می‌کنید اشتباهی رخ داده، با پشتیبانی تماس بگیرید و کد سفارش را اعلام کنید.</span>
+  </div>
+
+  {% else %}
+
+  {% set step_index = {'pending': 1, 'confirmed': 2, 'processing': 3, 'shipped': 3, 'delivered': 4}.get(order.status, 1) %}
+  {% set steps = [("ثبت سفارش", "pending"), ("تأیید سفارش", "confirmed"), ("آماده‌سازی و ارسال", "shipped"), ("تحویل", "delivered")] %}
+
+  <div class="panel">
+    <h2 class="panel__title">{{ icon("truck") }}مراحل سفارش</h2>
+    {% for label, pill in steps %}
+    <div class="order-row">
+      <span><strong>{{ loop.index | fa }}. {{ label }}</strong></span>
+      {% if loop.index < step_index %}
+      <span class="status-pill status-pill--delivered">{{ icon("check") }}انجام شد</span>
+      {% elif loop.index == step_index %}
+      <span class="status-pill status-pill--{{ pill }}">{{ icon("clock") }}در حال انجام</span>
+      {% else %}
+      <span class="status-pill">{{ icon("clock") }}در انتظار</span>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+
+  {% endif %}
+
+  <div class="panel">
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="/order/{{ order.code }}">مشاهده جزئیات سفارش</a>
+      <a class="btn btn--light" href="/shop">ادامه خرید</a>
+    </div>
+  </div>
+
+  {% endif %}
+
+</div>
+
+{% endblock %}

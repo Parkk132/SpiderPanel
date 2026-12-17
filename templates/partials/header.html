@@ -1,0 +1,59 @@
+{% from "partials/icons.html" import icon %}
+{% set path = request.url.path %}
+{% set full = path ~ ('?' ~ request.url.query if request.url.query else '') %}
+{% set account_href = "/account" if current_user else "/login" %}
+{% set consult_href = ("tel:" ~ support_phone_raw) if support_phone_raw else "/contact" %}
+
+<header class="site-header">
+  <div class="container">
+    <nav class="nav" aria-label="ناوبری اصلی">
+      <a class="brand" href="/" aria-label="{{ brand_name }} — صفحه اصلی">
+        <img class="brand__mark" src="/static/img/brand/logo-mark.svg" alt="" width="44" height="44">
+        <span class="brand__text">
+          <span class="brand__name">{{ brand_name }}</span>
+          <span class="brand__tag">{{ brand_tagline }}</span>
+        </span>
+      </a>
+
+      <div class="nav-links">
+        {% for href, label in nav_links %}
+        <a href="{{ href }}"{% if href == full or (href == path and not request.url.query) %} class="is-active"{% endif %}>{{ label }}</a>
+        {% endfor %}
+      </div>
+
+      <div class="nav-actions">
+        <a class="icon-btn nav-search" href="/shop" aria-label="جستجوی محصول">{{ icon("search") }}</a>
+        <a class="icon-btn" href="/favorites" aria-label="علاقه‌مندی‌ها">{{ icon("heart") }}</a>
+        <a class="icon-btn" href="/cart" aria-label="سبد خرید">
+          {{ icon("cart") }}
+          <span class="count-badge" data-cart-count hidden>۰</span>
+        </a>
+        <a class="icon-btn" href="{{ account_href }}" aria-label="{{ 'حساب کاربری' if current_user else 'ورود به حساب کاربری' }}">{{ icon("user") }}</a>
+        <a class="btn btn--primary nav-cta" href="{{ consult_href }}">
+          {{ icon("headset") }}<span>مشاوره خرید</span>
+        </a>
+        <button class="mobile-toggle" type="button" data-mobile-open aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobileMenu">
+          {{ icon("menu") }}
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div class="mobile-panel" id="mobileMenu" data-mobile-panel aria-hidden="true">
+  <div class="mobile-panel__sheet" role="dialog" aria-modal="true" aria-label="منوی سایت">
+    <div class="mobile-panel__head">
+      <span class="brand__name">{{ brand_name }}</span>
+      <button class="icon-btn" type="button" data-mobile-close aria-label="بستن منو">{{ icon("close") }}</button>
+    </div>
+    {% for href, label in nav_links %}
+    <a href="{{ href }}">{{ label }}</a>
+    {% endfor %}
+    <a href="/cart">سبد خرید</a>
+    <a href="{{ account_href }}">{{ "حساب کاربری" if current_user else "ورود / ثبت‌نام" }}</a>
+    <a href="/track">پیگیری سفارش</a>
+    <a class="btn btn--primary mobile-panel__cta" href="{{ consult_href }}">
+      {{ icon("headset") }}<span>تماس با مشاور</span>
+    </a>
+  </div>
+</div>

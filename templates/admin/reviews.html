@@ -1,0 +1,74 @@
+{% extends "admin/base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block admin_content %}
+
+<header class="admin-head">
+  <h1>نظرات</h1>
+</header>
+
+{% if reviews %}
+<div class="panel">
+  <div class="table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th scope="col">مشتری</th>
+          <th scope="col">محصول</th>
+          <th scope="col">امتیاز</th>
+          <th scope="col">متن نظر</th>
+          <th scope="col">تاریخ</th>
+          <th scope="col">وضعیت</th>
+          <th scope="col">عملیات</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in reviews %}
+        <tr>
+          <td>{{ r.customer_name }}</td>
+          <td>{{ r.product_label }}</td>
+          <td>
+            <span class="stars" aria-label="امتیاز {{ r.rating | fa }} از ۵">
+              {%- for _ in range(r.rating) -%}
+              {{ icon("star") }}
+              {%- endfor -%}
+            </span>
+          </td>
+          <td title="{{ r.body }}">{{ r.body[:80] }}{% if r.body | length > 80 %}…{% endif %}</td>
+          <td>{{ r.created_at | jdate }}</td>
+          <td>
+            {% if r.is_sample %}
+            <span class="status-pill status-pill--confirmed">نمونه نمایشی</span>
+            {% elif r.is_approved %}
+            <span class="status-pill status-pill--delivered">تأیید شده</span>
+            {% else %}
+            <span class="status-pill status-pill--pending">در انتظار تأیید</span>
+            {% endif %}
+          </td>
+          <td class="actions">
+            {% if not r.is_approved %}
+            <form class="inline-form" method="post" action="/admin/reviews/{{ r.id }}/approve">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <button type="submit" class="btn btn--sm btn--primary">{{ icon("check") }}تأیید</button>
+            </form>
+            {% endif %}
+            <form class="inline-form" method="post" action="/admin/reviews/{{ r.id }}/delete" onsubmit="return confirm('این نظر حذف شود؟')">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <button type="submit" class="btn btn--sm btn--outline">{{ icon("trash") }}حذف</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="empty-state">
+  <span class="empty-state__icon">{{ icon("star") }}</span>
+  <h3>نظری یافت نشد</h3>
+  <p>هنوز نظری برای محصولات فروشگاه ثبت نشده است.</p>
+</div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block content %}
+
+{# =========================================================== PAGE HERO #}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">خانه</a>
+      <span class="breadcrumb__sep">/</span>
+      <span aria-current="page">راهنمای خرید</span>
+    </nav>
+    <h1 class="page-title">راهنمای خرید مودم</h1>
+    <p class="page-sub">راهنماهای کوتاه درباره انتخاب مودم سیم‌کارتی، سازگاری سیم‌کارت و راه‌اندازی تجهیزات شبکه.</p>
+  </div>
+</section>
+
+{# ============================================================= GUIDES #}
+<section class="section section--tight">
+  <div class="container">
+    {% if guides %}
+    <div class="guide-grid">
+      {% for guide in guides %}
+      <a class="guide-card reveal" href="/guides/{{ guide.slug }}">
+        <span class="guide-card__icon">{{ icon("book") }}</span>
+        <h2 class="guide-card__title">{{ guide.title }}</h2>
+        {% if guide.excerpt %}
+        <p class="guide-card__desc">{{ guide.excerpt }}</p>
+        {% endif %}
+        <span class="cat-card__link">مطالعه راهنما {{ icon("arrow-left") }}</span>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <span class="empty-state__icon">{{ icon("book") }}</span>
+      <h3>هنوز راهنمایی منتشر نشده است</h3>
+      <p>به‌زودی راهنماهای خرید مودم و تجهیزات شبکه در این بخش منتشر می‌شود.</p>
+      <a class="btn btn--primary" href="/shop">مشاهده محصولات</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{# ============================================================== BLOG #}
+<section class="section section--soft">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        <h2 class="section-title">یادداشت‌های وبلاگ</h2>
+        <p class="section-sub">مطالب کوتاه درباره شبکه، مودم و اینترنت پرسرعت.</p>
+      </div>
+      <a class="link-more" href="/blog">همه مطالب {{ icon("arrow-left") }}</a>
+    </div>
+
+    {% if articles %}
+    <div class="article-grid">
+      {% for article in articles %}
+      <a class="article-card reveal" href="/blog/{{ article.slug }}">
+        {% if article.cover %}
+        <div class="article-card__media">
+          <img src="{{ article.cover }}" alt="{{ article.title }}" loading="lazy" width="800" height="450">
+        </div>
+        {% endif %}
+        <div class="article-card__body">
+          <div class="article-card__meta">
+            <span>{{ icon("clock") }}{{ article.reading_time | fa }} دقیقه مطالعه</span>
+            <span>{{ icon("file-text") }}{{ article.created_at | jdate }}</span>
+          </div>
+          <h3 class="article-card__title">{{ article.title }}</h3>
+          <p class="article-card__excerpt">{{ article.excerpt }}</p>
+          <span class="cat-card__link">ادامه مطلب {{ icon("arrow-left") }}</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <span class="empty-state__icon">{{ icon("file-text") }}</span>
+      <h3>هنوز یادداشتی منتشر نشده است</h3>
+      <p>به‌زودی یادداشت‌های وبلاگ در این بخش منتشر می‌شود.</p>
+      <a class="btn btn--light" href="/shop">مشاهده محصولات</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "admin/base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block admin_content %}
+<header class="admin-head">
+  <h1>کدهای تخفیف</h1>
+</header>
+
+<section class="panel">
+  <h2 class="panel__title">{{ icon("tag") }}<span>افزودن کد تخفیف</span></h2>
+
+  <form method="post" action="/admin/coupons/new" class="inline-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+    <div class="field">
+      <label for="coupon-code">کد تخفیف</label>
+      <input id="coupon-code" name="code" type="text" dir="ltr" required>
+      <span class="field__hint">به حروف بزرگ تبدیل و ذخیره می‌شود.</span>
+    </div>
+
+    <div class="field">
+      <label for="coupon-percent">درصد تخفیف</label>
+      <input id="coupon-percent" name="percent" type="number" min="0" max="100" value="0">
+      <span class="field__hint">برای تخفیف درصدی عددی بین ۰ تا ۱۰۰ وارد کنید.</span>
+    </div>
+
+    <div class="field">
+      <label for="coupon-amount">مبلغ ثابت (تومان)</label>
+      <input id="coupon-amount" name="amount" type="number" min="0" step="1000" value="0">
+      <span class="field__hint">اگر تخفیف درصدی است، این عدد را ۰ بگذارید. کد جدید به‌صورت فعال ثبت می‌شود.</span>
+    </div>
+
+    <button class="btn btn--primary" type="submit">افزودن</button>
+  </form>
+</section>
+
+<section class="panel">
+  <h2 class="panel__title">{{ icon("tag") }}<span>کدهای ثبت‌شده</span></h2>
+
+  {% if coupons %}
+  <div class="table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th scope="col">کد</th>
+          <th scope="col">درصد</th>
+          <th scope="col">مبلغ ثابت</th>
+          <th scope="col">وضعیت</th>
+          <th scope="col">تاریخ ثبت</th>
+          <th scope="col"><span class="sr-only">عملیات</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in coupons %}
+        <tr>
+          <td dir="ltr">{{ c.code }}</td>
+          <td>{{ (c.percent | fa) ~ "٪" if c.percent else "—" }}</td>
+          <td>{{ (c.amount | money) ~ " تومان" if c.amount else "—" }}</td>
+          <td>
+            <span class="status-pill status-pill--{{ "delivered" if c.is_active else "cancelled" }}">{{ "فعال" if c.is_active else "غیرفعال" }}</span>
+          </td>
+          <td>{{ c.created_at | jdate }}</td>
+          <td class="actions">
+            <form method="post" action="/admin/coupons/{{ c.id }}/delete" onsubmit="return confirm('این کد تخفیف حذف شود؟')">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <button type="submit" class="btn btn--ghost btn--sm">{{ icon("trash") }}<span>حذف</span></button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <span class="empty-state__icon">{{ icon("tag") }}</span>
+    <h3>هنوز کد تخفیفی ثبت نشده است</h3>
+    <p>با فرم بالا اولین کد تخفیف فروشگاه را بسازید.</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

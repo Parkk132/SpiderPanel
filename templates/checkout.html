@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">خانه</a>
+      <span class="breadcrumb__sep">/</span>
+      <a href="/cart">سبد خرید</a>
+      <span class="breadcrumb__sep">/</span>
+      <span>تکمیل سفارش</span>
+    </nav>
+    <h1 class="page-title">تکمیل سفارش</h1>
+  </div>
+</section>
+
+<div class="container">
+
+  <div class="alert alert--info">
+    {{ icon("info") }}
+    <span>در حال حاضر درگاه پرداخت آنلاین فعال نیست. پس از ثبت سفارش، مبلغ و روش پرداخت با شما هماهنگ می‌شود؛ گزینه‌های موجود در بخش «روش پرداخت» آمده است.</span>
+  </div>
+
+  <div class="checkout-layout">
+
+    <div class="panel">
+      <form data-checkout-form data-shipping="{{ shipping_cost }}" method="post" action="/checkout">
+        <input type="hidden" name="items" value="[]">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <section>
+          <h2 class="panel__title">{{ icon("user") }}اطلاعات گیرنده</h2>
+          <div class="form-grid">
+            <div class="field field--full">
+              <label for="full_name">نام و نام خانوادگی گیرنده</label>
+              <input type="text" id="full_name" name="full_name" required
+                     value="{{ prefill.get('full_name', '') }}"
+                     placeholder="نام گیرنده سفارش">
+            </div>
+            <div class="field">
+              <label for="phone">شماره تماس گیرنده</label>
+              <input type="tel" id="phone" name="phone" inputmode="tel" required
+                     value="{{ prefill.get('phone', '') }}"
+                     placeholder="شماره همراه">
+            </div>
+            <div class="field">
+              <label for="email">ایمیل (اختیاری)</label>
+              <input type="email" id="email" name="email"
+                     value="{{ prefill.get('email', '') }}"
+                     placeholder="you@example.com">
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="panel__title">{{ icon("map-pin") }}آدرس تحویل</h2>
+          <div class="form-grid">
+            <div class="field">
+              <label for="province">استان</label>
+              <select id="province" name="province">
+                <option value="" {% if not prefill.get('province') %}selected{% endif %} disabled>انتخاب استان</option>
+                {% for province in PROVINCES %}
+                <option value="{{ province }}" {% if prefill.get('province') == province %}selected{% endif %}>{{ province }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="field">
+              <label for="city">شهر</label>
+              <input type="text" id="city" name="city"
+                     value="{{ prefill.get('city', '') }}"
+                     placeholder="نام شهر">
+            </div>
+            <div class="field field--full">
+              <label for="address">نشانی کامل پستی</label>
+              <textarea id="address" name="address" required
+                        placeholder="خیابان، کوچه، پلاک و واحد"></textarea>
+            </div>
+            <div class="field">
+              <label for="postal_code">کد پستی (اختیاری)</label>
+              <input type="text" id="postal_code" name="postal_code" inputmode="numeric"
+                     value="{{ prefill.get('postal_code', '') }}"
+                     placeholder="کد پستی ۱۰ رقمی">
+            </div>
+            <div class="field field--full">
+              <label for="note">یادداشت سفارش (اختیاری)</label>
+              <textarea id="note" name="note"
+                        placeholder="اگر نکته‌ای برای ارسال یا هماهنگی تحویل دارید، اینجا بنویسید"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="panel__title">{{ icon("tag") }}کد تخفیف (اختیاری)</h2>
+          <div class="form-grid">
+            <div class="field field--full">
+              <label for="coupon_code">کد تخفیف</label>
+              <input type="text" id="coupon_code" name="coupon_code" placeholder="اگر کد تخفیف دارید، اینجا وارد کنید">
+              <span class="field__hint">در صورت معتبر بودن کد، مبلغ تخفیف پیش از ثبت نهایی محاسبه می‌شود.</span>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="panel__title">{{ icon("credit-card") }}روش پرداخت</h2>
+          <div class="radio-list">
+            {% for code, label in payment_methods.items() %}
+            <label class="radio-card">
+              <input type="radio" name="payment_method" value="{{ code }}" {% if loop.first %}checked{% endif %}>
+              <span><strong>{{ label }}</strong></span>
+            </label>
+            {% endfor %}
+          </div>
+        </section>
+
+        <button class="btn btn--primary btn--block" type="submit">ثبت نهایی سفارش</button>
+      </form>
+    </div>
+
+    <aside class="summary">
+      <h2 class="summary__title">خلاصه سفارش</h2>
+
+      <div data-checkout-items></div>
+
+      <div class="summary__row">
+        <span>جمع کالاها</span>
+        <strong><span data-checkout-subtotal>۰ تومان</span></strong>
+      </div>
+
+      <div class="summary__row">
+        <span>هزینه ارسال</span>
+        <strong><span data-checkout-shipping>{% if shipping_cost %}{{ shipping_cost | money }} تومان{% else %}پس از تأیید سفارش{% endif %}</span></strong>
+      </div>
+
+      <div class="summary__total">
+        <span>مبلغ قابل پرداخت</span>
+        <span data-checkout-total>۰ تومان</span>
+      </div>
+
+      <p class="summary__row" data-checkout-empty>
+        سبد خرید شما خالی است؛ ابتدا محصولی انتخاب کنید. <a href="/shop">مشاهده محصولات</a>
+      </p>
+    </aside>
+
+  </div>
+
+</div>
+
+{% endblock %}

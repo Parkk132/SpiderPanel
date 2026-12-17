@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% set display_name = account.full_name or account.email or "کاربر" %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">خانه</a>
+      <span class="breadcrumb__sep">/</span>
+      <span>حساب کاربری</span>
+    </nav>
+    <h1 class="page-title">حساب کاربری من</h1>
+    <p class="page-sub">سفارش‌ها، اطلاعات تماس و رمز عبور خود را از این صفحه مدیریت کنید.</p>
+  </div>
+</section>
+
+<div class="container">
+  <div class="account-grid">
+    <aside class="account-nav" aria-label="منوی حساب کاربری">
+      <div class="account-nav__user">
+        <span class="avatar">{{ display_name[:1] }}</span>
+        <div>
+          <p class="account-nav__name">{{ display_name }}</p>
+          {% if account.email %}<p class="account-nav__email">{{ account.email }}</p>{% endif %}
+        </div>
+      </div>
+
+      <a href="/account" aria-current="page">پیشخوان</a>
+      <a href="/account#orders">سفارش‌های من</a>
+      <a href="/favorites">علاقه‌مندی‌ها</a>
+      <a href="/track">پیگیری سفارش</a>
+
+      <form method="post" action="/logout">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button class="btn btn--outline btn--block btn--sm" type="submit">{{ icon("logout") }}<span>خروج از حساب</span></button>
+      </form>
+    </aside>
+
+    <div>
+      {% if updated %}
+      <div class="alert alert--success" role="status">
+        {{ icon("check") }}<span>اطلاعات حساب شما با موفقیت ذخیره شد.</span>
+      </div>
+      {% endif %}
+
+      {% if password_changed %}
+      <div class="alert alert--success" role="status">
+        {{ icon("check") }}<span>رمز عبور شما تغییر کرد.</span>
+      </div>
+      {% endif %}
+
+      <section class="panel" id="orders">
+        <h2 class="panel__title">{{ icon("package") }}<span>سفارش‌های من</span></h2>
+
+        {% if orders %}
+        {% for order in orders %}
+        <div class="order-row">
+          <div>
+            <p class="order-row__code">{{ order.code }}</p>
+            <p class="order-row__meta">
+              {{ order.created_at | jlong }}{% if order.item_count %} · {{ order.item_count | fa }} قلم کالا{% endif %}
+            </p>
+          </div>
+          <span class="status-pill status-pill--{{ order.status }}">{{ order.status | order_status_label }}</span>
+          <p class="order-row__meta">{{ order.total | money }} تومان</p>
+          <a class="btn btn--light btn--sm" href="/order/{{ order.code }}">جزئیات</a>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p class="order-row__meta">هنوز سفارشی ثبت نکرده‌اید. <a class="link-more" href="/shop">مشاهده محصولات فروشگاه {{ icon("arrow-left") }}</a></p>
+        {% endif %}
+      </section>
+
+      <section class="panel">
+        <h2 class="panel__title">{{ icon("user") }}<span>اطلاعات حساب</span></h2>
+
+        <form method="post" action="/account/profile" class="form-grid">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+          <div class="field">
+            <label for="profile-full-name">نام و نام خانوادگی</label>
+            <input id="profile-full-name" name="full_name" type="text" value="{{ account.full_name or '' }}" autocomplete="name" required>
+          </div>
+
+          <div class="field">
+            <label for="profile-phone">شماره تماس</label>
+            <input id="profile-phone" name="phone" type="tel" dir="ltr" inputmode="tel" value="{{ account.phone or '' }}" autocomplete="tel">
+            <span class="field__hint">برای هماهنگی و پیگیری سفارش‌ها استفاده می‌شود.</span>
+          </div>
+
+          <div class="field field--full">
+            <label for="profile-email">ایمیل</label>
+            <input id="profile-email" type="email" dir="ltr" value="{{ account.email or '' }}" readonly>
+            <span class="field__hint">ایمیل ورود به حساب است و از این فرم تغییر نمی‌کند.</span>
+          </div>
+
+          <div class="field field--full">
+            <button class="btn btn--primary" type="submit">ذخیره تغییرات</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel__title">{{ icon("lock") }}<span>تغییر رمز عبور</span></h2>
+
+        <form method="post" action="/account/password" class="form-grid">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+          <div class="field">
+            <label for="password-current">رمز عبور فعلی</label>
+            <input id="password-current" name="current_password" type="password" autocomplete="current-password" required>
+          </div>
+
+          <div class="field">
+            <label for="password-new">رمز عبور جدید</label>
+            <input id="password-new" name="new_password" type="password" minlength="6" autocomplete="new-password" required>
+            <span class="field__hint">حداقل ۶ کاراکتر.</span>
+          </div>
+
+          <div class="field field--full">
+            <button class="btn btn--primary" type="submit">تغییر رمز</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}

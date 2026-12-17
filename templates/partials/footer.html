@@ -1,0 +1,87 @@
+{% from "partials/icons.html" import icon %}
+{% set socials = [] %}
+{% for key, label in SOCIAL_FIELDS %}
+  {% if settings.get(key) %}{% set _ = socials.append((key, label, settings.get(key))) %}{% endif %}
+{% endfor %}
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <img class="brand__mark" src="/static/img/brand/logo-mark.svg" alt="" width="52" height="52">
+          <span class="brand__text">
+            <span class="brand__name">{{ brand_name }}</span>
+            <span class="brand__tag" style="color:#8fa9c9">{{ brand_tagline }}</span>
+          </span>
+        </a>
+        <p class="footer-tagline">فروشگاه تخصصی مودم سیم‌کارتی 4G و 5G</p>
+        <p class="footer-about">{{ settings.get('support_note', '') }}</p>
+        {% if socials or whatsapp_link %}
+        <div class="socials">
+          {% for key, label, url in socials %}
+          <a href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ label }}">
+            {{ icon("instagram" if key == "social_instagram" else "telegram" if key == "social_telegram" else "whatsapp" if key == "social_whatsapp" else "aparat") }}
+          </a>
+          {% endfor %}
+          {% if whatsapp_link and not settings.get("social_whatsapp") %}
+          <a href="{{ whatsapp_link }}" target="_blank" rel="noopener" aria-label="واتساپ">{{ icon("whatsapp") }}</a>
+          {% endif %}
+        </div>
+        {% endif %}
+      </div>
+
+      <div>
+        <h3 class="footer-col__title">فروشگاه</h3>
+        <nav class="footer-links" aria-label="لینک‌های فروشگاه">
+          <a href="/shop">همه محصولات</a>
+          <a href="/shop?gen=5g">مودم‌های 5G</a>
+          <a href="/shop?gen=4g">مودم‌های 4G</a>
+          <a href="/shop?cat=sim">مودم‌های سیم‌کارتی</a>
+          <a href="/shop?cat=network">تجهیزات شبکه و آنتن</a>
+          <a href="/compare">مقایسه محصولات</a>
+        </nav>
+      </div>
+
+      <div>
+        <h3 class="footer-col__title">خدمات مشتریان</h3>
+        <nav class="footer-links" aria-label="خدمات مشتریان">
+          <a href="/track">پیگیری سفارش</a>
+          <a href="/guides">راهنمای خرید</a>
+          <a href="/faq">سوالات متداول</a>
+          <a href="/terms">شرایط خرید</a>
+          <a href="/about">درباره ما</a>
+          <a href="/contact">تماس با ما</a>
+        </nav>
+      </div>
+
+      <div>
+        <h3 class="footer-col__title">در تماس باشیم</h3>
+        <div class="footer-contact">
+          {% if support_phone_raw %}
+          <a class="footer-contact__item" href="tel:{{ support_phone_raw }}">
+            {{ icon("phone") }}
+            <span>پشتیبانی و مشاوره خرید<strong>{{ support_phone_display }}</strong></span>
+          </a>
+          {% endif %}
+          {% if settings.get("contact_email") %}
+          <a class="footer-contact__item" href="mailto:{{ settings.get('contact_email') }}">
+            {{ icon("mail") }}<span>{{ settings.get('contact_email') }}</span>
+          </a>
+          {% endif %}
+          {% if settings.get("contact_address") %}
+          <p class="footer-contact__item">{{ icon("map-pin") }}<span>{{ settings.get('contact_address') }}</span></p>
+          {% endif %}
+          <p class="footer-contact__item">
+            {{ icon("truck") }}<span>ارسال سفارش به سراسر کشور</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {% if settings.get('copyright_year') %}{{ settings.get('copyright_year') | fa }}{% endif %} {{ brand_name }} — تمام حقوق محفوظ است.</span>
+      <span><a href="/terms">شرایط خرید</a> · <a href="/faq">سوالات متداول</a></span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-label="نمای زاویه‌دار مودم سیم‌کارتی 5G هواوی مدل H155-381">
+  <defs>
+    <linearGradient id="haBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#f2f7fe"/>
+      <stop offset="1" stop-color="#d5e4f6"/>
+    </linearGradient>
+    <linearGradient id="haSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b7cbe5"/>
+      <stop offset="1" stop-color="#dee9f7"/>
+    </linearGradient>
+    <linearGradient id="haScreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b2a57"/>
+      <stop offset="1" stop-color="#04162e"/>
+    </linearGradient>
+    <radialGradient id="haGlow" cx="0.5" cy="0.4" r="0.5">
+      <stop offset="0" stop-color="#42B7FF" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#42B7FF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="haBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <circle cx="326" cy="292" r="248" fill="url(#haGlow)"/>
+  <ellipse cx="326" cy="546" rx="142" ry="18" fill="#0B2A57" opacity="0.2" filter="url(#haBlur)"/>
+
+  <g transform="translate(326 338) rotate(8) translate(-326 -338)">
+    <polygon points="420,192 456,220 456,494 420,512" fill="url(#haSide)"/>
+    <rect x="212" y="176" width="208" height="330" rx="40" fill="url(#haBody)" stroke="#d1dff2" stroke-width="2"/>
+    <rect x="248" y="228" width="136" height="82" rx="13" fill="url(#haScreen)"/>
+    <g fill="#42B7FF">
+      <rect x="264" y="280" width="10" height="16" rx="3"/>
+      <rect x="282" y="268" width="10" height="28" rx="3"/>
+      <rect x="300" y="256" width="10" height="40" rx="3"/>
+      <rect x="318" y="248" width="10" height="48" rx="3"/>
+    </g>
+    <circle cx="360" cy="252" r="5.5" fill="#00E5FF"/>
+
+    <g stroke="#c8d9ee" stroke-width="5" stroke-linecap="round" opacity="0.9">
+      <line x1="248" y1="344" x2="384" y2="344"/>
+      <line x1="248" y1="366" x2="356" y2="366"/>
+    </g>
+    <circle cx="316" cy="414" r="8.5" fill="#e6eefa" stroke="#c8d9ee" stroke-width="2"/>
+    <g stroke="#d8e5f5" stroke-width="4" stroke-linecap="round">
+      <line x1="250" y1="446" x2="382" y2="446"/>
+      <line x1="250" y1="462" x2="382" y2="462"/>
+    </g>
+    <rect x="242" y="484" width="148" height="13" rx="6.5" fill="#cfdff2"/>
+  </g>
+</svg>

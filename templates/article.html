@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% set is_guide = article.kind == 'guide' %}
+{% set section_href = '/guides' if is_guide else '/blog' %}
+{% set section_label = 'راهنمای خرید' if is_guide else 'وبلاگ' %}
+{% set related = more | rejectattr('slug', 'equalto', article.slug) | list %}
+
+{% block content %}
+
+{# =========================================================== PAGE HERO #}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">خانه</a>
+      <span class="breadcrumb__sep">/</span>
+      <a href="{{ section_href }}">{{ section_label }}</a>
+      <span class="breadcrumb__sep">/</span>
+      <span aria-current="page">{{ article.title }}</span>
+    </nav>
+    <h1 class="page-title">{{ article.title }}</h1>
+    <div class="article-card__meta">
+      <span>{{ icon("clock") }}{{ article.reading_time | fa }} دقیقه مطالعه</span>
+      <span>{{ icon("file-text") }}{{ article.created_at | jdate }}</span>
+    </div>
+    {% if article.excerpt %}
+    <p class="page-sub">{{ article.excerpt }}</p>
+    {% endif %}
+  </div>
+</section>
+
+{# ============================================================ CONTENT #}
+<section class="section section--tight">
+  <div class="container">
+    {% if article.cover %}
+    <div class="article-hero">
+      <img src="{{ article.cover }}" alt="{{ article.title }}" width="1200" height="525">
+    </div>
+    {% endif %}
+
+    <div class="panel">
+      <div class="prose">
+        {% for para in article.body.split('\n\n') %}
+        {% if para.strip() %}<p>{{ para }}</p>{% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ============================================================ RELATED #}
+{% if related %}
+<section class="section section--soft">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        <h2 class="section-title">مطالب مرتبط</h2>
+      </div>
+      <a class="link-more" href="{{ section_href }}">همه {{ section_label }} {{ icon("arrow-left") }}</a>
+    </div>
+
+    <div class="article-grid">
+      {% for item in related[:3] %}
+      <a class="article-card reveal" href="{{ section_href }}/{{ item.slug }}">
+        {% if item.cover %}
+        <div class="article-card__media">
+          <img src="{{ item.cover }}" alt="{{ item.title }}" loading="lazy" width="800" height="450">
+        </div>
+        {% endif %}
+        <div class="article-card__body">
+          <div class="article-card__meta">
+            <span>{{ icon("clock") }}{{ item.reading_time | fa }} دقیقه مطالعه</span>
+            <span>{{ icon("file-text") }}{{ item.created_at | jdate }}</span>
+          </div>
+          <h3 class="article-card__title">{{ item.title }}</h3>
+          <p class="article-card__excerpt">{{ item.excerpt }}</p>
+          <span class="cat-card__link">ادامه مطلب {{ icon("arrow-left") }}</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}

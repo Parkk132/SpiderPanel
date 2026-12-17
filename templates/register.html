@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block content %}
+{% set code = error | string | trim %}
+<div class="container">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <h1 class="auth-card__title">ساخت حساب کاربری</h1>
+      <p class="auth-card__sub">با ثبت‌نام، سفارش‌ها و علاقه‌مندی‌های خود را در یک‌جا مدیریت کنید.</p>
+
+      {% if code == "1" %}
+      <div class="alert alert--error" role="alert">
+        {{ icon("alert") }}<span>اطلاعات وارد شده کامل نیست: نام و نام خانوادگی حداقل ۳ حرف، ایمیل معتبر و رمز عبور حداقل ۶ کاراکتر باشد.</span>
+      </div>
+      {% elif code == "2" %}
+      <div class="alert alert--error" role="alert">
+        {{ icon("alert") }}<span>این ایمیل قبلاً ثبت شده است. می‌توانید وارد شوید یا از ایمیل دیگری استفاده کنید.</span>
+      </div>
+      {% elif code == "3" %}
+      <div class="alert alert--error" role="alert">
+        {{ icon("alert") }}<span>ثبت‌نام انجام نشد. لطفاً چند لحظه بعد دوباره تلاش کنید.</span>
+      </div>
+      {% endif %}
+
+      <form method="post" action="/register">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <div class="field">
+          <label for="register-full-name">نام و نام خانوادگی</label>
+          <input id="register-full-name" name="full_name" type="text" minlength="3" autocomplete="name" required>
+        </div>
+
+        <div class="field">
+          <label for="register-phone">شماره تماس</label>
+          <input id="register-phone" name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹">
+          <span class="field__hint">اختیاری؛ برای هماهنگی و پیگیری سفارش‌ها استفاده می‌شود.</span>
+        </div>
+
+        <div class="field">
+          <label for="register-email">ایمیل</label>
+          <input id="register-email" name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" required>
+          <span class="field__hint">با همین ایمیل وارد حساب کاربری می‌شوید.</span>
+        </div>
+
+        <div class="field">
+          <label for="register-password">رمز عبور</label>
+          <input id="register-password" name="password" type="password" minlength="6" autocomplete="new-password" required>
+          <span class="field__hint">حداقل ۶ کاراکتر.</span>
+        </div>
+
+        <div class="field">
+          <button class="btn btn--primary btn--block" type="submit">ثبت‌نام</button>
+        </div>
+      </form>
+
+      <p class="auth-foot">حساب کاربری دارید؟ <a href="/login">وارد شوید</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

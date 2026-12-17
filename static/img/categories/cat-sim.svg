@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" role="img" aria-label="مودم‌های سیم‌کارتی">
+  <defs>
+    <linearGradient id="csbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4faff"/>
+      <stop offset="1" stop-color="#dbeafd"/>
+    </linearGradient>
+    <linearGradient id="cscard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e8f1fc"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="340" rx="30" fill="url(#csbg)"/>
+  <g fill="none" stroke="#42B7FF" stroke-width="3" opacity="0.3">
+    <circle cx="392" cy="86" r="52"/>
+    <circle cx="392" cy="86" r="84"/>
+  </g>
+  <g transform="translate(240 172) rotate(-12) translate(-240 -172)">
+    <rect x="160" y="78" width="160" height="188" rx="22" fill="url(#cscard)" stroke="#c6dbf3" stroke-width="2"/>
+    <path d="M276 78h22a22 22 0 0 1 22 22v24l-44-46z" fill="#dbe9f9"/>
+    <rect x="196" y="118" width="88" height="76" rx="10" fill="#1677FF" opacity="0.1"/>
+    <g stroke="#1677FF" stroke-width="4" stroke-linecap="round" opacity="0.65">
+      <line x1="240" y1="118" x2="240" y2="194"/>
+      <line x1="196" y1="156" x2="284" y2="156"/>
+    </g>
+    <g fill="#42B7FF" opacity="0.8">
+      <circle cx="240" cy="156" r="9"/>
+    </g>
+    <g stroke="#c9dcf2" stroke-width="6" stroke-linecap="round">
+      <line x1="196" y1="216" x2="284" y2="216"/>
+      <line x1="196" y1="234" x2="256" y2="234"/>
+    </g>
+  </g>
+</svg>

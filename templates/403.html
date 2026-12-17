@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="empty-state">
+      <p class="page-title">۴۰۳</p>
+      <h3>دسترسی غیرمجاز</h3>
+      <p>{{ detail }}</p>
+      <div class="hero__actions" style="justify-content:center">
+        <a class="btn btn--primary" href="/">بازگشت به صفحه اصلی</a>
+        <a class="btn btn--light" href="/login">ورود به حساب کاربری</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

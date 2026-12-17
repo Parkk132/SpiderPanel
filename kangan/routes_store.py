@@ -6,7 +6,7 @@ from fastapi import APIRouter, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 
 from kangan import content, repo
-from kangan.app import build_context, templates
+from kangan.web import build_context, templates
 from kangan.formatting import digits_to_ascii, toman
 
 
@@ -232,7 +232,7 @@ def contact(request: Request, sent: str = "") -> HTMLResponse:
         build_context(
             request,
             page_title="تماس با ما | کنگان مودم",
-            sent=bool(sent),
+            sent=sent == "1",
             body_class="page-contact",
         ),
     )

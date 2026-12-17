@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">خانه</a>
+      <span class="breadcrumb__sep">/</span>
+      <a href="/shop">فروشگاه</a>
+      {% if active_category %}
+      <span class="breadcrumb__sep">/</span>
+      <span>{{ active_category.title }}</span>
+      {% endif %}
+    </nav>
+    <h1 class="page-title">{{ heading }}</h1>
+    <p class="page-sub">مودم‌های سیم‌کارتی و تجهیزات شبکه را بر اساس نسل شبکه، دسته‌بندی و برند فیلتر کنید. مشخصاتی که هنوز تأیید نشده‌اند، به‌صورت شفاف با عبارت «اطلاعات تکمیلی به‌زودی» نمایش داده می‌شوند.</p>
+  </div>
+</section>
+
+<div class="container">
+  <div class="shop-layout">
+
+    {# ----------------------------------------------------------- filters #}
+    <aside class="filters" aria-label="فیلترهای فروشگاه">
+      <form class="search-box" action="/shop" method="get" role="search">
+        {{ icon("search") }}
+        <label class="sr-only" for="shop-q">جست‌وجوی محصول</label>
+        <input id="shop-q" type="search" name="q" value="{{ filters.q }}" placeholder="جست‌وجو در محصولات...">
+        <input type="hidden" name="gen" value="{{ filters.gen }}">
+        <input type="hidden" name="cat" value="{{ filters.cat }}">
+        <input type="hidden" name="brand" value="{{ filters.brand }}">
+      </form>
+
+      <div class="filter-group">
+        <p class="filter-group__title">نسل شبکه</p>
+        <div class="chips">
+          <a class="chip{% if filters.gen == '5g' %} is-active{% endif %}" href="/shop?gen=5g">مودم‌های 5G</a>
+          <a class="chip{% if filters.gen == '4g' %} is-active{% endif %}" href="/shop?gen=4g">مودم‌های 4G</a>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <p class="filter-group__title">دسته‌بندی</p>
+        <div class="chips">
+          {% for category in categories %}
+          <a class="chip{% if filters.cat == category.slug %} is-active{% endif %}" href="/shop?cat={{ category.slug }}">{{ category.title }}</a>
+          {% endfor %}
+        </div>
+      </div>
+
+      {% if brands %}
+      <div class="filter-group">
+        <p class="filter-group__title">برند</p>
+        <div class="chips">
+          {% for brand in brands %}
+          <a class="chip{% if filters.brand == brand %} is-active{% endif %}" href="/shop?brand={{ brand | urlencode }}">{{ brand }}</a>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      <div>
+        <a class="btn btn--outline btn--sm" href="/shop">{{ icon("refresh") }}<span>حذف فیلترها</span></a>
+      </div>
+    </aside>
+
+    {# ------------------------------------------------------------- results #}
+    <div>
+      <div class="shop-toolbar">
+        <p class="result-count"><strong>{{ result_count | fa }}</strong> محصول</p>
+        <form action="/shop" method="get">
+          <input type="hidden" name="q" value="{{ filters.q }}">
+          <input type="hidden" name="gen" value="{{ filters.gen }}">
+          <input type="hidden" name="cat" value="{{ filters.cat }}">
+          <input type="hidden" name="brand" value="{{ filters.brand }}">
+          <label class="sr-only" for="shop-sort">ترتیب نمایش</label>
+          <select class="select" id="shop-sort" name="sort" onchange="this.form.submit()">
+            <option value="newest"{% if filters.sort == "newest" %} selected{% endif %}>جدیدترین</option>
+            <option value="price_asc"{% if filters.sort == "price_asc" %} selected{% endif %}>ارزان‌ترین</option>
+            <option value="price_desc"{% if filters.sort == "price_desc" %} selected{% endif %}>گران‌ترین</option>
+            <option value="name"{% if filters.sort == "name" %} selected{% endif %}>نام (الفبایی)</option>
+          </select>
+        </form>
+      </div>
+
+      {% if products %}
+      <div class="product-grid">
+        {% for p in products %}
+          {% include "partials/product_card.html" %}
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <span class="empty-state__icon">{{ icon("search") }}</span>
+        <h3>محصولی با این فیلترها پیدا نشد</h3>
+        <p>می‌توانید فیلترها را حذف کنید یا عبارت جست‌وجوی دیگری امتحان کنید.</p>
+        <a class="btn btn--primary btn--sm" href="/shop">حذف فیلترها</a>
+      </div>
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -9,7 +9,7 @@ from fastapi import APIRouter, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 
 from kangan import repo
-from kangan.app import build_context, templates
+from kangan.web import build_context, templates
 from kangan.csrf import verify_csrf
 from kangan.formatting import digits_to_ascii
 from kangan.security import (
@@ -309,8 +309,8 @@ def account_page(request: Request, updated: str = "", password_changed: str = ""
             page_title="حساب کاربری | کنگان مودم",
             account=user,
             orders=repo.orders_for_user(user["id"]),
-            updated=bool(updated),
-            password_changed=bool(password_changed),
+            updated=updated == "1",
+            password_changed=password_changed == "1",
             body_class="page-account",
         ),
     )

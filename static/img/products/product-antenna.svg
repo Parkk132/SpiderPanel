@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-label="آنتن تقویتی سیگنال برای مودم 4G و 5G">
+  <defs>
+    <linearGradient id="aBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#f1f7ff"/>
+      <stop offset="1" stop-color="#d6e5f7"/>
+    </linearGradient>
+    <linearGradient id="aFace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eaf4ff"/>
+      <stop offset="1" stop-color="#cfe4fb"/>
+    </linearGradient>
+    <radialGradient id="aGlow" cx="0.5" cy="0.4" r="0.55">
+      <stop offset="0" stop-color="#1677FF" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#1677FF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="aBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="15"/>
+    </filter>
+  </defs>
+
+  <circle cx="320" cy="300" r="240" fill="url(#aGlow)"/>
+  <ellipse cx="320" cy="536" rx="118" ry="16" fill="#0B2A57" opacity="0.18" filter="url(#aBlur)"/>
+
+  <g>
+    <line x1="320" y1="470" x2="320" y2="330" stroke="#a9c3e0" stroke-width="10" stroke-linecap="round"/>
+    <rect x="266" y="466" width="108" height="14" rx="7" fill="#cddef2"/>
+
+    <g transform="translate(320 250) rotate(-10)">
+      <rect x="-108" y="-124" width="216" height="248" rx="26" fill="url(#aBody)" stroke="#d0dff3" stroke-width="2"/>
+      <rect x="-86" y="-102" width="172" height="204" rx="16" fill="url(#aFace)" stroke="#dbe8f8" stroke-width="1.5"/>
+      <g stroke="#1677FF" stroke-width="5" stroke-linecap="round" opacity="0.5">
+        <line x1="-60" y1="-62" x2="60" y2="-62"/>
+        <line x1="-60" y1="-34" x2="60" y2="-34"/>
+        <line x1="-60" y1="-6" x2="60" y2="-6"/>
+        <line x1="-60" y1="22" x2="60" y2="22"/>
+        <line x1="-60" y1="50" x2="60" y2="50"/>
+        <line x1="-60" y1="78" x2="60" y2="78"/>
+      </g>
+      <circle cx="0" cy="0" r="16" fill="#1677FF" opacity="0.18"/>
+      <circle cx="0" cy="0" r="7" fill="#1677FF"/>
+    </g>
+
+    <g fill="none" stroke="#42B7FF" stroke-width="5" stroke-linecap="round" opacity="0.65">
+      <path d="M424 210a70 70 0 0 1 0 90"/>
+      <path d="M452 190a106 106 0 0 1 0 130"/>
+      <path d="M216 210a70 70 0 0 0 0 90"/>
+      <path d="M188 190a106 106 0 0 0 0 130"/>
+    </g>
+  </g>
+</svg>

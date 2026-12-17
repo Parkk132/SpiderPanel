@@ -1,0 +1,475 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% set featured_slugs = featured | map(attribute="slug") | list %}
+{% set rest = catalog | rejectattr("slug", "in", featured_slugs) | list %}
+
+{% block content %}
+
+{# ============================================================ 1. HERO #}
+<section class="hero">
+  <div class="container">
+    <div class="hero__shell">
+      <div class="hero__grid-lines" aria-hidden="true"></div>
+      <svg class="hero__rings" viewBox="0 0 720 720" aria-hidden="true">
+        <circle cx="360" cy="360" r="150"></circle>
+        <circle cx="360" cy="360" r="220"></circle>
+        <circle cx="360" cy="360" r="290"></circle>
+        <circle cx="360" cy="360" r="350"></circle>
+      </svg>
+
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <span class="hero__eyebrow"><span class="dot"></span>{{ settings.get("hero_eyebrow") }}</span>
+          <h1 class="hero__title">{{ brand_name }}</h1>
+          <p class="hero__subtitle">{{ settings.get("hero_subtitle") }}</p>
+          <p class="hero__desc">{{ settings.get("hero_description") }}</p>
+
+          <div class="hero__actions">
+            <a class="btn btn--light" href="/shop">
+              {{ icon("cart") }}<span>مشاهده محصولات</span>
+            </a>
+            {% if support_phone_raw %}
+            <a class="btn btn--ghost" href="tel:{{ support_phone_raw }}">
+              {{ icon("headset") }}<span>مشاوره تلفنی</span>
+            </a>
+            {% else %}
+            <a class="btn btn--ghost" href="/contact">
+              {{ icon("headset") }}<span>مشاوره خرید</span>
+            </a>
+            {% endif %}
+          </div>
+
+          <div class="hero__meta">
+            <span class="hero__meta-item">{{ icon("shield-check") }}<span>ضمانت اصالت کالا</span></span>
+            <span class="hero__meta-item">{{ icon("truck") }}<span>ارسال به سراسر کشور</span></span>
+            <span class="hero__meta-item">{{ icon("headset") }}<span>مشاوره تخصصی پیش از خرید</span></span>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero__halo" aria-hidden="true"></div>
+          {% if hero_products|length > 1 %}
+          <img class="hero__device hero__device--back" src="{{ hero_products[1].image }}" alt="{{ hero_products[1].name }}" width="440" height="440">
+          {% endif %}
+          {% if hero_products %}
+          <img class="hero__device" src="{{ hero_products[0].image }}" alt="{{ hero_products[0].name }}" width="520" height="520">
+          {% endif %}
+          <span class="hero__chip hero__chip--one">{{ icon("signal") }}<span>نسل پنجم شبکه</span></span>
+          <span class="hero__chip hero__chip--two">{{ icon("sim") }}<span>بدون نیاز به خط تلفن</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ====================================================== 2. TRUST STRIP #}
+<section class="trust" aria-label="مزیت‌های خرید از کنگان مودم">
+  <div class="container">
+    <div class="trust__inner">
+      {% for key, title, desc in trust %}
+      <div class="trust__item">
+        <span class="trust__icon">{{ icon(key) }}</span>
+        <div>
+          <p class="trust__title">{{ title }}</p>
+          <p class="trust__desc">{{ desc }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ======================================================= 3. CATEGORIES #}
+<section class="section" id="categories">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        <span class="eyebrow">دسته‌بندی محصولات</span>
+        <h2 class="section-title">مودم مناسب خودت را پیدا کن</h2>
+        <p class="section-sub">از مودم‌های رومیزی نسل پنجم تا تجهیزات شبکه؛ همه در یک فروشگاه تخصصی.</p>
+      </div>
+      <a class="link-more" href="/shop">همه محصولات {{ icon("arrow-left") }}</a>
+    </div>
+
+    <div class="cat-grid">
+      {% for category in categories %}
+      {% set cat_href = ("/shop?gen=" ~ category.slug) if category.slug in ("5g", "4g") else ("/shop?cat=" ~ category.slug) %}
+      <a class="cat-card reveal" href="{{ cat_href }}">
+        <div class="cat-card__media">
+          <img src="{{ category.image }}" alt="{{ category.title }}" loading="lazy" width="480" height="340">
+        </div>
+        <div class="cat-card__body">
+          <h3 class="cat-card__title">{{ category.title }}</h3>
+          <p class="cat-card__desc">{{ category.description }}</p>
+          <span class="cat-card__link">مشاهده محصولات {{ icon("arrow-left") }}</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ================================================== 4. FEATURED PRODUCTS #}
+{% if featured %}
+<section class="section section--soft" id="featured">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        <span class="eyebrow">پیشنهاد کنگان مودم</span>
+        <h2 class="section-title">مودم‌های ویژه این هفته</h2>
+        <p class="section-sub">انتخاب‌های شاخص تیم فنی ما برای خانه و محل کار، با مشخصات فنی شفاف.</p>
+      </div>
+      <a class="link-more" href="/shop?gen=5g">مودم‌های 5G {{ icon("arrow-left") }}</a>
+    </div>
+
+    <div class="product-grid product-grid--wide">
+      {% for p in featured %}
+        {% include "partials/product_card.html" %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{# ============================================================= 5. PROMO #}
+{% if promo %}
+<section class="section section--tight">
+  <div class="container">
+    <div class="promo">
+      <div class="promo__inner">
+        <div>
+          <h2 class="promo__title">{{ promo.title }}</h2>
+          <p class="promo__desc">{{ promo.subtitle }}</p>
+          <ul class="promo__features">
+            <li class="promo__feature">{{ icon("check") }}<span>پشتیبانی از نسل پنجم شبکه</span></li>
+            <li class="promo__feature">{{ icon("check") }}<span>اشتراک‌گذاری اینترنت با وای‌فای</span></li>
+            <li class="promo__feature">{{ icon("check") }}<span>مناسب استفاده خانگی و اداری</span></li>
+            <li class="promo__feature">{{ icon("check") }}<span>مشاوره سازگاری سیم‌کارت پیش از خرید</span></li>
+          </ul>
+          <div class="hero__actions">
+            <a class="btn btn--light" href="{{ promo.cta_url or '/shop?gen=5g' }}">
+              <span>{{ promo.cta_label or "مشاهده محصولات" }}</span>{{ icon("arrow-left") }}
+            </a>
+            {% if support_phone_raw %}
+            <a class="btn btn--ghost" href="tel:{{ support_phone_raw }}">{{ icon("phone") }}<span>{{ support_phone_display }}</span></a>
+            {% endif %}
+          </div>
+        </div>
+        <div class="promo__visual">
+          {% if hero_products|length > 1 %}
+          <img src="{{ hero_products[1].image }}" alt="{{ hero_products[1].name }}" loading="lazy" width="560" height="560">
+          {% endif %}
+          <span class="promo__badge">نسل پنجم</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{# ========================================================= 6. CATALOG #}
+{% if rest %}
+<section class="section section--tight">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        <span class="eyebrow">تازه‌های فروشگاه</span>
+        <h2 class="section-title">محصولات تازه رسیده</h2>
+      </div>
+      <a class="link-more" href="/shop">همه محصولات {{ icon("arrow-left") }}</a>
+    </div>
+    <div class="product-grid">
+      {% for p in rest[:3] %}
+        {% include "partials/product_card.html" %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{# ============================================================ 7. WHY US #}
+<section class="section section--soft">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        <span class="eyebrow">چرا کنگان مودم</span>
+        <h2 class="section-title">خرید مودم، بدون ابهام</h2>
+        <p class="section-sub">ما فقط محصول نمی‌فروشیم؛ کمک می‌کنیم انتخاب درستی برای اتصال اینترنت خود داشته باشید.</p>
+      </div>
+    </div>
+    <div class="why-grid">
+      {% for key, title, desc in why_features %}
+      <div class="why-card reveal">
+        <span class="why-card__icon">{{ icon(key) }}</span>
+        <div>
+          <h3 class="why-card__title">{{ title }}</h3>
+          <p class="why-card__desc">{{ desc }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ========================================================= 8. COMPARE #}
+{% if compare_products|length > 1 %}
+<section class="section" id="compare">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        <span class="eyebrow">مقایسه سریع</span>
+        <h2 class="section-title">کدام مودم برای شما مناسب‌تر است؟</h2>
+        <p class="section-sub">مشخصات تأییدشده دو مدل پرفروش را کنار هم ببینید؛ موارد تأییدنشده شفاف اعلام می‌شوند.</p>
+      </div>
+      <a class="link-more" href="/compare">جدول مقایسه کامل {{ icon("arrow-left") }}</a>
+    </div>
+
+    <div class="compare-panel">
+      <div class="compare-scroll">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th scope="col">مشخصه</th>
+              {% for p in compare_products %}
+              <th scope="col">
+                <a class="compare-head" href="/product/{{ p.slug }}">
+                  <img src="{{ p.image }}" alt="{{ p.name }}" loading="lazy" width="92" height="92">
+                  <span class="compare-head__name">{{ p.name }}</span>
+                </a>
+              </th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for key, label in compare_fields %}
+            <tr>
+              <th scope="row">{{ label }}</th>
+              {% for p in compare_products %}
+              {% set value = p.specs.get(key) %}
+              <td>{% if value %}{{ value }}{% else %}<em class="unknown">{{ UNKNOWN_SPEC }}</em>{% endif %}</td>
+              {% endfor %}
+            </tr>
+            {% endfor %}
+            <tr>
+              <th scope="row">قیمت</th>
+              {% for p in compare_products %}
+              <td><strong>{{ p.price | money }}</strong> تومان</td>
+              {% endfor %}
+            </tr>
+            <tr>
+              <th scope="row">جزئیات</th>
+              {% for p in compare_products %}
+              <td><a class="btn btn--light btn--sm" href="/product/{{ p.slug }}">مشاهده محصول</a></td>
+              {% endfor %}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{# =========================================================== 9. GUIDES #}
+{% if guides %}
+<section class="section section--soft">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        <span class="eyebrow">راهنمای خرید</span>
+        <h2 class="section-title">قبل از خرید، این‌ها را بدانید</h2>
+        <p class="section-sub">راهنماهای کوتاه و کاربردی برای انتخاب مودم و تجهیزات شبکه.</p>
+      </div>
+      <a class="link-more" href="/guides">همه راهنماها {{ icon("arrow-left") }}</a>
+    </div>
+    <div class="guide-grid">
+      {% for guide in guides[:3] %}
+      <a class="guide-card reveal" href="/guides/{{ guide.slug }}">
+        <span class="guide-card__icon">{{ icon("book") }}</span>
+        <h3 class="guide-card__title">{{ guide.title }}</h3>
+        <p class="guide-card__desc">{{ guide.excerpt }}</p>
+        <span class="cat-card__link">مطالعه راهنما {{ icon("arrow-left") }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{# ========================================================== 10. SUPPORT #}
+<section class="section section--tight">
+  <div class="container">
+    <div class="support">
+      <div class="support__inner">
+        <div>
+          <h2 class="support__title">نمی‌دانید کدام مودم برای منطقه شما مناسب است؟</h2>
+          <p class="support__desc">شماره سیم‌کارت، اپراتور و محل استفاده را بگویید تا سازگاری شبکه و انتخاب مدل را با هم بررسی کنیم.</p>
+          {% if support_phone_raw %}
+          <a class="support__phone" href="tel:{{ support_phone_raw }}">{{ icon("phone") }}<span>{{ support_phone_display }}</span></a>
+          {% endif %}
+          <div class="support__actions">
+            {% if whatsapp_link %}
+            <a class="btn btn--light" href="{{ whatsapp_link }}" target="_blank" rel="noopener">{{ icon("whatsapp") }}<span>گفتگو در واتساپ</span></a>
+            {% endif %}
+            <a class="btn btn--ghost" href="/contact">{{ icon("mail") }}<span>ارسال پیام</span></a>
+          </div>
+        </div>
+        <div class="support-card">
+          <h3 class="support-card__title">مشاوره خرید شامل چه مواردی است؟</h3>
+          <p class="support-card__text">پیش از خرید، نیاز شما بررسی می‌شود تا مدلی انتخاب کنید که با پوشش شبکه و نوع مصرفتان هم‌خوانی داشته باشد.</p>
+          <div class="support-card__list">
+            <span class="support-card__item">{{ icon("check") }}<span>بررسی نسل شبکه و پوشش اپراتور در محل</span></span>
+            <span class="support-card__item">{{ icon("check") }}<span>مقایسه مدل‌ها بر اساس نیاز واقعی شما</span></span>
+            <span class="support-card__item">{{ icon("check") }}<span>راهنمای راه‌اندازی و تنظیمات اولیه</span></span>
+            <span class="support-card__item">{{ icon("check") }}<span>پیگیری سفارش تا مرحله تحویل</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ===================================================== 11. TESTIMONIALS #}
+{% if reviews %}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        <span class="eyebrow">تجربه خرید</span>
+        <h2 class="section-title">مشتریان کنگان مودم چه می‌گویند</h2>
+      </div>
+    </div>
+    <div class="quote-grid">
+      {% for review in reviews[:3] %}
+      <article class="quote-card reveal">
+        <div class="quote-card__top">
+          <div class="quote-card__person">
+            <span class="avatar">{{ review.customer_name[:1] }}</span>
+            <div>
+              <p class="quote-card__name">{{ review.customer_name }}</p>
+              <p class="quote-card__product">{{ review.product_label }}</p>
+            </div>
+          </div>
+          <span class="stars" aria-label="امتیاز {{ review.rating | fa }} از ۵">
+            {% for i in range(5) %}{{ icon("star", "" if i < review.rating else "stars--muted") }}{% endfor %}
+          </span>
+        </div>
+        <p class="quote-card__body">{{ review.body }}</p>
+        {% if review.is_sample %}
+        <span class="sample-note">{{ icon("info") }}<span>نمونه نمایشی — با نظرات واقعی مشتریان جایگزین می‌شود</span></span>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{# ============================================================= 12. STATS #}
+{% if stats %}
+<section class="section section--tight">
+  <div class="container">
+    <div class="stats-grid">
+      {% for key, label in [("products", "مدل مودم و تجهیزات"), ("orders", "سفارش ثبت‌شده"), ("customers", "مشتری همراه"), ("years", "سال تجربه")] %}
+      {% if stats[key] %}
+      <div class="stat">
+        <p class="stat__value">{{ stats[key] | fa }}</p>
+        <p class="stat__label">{{ label }}</p>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{# ============================================================== 13. BLOG #}
+{% if articles %}
+<section class="section section--soft">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        <span class="eyebrow">دنیای اینترنت</span>
+        <h2 class="section-title">تازه‌های دنیای اتصال</h2>
+        <p class="section-sub">یادداشت‌های کوتاه درباره شبکه، مودم و اینترنت پرسرعت.</p>
+      </div>
+      <a class="link-more" href="/blog">همه مطالب {{ icon("arrow-left") }}</a>
+    </div>
+    <div class="article-grid">
+      {% for article in articles[:3] %}
+      <a class="article-card reveal" href="/blog/{{ article.slug }}">
+        <div class="article-card__media">
+          <img src="{{ article.cover }}" alt="{{ article.title }}" loading="lazy" width="800" height="450">
+        </div>
+        <div class="article-card__body">
+          <div class="article-card__meta">
+            <span>{{ icon("clock") }}{{ article.reading_time | fa }} دقیقه مطالعه</span>
+            <span>{{ icon("file-text") }}{{ article.created_at | jdate }}</span>
+          </div>
+          <h3 class="article-card__title">{{ article.title }}</h3>
+          <p class="article-card__excerpt">{{ article.excerpt }}</p>
+          <span class="cat-card__link">ادامه مطلب {{ icon("arrow-left") }}</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{# ======================================================== 14. NEWSLETTER #}
+<section class="section section--tight">
+  <div class="container">
+    <div class="newsletter">
+      <div class="newsletter__inner">
+        <div>
+          <h2 class="newsletter__title">{{ settings.get("newsletter_title") }}</h2>
+          <p class="newsletter__desc">{{ settings.get("newsletter_description") }}</p>
+        </div>
+        <div>
+          <form class="newsletter__form" data-newsletter novalidate>
+            <input type="email" name="email" placeholder="ایمیل خود را وارد کنید" aria-label="ایمیل برای عضویت در خبرنامه" required>
+            <button class="btn" type="submit">عضویت در خبرنامه</button>
+          </form>
+          <p class="form-note" data-newsletter-note>فقط برای اطلاع از محصولات و پیشنهادهای جدید؛ بدون تبلیغات مزاحم.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# =============================================================== 15. FAQ #}
+{% if faqs %}
+<section class="section">
+  <div class="container">
+    <div class="section-head" style="justify-content:center;text-align:center">
+      <div class="section-head__text">
+        <span class="eyebrow">سوالات متداول</span>
+        <h2 class="section-title">پرسش‌های پرتکرار مشتریان</h2>
+      </div>
+    </div>
+    <div class="faq-list">
+      {% for question, answer in faqs[:6] %}
+      <div class="faq-item{% if loop.first %} is-open{% endif %}">
+        <button class="faq-q" type="button" aria-expanded="{{ 'true' if loop.first else 'false' }}">
+          <span>{{ question }}</span>
+          <span class="faq-q__icon">{{ icon("plus") }}</span>
+        </button>
+        <div class="faq-a"><div class="faq-a__inner"><p>{{ answer }}</p></div></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<div class="mobile-cart-bar" data-mobile-cart-bar hidden>
+  <div class="mobile-cart-bar__info">
+    <span class="mobile-cart-bar__label">جمع سبد خرید</span>
+    <span class="mobile-cart-bar__total" data-mobile-cart-total>۰ تومان</span>
+  </div>
+  <a class="btn btn--primary" href="/cart">مشاهده سبد</a>
+</div>
+
+{% endblock %}

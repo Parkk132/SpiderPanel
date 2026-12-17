@@ -1,0 +1,97 @@
+{% extends "admin/base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block admin_content %}
+
+<div class="admin-head">
+  <div>
+    <h1>پیشخوان</h1>
+    <p class="section-sub">خلاصه وضعیت فروشگاه: سفارش‌های تازه، درآمد ثبت‌شده و محصولات فعال.</p>
+  </div>
+  <a class="btn btn--primary btn--sm" href="/admin/products/new">
+    {{ icon("plus") }}<span>افزودن محصول</span>
+  </a>
+</div>
+
+<div class="stat-cards">
+  <div class="stat-card">
+    <p class="stat-card__label">کل سفارش‌ها</p>
+    <p class="stat-card__value">{{ stats.total | fa }}</p>
+  </div>
+  <div class="stat-card">
+    <p class="stat-card__label">سفارش‌های در انتظار بررسی</p>
+    <p class="stat-card__value">{{ stats.pending | fa }}</p>
+  </div>
+  <div class="stat-card">
+    <p class="stat-card__label">درآمد ثبت‌شده (بدون سفارش‌های لغوشده)</p>
+    <p class="stat-card__value">{{ stats.revenue | money }} تومان</p>
+  </div>
+  <div class="stat-card">
+    <p class="stat-card__label">محصولات فعال</p>
+    <p class="stat-card__value">{{ product_total | fa }}</p>
+  </div>
+</div>
+
+<div class="panel">
+  <h2 class="panel__title">{{ icon("cart") }}<span>آخرین سفارش‌ها</span></h2>
+
+  {% if recent_orders %}
+  <div class="table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th scope="col">کد سفارش</th>
+          <th scope="col">مشتری</th>
+          <th scope="col">تاریخ</th>
+          <th scope="col">مبلغ کل</th>
+          <th scope="col">وضعیت</th>
+          <th scope="col">جزئیات</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in recent_orders %}
+        <tr>
+          <td class="order-row__code">{{ order.code }}</td>
+          <td>{{ order.full_name }}</td>
+          <td>{{ order.created_at | jlong }}</td>
+          <td>{{ order.total | money }} تومان</td>
+          <td>
+            <span class="status-pill status-pill--{{ order.status }}">{{ order.status | order_status_label }}</span>
+          </td>
+          <td>
+            <a class="btn btn--light btn--sm" href="/admin/orders/{{ order.id }}">جزئیات</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <span class="empty-state__icon">{{ icon("cart") }}</span>
+    <h3>هنوز سفارشی ثبت نشده است</h3>
+    <p>به‌محض ثبت اولین سفارش، کد، مشتری و وضعیت آن در همین بخش نمایش داده می‌شود.</p>
+    <a class="btn btn--light btn--sm" href="/admin/orders">مشاهده سفارش‌ها</a>
+  </div>
+  {% endif %}
+</div>
+
+<div class="panel">
+  <h2 class="panel__title">{{ icon("grid") }}<span>دسترسی سریع</span></h2>
+  <div class="inline-form">
+    <a class="btn btn--light btn--sm" href="/admin/products">
+      {{ icon("package") }}<span>محصولات ({{ product_total | fa }})</span>
+    </a>
+    <a class="btn btn--light btn--sm" href="/admin/orders">
+      {{ icon("cart") }}<span>سفارش‌ها ({{ stats.total | fa }})</span>
+    </a>
+    <a class="btn btn--light btn--sm" href="/admin/users">
+      {{ icon("users") }}<span>مشتریان ({{ customer_total | fa }})</span>
+    </a>
+    <a class="btn btn--light btn--sm" href="/admin/messages">
+      {{ icon("mail") }}<span>پیام‌ها</span>
+    </a>
+  </div>
+</div>
+
+{% endblock %}

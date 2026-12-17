@@ -1,0 +1,53 @@
+{% extends "admin/base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block admin_content %}
+
+<header class="admin-head">
+  <h1>کاربران</h1>
+</header>
+
+{% if users %}
+<div class="panel">
+  <div class="table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th scope="col"><span class="sr-only">کاربر</span></th>
+          <th scope="col">نام و نام خانوادگی</th>
+          <th scope="col">ایمیل</th>
+          <th scope="col">شماره تماس</th>
+          <th scope="col">نقش</th>
+          <th scope="col">تاریخ عضویت</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td><span class="avatar" aria-hidden="true">{{ (u.full_name or u.email)[:1] }}</span></td>
+          <td>{{ u.full_name }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.phone | fa }}</td>
+          <td>
+            {% if u.role == 'admin' %}
+            <span class="status-pill status-pill--confirmed">مدیر</span>
+            {% else %}
+            <span class="status-pill status-pill--pending">مشتری</span>
+            {% endif %}
+          </td>
+          <td>{{ u.created_at | jdate }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="empty-state">
+  <span class="empty-state__icon">{{ icon("users") }}</span>
+  <h3>کاربری یافت نشد</h3>
+  <p>هنوز کاربری در فروشگاه ثبت‌نام نکرده است.</p>
+</div>
+{% endif %}
+
+{% endblock %}

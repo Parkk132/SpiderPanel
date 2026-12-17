@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block content %}
+
+{# =========================================================== PAGE HERO #}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">خانه</a>
+      <span class="breadcrumb__sep">/</span>
+      <span aria-current="page">تماس با ما</span>
+    </nav>
+    <h1 class="page-title">تماس با ما</h1>
+    <p class="page-sub">برای مشاوره خرید، بررسی سازگاری سیم‌کارت یا پیگیری سفارش، از راه‌های زیر با ما در ارتباط باشید.</p>
+  </div>
+</section>
+
+{# ========================================================== CONTACT #}
+<section class="section section--tight">
+  <div class="container">
+    <div class="cart-layout">
+
+      {# ------------------------------------------------------- form ---- #}
+      <div class="panel">
+        <h2 class="panel__title">{{ icon("mail") }}<span>ارسال پیام</span></h2>
+
+        {% if sent %}
+        <div class="alert alert--success">
+          {{ icon("check") }}
+          <span>پیام شما ثبت شد؛ به‌زودی با شما تماس می‌گیریم.</span>
+        </div>
+        {% endif %}
+
+        <form class="form-grid" method="post" action="/contact" novalidate>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+          <div class="field">
+            <label for="full_name">نام و نام خانوادگی</label>
+            <input id="full_name" name="full_name" type="text" autocomplete="name" placeholder="نام و نام خانوادگی خود را وارد کنید" required>
+          </div>
+
+          <div class="field">
+            <label for="phone">شماره تماس</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="شماره تماس خود را وارد کنید" required>
+          </div>
+
+          <div class="field field--full">
+            <label for="email">ایمیل (اختیاری)</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="برای پاسخ ایمیلی، نشانی خود را وارد کنید">
+          </div>
+
+          <div class="field field--full">
+            <label for="message">متن پیام</label>
+            <textarea id="message" name="message" placeholder="سوال یا درخواست خود را بنویسید؛ اگر درباره یک محصول است، نام مدل را هم ذکر کنید." required></textarea>
+            <span class="field__hint">برای مشاوره خرید، اپراتور و محل استفاده را هم بنویسید تا بررسی دقیق‌تر باشد.</span>
+          </div>
+
+          <div class="field field--full">
+            <button class="btn btn--primary" type="submit">{{ icon("mail") }}<span>ارسال پیام</span></button>
+          </div>
+        </form>
+      </div>
+
+      {# ------------------------------------------------------- info ---- #}
+      <aside class="summary">
+        <h2 class="summary__title">راه‌های ارتباطی</h2>
+
+        {% if support_phone_raw %}
+        <div class="summary__row">
+          <span>تلفن پشتیبانی</span>
+          <strong dir="ltr">{{ support_phone_display }}</strong>
+        </div>
+        <a class="btn btn--primary btn--block" href="tel:{{ support_phone_raw }}">
+          {{ icon("phone") }}<span>تماس تلفنی</span>
+        </a>
+        {% endif %}
+
+        {% if whatsapp_link %}
+        <a class="btn btn--light btn--block" href="{{ whatsapp_link }}" target="_blank" rel="noopener">
+          {{ icon("whatsapp") }}<span>گفتگو در واتساپ</span>
+        </a>
+        {% endif %}
+
+        {% if settings.get('contact_email') %}
+        <div class="info-card">
+          <strong>ایمیل</strong>
+          <a href="mailto:{{ settings.get('contact_email') }}">{{ settings.get('contact_email') }}</a>
+        </div>
+        {% endif %}
+
+        {% if settings.get('contact_address') %}
+        <div class="info-card">
+          <strong>نشانی</strong>
+          <span>{{ settings.get('contact_address') }}</span>
+        </div>
+        {% endif %}
+
+        <div class="info-card">
+          <strong>پاسخ‌گویی در ساعات کاری</strong>
+          {% if settings.get('support_note') %}
+          <span>{{ settings.get('support_note') }}</span>
+          {% endif %}
+        </div>
+
+        <div class="summary__row">
+          <span>پیش از تماس</span>
+          <strong><a href="/faq">سوالات متداول</a></strong>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

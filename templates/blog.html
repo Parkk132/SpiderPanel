@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block content %}
+
+{# =========================================================== PAGE HERO #}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">خانه</a>
+      <span class="breadcrumb__sep">/</span>
+      <span aria-current="page">وبلاگ</span>
+    </nav>
+    <h1 class="page-title">دنیای اینترنت و تکنولوژی</h1>
+    <p class="page-sub">یادداشت‌های کوتاه درباره شبکه، مودم و اینترنت پرسرعت؛ برای انتخاب آگاهانه‌تر تجهیزات اتصال.</p>
+  </div>
+</section>
+
+{# ============================================================= ARTICLES #}
+<section class="section section--tight">
+  <div class="container">
+    {% if articles %}
+    <div class="article-grid">
+      {% for article in articles %}
+      <a class="article-card reveal" href="/blog/{{ article.slug }}">
+        {% if article.cover %}
+        <div class="article-card__media">
+          <img src="{{ article.cover }}" alt="{{ article.title }}" loading="lazy" width="800" height="450">
+        </div>
+        {% endif %}
+        <div class="article-card__body">
+          <div class="article-card__meta">
+            <span>{{ icon("clock") }}{{ article.reading_time | fa }} دقیقه مطالعه</span>
+            <span>{{ icon("file-text") }}{{ article.created_at | jdate }}</span>
+          </div>
+          <h2 class="article-card__title">{{ article.title }}</h2>
+          <p class="article-card__excerpt">{{ article.excerpt }}</p>
+          <span class="cat-card__link">ادامه مطلب {{ icon("arrow-left") }}</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <span class="empty-state__icon">{{ icon("file-text") }}</span>
+      <h3>هنوز مطلبی منتشر نشده است</h3>
+      <p>به‌زودی یادداشت‌های وبلاگ در این بخش منتشر می‌شود. در این فاصله می‌توانید راهنمای خرید مودم را مطالعه کنید.</p>
+      <a class="btn btn--primary" href="/guides">مطالعه راهنمای خرید</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "admin/base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block admin_content %}
+<header class="admin-head">
+  <h1>بنرها</h1>
+</header>
+
+{% if banners %}
+{% for b in banners %}
+<section class="panel">
+  <h2 class="panel__title">{{ icon("sparkles") }}<span>{{ b.title or b.key }}</span></h2>
+
+  <form method="post" action="/admin/banners/{{ b.id }}/edit" class="form-grid">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+    <div class="field">
+      <label for="banner-{{ b.id }}-key">کلید بنر</label>
+      <input id="banner-{{ b.id }}-key" type="text" dir="ltr" value="{{ b.key }}" readonly>
+      <span class="field__hint">کلید بنر در سایت تعیین شده و تغییر نمی‌کند.</span>
+    </div>
+
+    <div class="field">
+      <label for="banner-{{ b.id }}-title">عنوان</label>
+      <input id="banner-{{ b.id }}-title" name="title" type="text" value="{{ b.title or '' }}">
+    </div>
+
+    <div class="field field--full">
+      <label for="banner-{{ b.id }}-subtitle">متن بنر</label>
+      <textarea id="banner-{{ b.id }}-subtitle" name="subtitle" rows="2" style="min-height:70px">{{ b.subtitle or '' }}</textarea>
+    </div>
+
+    <div class="field">
+      <label for="banner-{{ b.id }}-cta-label">متن دکمه</label>
+      <input id="banner-{{ b.id }}-cta-label" name="cta_label" type="text" value="{{ b.cta_label or '' }}">
+    </div>
+
+    <div class="field">
+      <label for="banner-{{ b.id }}-cta-url">لینک دکمه</label>
+      <input id="banner-{{ b.id }}-cta-url" name="cta_url" type="text" dir="ltr" value="{{ b.cta_url or '' }}">
+    </div>
+
+    <div class="field field--full">
+      <label class="switch">
+        <input type="checkbox" name="is_active" value="1" {% if b.is_active %}checked{% endif %}>
+        <span>نمایش بنر در سایت</span>
+      </label>
+    </div>
+
+    <div class="field field--full">
+      <button class="btn btn--primary" type="submit">ذخیره</button>
+    </div>
+  </form>
+</section>
+{% endfor %}
+{% else %}
+<section class="panel">
+  <div class="empty-state">
+    <span class="empty-state__icon">{{ icon("sparkles") }}</span>
+    <h3>بنری برای ویرایش وجود ندارد</h3>
+    <p>بنرهای فروشگاه به‌صورت خودکار از داده‌های سایت ساخته می‌شوند و در این فهرست نمایش داده می‌شوند.</p>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

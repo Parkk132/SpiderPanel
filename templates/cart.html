@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">خانه</a>
+      <span class="breadcrumb__sep">/</span>
+      <span>سبد خرید</span>
+    </nav>
+    <h1 class="page-title">سبد خرید</h1>
+  </div>
+</section>
+
+<div class="container" data-cart-page>
+
+  <div class="cart-layout" data-cart-layout hidden>
+    <div class="cart-list" data-cart-items></div>
+
+    <aside class="summary">
+      <h2 class="summary__title">خلاصه سفارش</h2>
+
+      <div class="summary__row">
+        <span>تعداد اقلام</span>
+        <strong><span data-cart-count-label>۰</span> عدد</strong>
+      </div>
+
+      <div class="summary__row">
+        <span>جمع کل کالاها</span>
+        <strong><span data-cart-subtotal>۰ تومان</span></strong>
+      </div>
+
+      <div class="summary__total">
+        <span>مبلغ قابل پرداخت</span>
+        <span data-cart-total>۰ تومان</span>
+      </div>
+
+      <p class="summary__row">هزینه ارسال پس از تأیید سفارش و بر اساس مقصد، هنگام هماهنگی اعلام می‌شود.</p>
+
+      <a class="btn btn--primary btn--block" href="/checkout">ادامه فرآیند خرید</a>
+      <a class="btn btn--light btn--block" href="/shop">ادامه خرید</a>
+      <button class="btn btn--outline btn--block" type="button" data-cart-clear>خالی کردن سبد</button>
+    </aside>
+  </div>
+
+  <div class="empty-state" data-cart-empty>
+    <span class="empty-state__icon">{{ icon("cart") }}</span>
+    <h3>سبد خرید شما خالی است</h3>
+    <p>برای شروع، مودم یا تجهیزات مورد نظر خود را از فروشگاه انتخاب کنید؛ اقلام انتخابی همین‌جا نمایش داده می‌شوند.</p>
+    <a class="btn btn--primary" href="/shop">مشاهده محصولات</a>
+  </div>
+
+</div>
+
+{% endblock %}
