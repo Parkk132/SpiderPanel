@@ -1,0 +1,36 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<section class="panel">
+  <div class="panel-head"><h2>دیدگاه‌های مشتریان</h2></div>
+  {% if reviews %}
+  <ul class="review-admin">
+    {% for review in reviews %}
+    <li>
+      <div class="review-admin__head">
+        <strong>{{ review.author }}</strong>
+        <span class="muted">{{ review.product_name or 'محصول حذف‌شده' }}</span>
+        <span class="chip {{ 'chip--ok' if review.status == 'approved' else 'chip--warn' }}">{{ 'تأییدشده' if review.status == 'approved' else 'در انتظار تأیید' }}</span>
+        {% if review.is_sample %}<span class="chip chip--sample">نمونه</span>{% endif %}
+        <time class="muted">{{ review.created_at|fa_date }}</time>
+      </div>
+      <p>{{ review.body }}</p>
+      <div class="review-admin__actions">
+        {% if review.status != 'approved' %}
+        <form method="post" action="/admin/reviews/{{ review.id }}/approve">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <button class="btn btn--primary btn--sm" type="submit">تأیید و نمایش</button>
+        </form>
+        {% endif %}
+        <form method="post" action="/admin/reviews/{{ review.id }}/delete" onsubmit="return confirm('این دیدگاه حذف شود؟')">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <button class="btn btn--ghost btn--sm btn--danger" type="submit">حذف</button>
+        </form>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty-inline">دیدگاهی ثبت نشده است.</p>
+  {% endif %}
+</section>
+{% endblock %}

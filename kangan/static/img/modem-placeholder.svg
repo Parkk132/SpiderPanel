@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-label="تصویر محصول">
+  <rect width="640" height="640" fill="#f2f8ff"/>
+  <rect x="220" y="210" width="200" height="280" rx="32" fill="#ffffff" stroke="#d2dfee" stroke-width="3"/>
+  <rect x="250" y="248" width="140" height="60" rx="14" fill="#dbe8f7"/>
+  <circle cx="320" cy="380" r="34" fill="#eef5fc"/>
+  <g stroke="#9fb6cf" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M304 376a22 22 0 0 1 32 0"/><path d="M311 386a12 12 0 0 1 18 0"/>
+  </g>
+</svg>

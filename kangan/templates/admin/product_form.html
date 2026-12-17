@@ -1,0 +1,102 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<form class="panel admin-form" method="post" action="/admin/products/save">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <input type="hidden" name="product_id" value="{{ product.id if product else 0 }}">
+
+  <div class="panel-head">
+    <h2>{{ 'ویرایش محصول' if product else 'افزودن محصول جدید' }}</h2>
+    <a class="link-btn" href="/admin/products">بازگشت به لیست</a>
+  </div>
+
+  <div class="form-row">
+    <label>
+      <span>نام محصول</span>
+      <input type="text" name="name" value="{{ product.name if product else '' }}" required minlength="3">
+    </label>
+    <label>
+      <span>نامک (slug) — انگلیسی</span>
+      <input type="text" name="slug" value="{{ product.slug if product else '' }}" placeholder="zlt-x28" dir="ltr">
+    </label>
+  </div>
+
+  <div class="form-row form-row--three">
+    <label><span>برند</span><input type="text" name="brand" value="{{ product.brand if product else '' }}"></label>
+    <label><span>مدل</span><input type="text" name="model" value="{{ product.model if product else '' }}"></label>
+    <label>
+      <span>نسل شبکه</span>
+      <select name="network">
+        <option value="" {{ 'selected' if product and not product.network }}>—</option>
+        <option value="5G" {{ 'selected' if product and product.network == '5G' }}>5G</option>
+        <option value="4G" {{ 'selected' if product and product.network == '4G' }}>4G</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="form-row form-row--three">
+    <label>
+      <span>دسته‌بندی</span>
+      <select name="category_id">
+        <option value="0">بدون دسته</option>
+        {% for cat in cats %}
+        <option value="{{ cat.id }}" {{ 'selected' if product and product.category_id == cat.id }}>{{ cat.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label><span>قیمت (تومان)</span><input type="text" name="price" value="{{ product.price if product and product.price is not none else '' }}" inputmode="numeric" placeholder="20000000"></label>
+    <label><span>قیمت قبلی (اختیاری)</span><input type="text" name="old_price" value="{{ product.old_price if product and product.old_price else '' }}" inputmode="numeric"></label>
+  </div>
+
+  <div class="form-row form-row--three">
+    <label><span>موجودی</span><input type="number" name="stock" value="{{ product.stock if product else 0 }}" min="0"></label>
+    <label><span>برچسب (مثلاً محصول ویژه)</span><input type="text" name="badge" value="{{ product.badge if product else '' }}"></label>
+    <div class="checkbox-row">
+      <label class="checkbox"><input type="checkbox" name="is_featured" value="1" {{ 'checked' if product and product.is_featured }}><span>محصول ویژه</span></label>
+      <label class="checkbox"><input type="checkbox" name="is_active" value="1" {{ 'checked' if not product or product.is_active }}><span>نمایش در فروشگاه</span></label>
+    </div>
+  </div>
+
+  <label>
+    <span>توضیح کوتاه</span>
+    <input type="text" name="short_desc" value="{{ product.short_desc if product else '' }}">
+  </label>
+
+  <label>
+    <span>توضیحات کامل</span>
+    <textarea name="description" rows="4">{{ product.description if product else '' }}</textarea>
+  </label>
+
+  <div class="form-row">
+    <label>
+      <span>مشخصات فنی — هر خط: برچسب | مقدار</span>
+      <textarea name="specs_text" rows="10" dir="rtl" placeholder="برند | ZLT&#10;باندهای فرکانسی | اطلاعات تکمیلی به‌زودی">{{ specs_text }}</textarea>
+      <small class="form-hint">برای مشخصات نامعلوم مقدار «اطلاعات تکمیلی به‌زودی» را بنویسید.</small>
+    </label>
+    <label>
+      <span>مزایا — هر خط یک مورد</span>
+      <textarea name="features_text" rows="10">{{ features_text }}</textarea>
+    </label>
+  </div>
+
+  <label>
+    <span>تصاویر محصول — هر خط یک آدرس</span>
+    <textarea name="images_text" rows="4" dir="ltr" placeholder="/static/img/zlt-x28-front.svg">{{ images_text }}</textarea>
+  </label>
+
+  <div class="form-actions">
+    <button class="btn btn--primary" type="submit">ذخیره محصول</button>
+    <a class="btn btn--ghost" href="/admin/products">انصراف</a>
+    {% if product %}<a class="link-btn" href="/product/{{ product.slug }}" target="_blank" rel="noopener">مشاهده در فروشگاه</a>{% endif %}
+  </div>
+</form>
+
+{% if product %}
+<form class="panel admin-form" method="post" action="/admin/products/{{ product.id }}/upload" enctype="multipart/form-data">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <div class="panel-head"><h2>بارگذاری تصویر محصول</h2></div>
+  <p class="muted">تصاویر در فضای ذخیره‌سازی فروشگاه نگه‌داری می‌شوند و به گالری محصول اضافه می‌شوند.</p>
+  <input type="file" name="files" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif" multiple>
+  <button class="btn btn--primary btn--sm" type="submit">بارگذاری تصاویر</button>
+</form>
+{% endif %}
+{% endblock %}

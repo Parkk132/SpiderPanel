@@ -1,0 +1,46 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<form class="panel admin-form" method="post" action="/admin/settings">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <div class="panel-head"><h2>تنظیمات فروشگاه</h2></div>
+
+  <h3 class="form-section">اطلاعات پشتیبانی</h3>
+  <div class="form-row form-row--three">
+    <label><span>شماره پشتیبانی</span><input type="text" name="support_phone" value="{{ settings.support_phone }}" dir="ltr"></label>
+    <label><span>شماره واتساپ (با کد کشور)</span><input type="text" name="whatsapp_number" value="{{ settings.whatsapp_number }}" dir="ltr"></label>
+    <label><span>ایمیل فروشگاه</span><input type="text" name="email" value="{{ settings.email }}" dir="ltr"></label>
+  </div>
+  <div class="form-row">
+    <label><span>نشانی (اختیاری)</span><input type="text" name="address" value="{{ settings.address }}"></label>
+    <label><span>سال‌های فعالیت (اختیاری)</span><input type="text" name="years_active" value="{{ settings.years_active }}" placeholder="مثلاً ۵"></label>
+  </div>
+  <div class="form-row">
+    <label><span>اینستاگرام</span><input type="text" name="instagram" value="{{ settings.instagram }}" dir="ltr" placeholder="https://instagram.com/…"></label>
+    <label><span>تلگرام</span><input type="text" name="telegram" value="{{ settings.telegram }}" dir="ltr" placeholder="https://t.me/…"></label>
+  </div>
+
+  <h3 class="form-section">فروش و ارسال</h3>
+  <div class="form-row">
+    <label><span>هزینه ارسال (تومان)</span><input type="number" name="shipping_cost" value="{{ settings.shipping_cost }}" min="0"></label>
+    <label><span>متن نوار اعلان بالای سایت</span><input type="text" name="announcement" value="{{ settings.announcement }}"></label>
+  </div>
+  <div class="form-row">
+    <label><span>اطلاعات گارانتی (صفحه محصول)</span><textarea name="warranty_info" rows="3">{{ settings.warranty_info }}</textarea></label>
+    <label><span>اطلاعات ارسال (صفحه محصول)</span><textarea name="shipping_info" rows="3">{{ settings.shipping_info }}</textarea></label>
+  </div>
+
+  <h3 class="form-section">بنر تبلیغاتی 5G</h3>
+  <div class="form-row">
+    <label><span>عنوان بنر</span><input type="text" name="promo_title" value="{{ settings.promo_title }}"></label>
+    <label><span>متن دکمه</span><input type="text" name="promo_cta" value="{{ settings.promo_cta }}"></label>
+  </div>
+  <label><span>توضیح بنر</span><textarea name="promo_text" rows="2">{{ settings.promo_text }}</textarea></label>
+
+  <h3 class="form-section">فوتر</h3>
+  <label><span>شعار برند</span><input type="text" name="footer_tagline" value="{{ settings.footer_tagline }}"></label>
+
+  <div class="form-actions">
+    <button class="btn btn--primary" type="submit">ذخیره تنظیمات</button>
+  </div>
+</form>
+{% endblock %}

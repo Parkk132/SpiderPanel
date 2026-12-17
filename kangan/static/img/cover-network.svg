@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="تجهیزات شبکه و آنتن">
+  <defs>
+    <linearGradient id="cnbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071c3a"/><stop offset=".6" stop-color="#0e3a72"/><stop offset="1" stop-color="#1677ff"/>
+    </linearGradient>
+    <linearGradient id="cntower" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe1ff"/><stop offset="1" stop-color="#5aa8ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#cnbg)"/>
+  <g stroke="#8fd3ff" stroke-opacity=".18" stroke-width="1">
+    <path d="M0 560h1200M0 480h1200M0 400h1200M0 320h1200"/>
+  </g>
+  <g stroke="url(#cntower)" stroke-width="6" stroke-linecap="round" fill="none">
+    <path d="M600 560 560 220"/><path d="M600 560 640 220"/>
+    <path d="M572 400h56M582 320h36M590 260h20"/>
+    <path d="M560 220h80"/>
+  </g>
+  <g stroke="#8fd3ff" stroke-width="3" fill="none" stroke-opacity=".8">
+    <path d="M520 240a90 90 0 0 1 160 0"/>
+    <path d="M490 200a135 135 0 0 1 220 0"/>
+    <path d="M460 160a180 180 0 0 1 280 0"/>
+  </g>
+  <circle cx="600" cy="200" r="10" fill="#ffffff"/>
+  <circle cx="600" cy="200" r="22" fill="#ffffff" opacity=".18"/>
+  <g fill="#8fd3ff" opacity=".55">
+    <circle cx="230" cy="200" r="4"/><circle cx="300" cy="140" r="3"/><circle cx="940" cy="230" r="4"/>
+    <circle cx="1010" cy="160" r="3"/><circle cx="880" cy="120" r="2.5"/>
+  </g>
+</svg>

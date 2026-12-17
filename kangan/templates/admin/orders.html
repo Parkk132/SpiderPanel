@@ -1,0 +1,37 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<section class="panel">
+  <div class="panel-head">
+    <h2>سفارش‌ها</h2>
+    <div class="filter-chips">
+      <a class="chip {{ 'is-active' if not status }}" href="/admin/orders">همه</a>
+      {% for key, label in order_statuses.items() %}
+      <a class="chip {{ 'is-active' if status == key }}" href="/admin/orders?status={{ key }}">{{ label }}</a>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% if orders %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>کد</th><th>مشتری</th><th>تلفن</th><th>تاریخ</th><th>مبلغ</th><th>وضعیت</th><th></th></tr></thead>
+      <tbody>
+        {% for order in orders %}
+        <tr>
+          <td>{{ order.code }}</td>
+          <td>{{ order.customer_name }}</td>
+          <td>{{ order.phone|fa_digits }}</td>
+          <td>{{ order.created_at|fa_date }}</td>
+          <td>{{ order.total|money }}</td>
+          <td><span class="status status--{{ order.status }}">{{ order_statuses.get(order.status, order.status) }}</span></td>
+          <td><a class="link-btn" href="/admin/orders/{{ order.id }}">جزئیات</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="empty-inline">سفارشی با این وضعیت وجود ندارد.</p>
+  {% endif %}
+</section>
+{% endblock %}

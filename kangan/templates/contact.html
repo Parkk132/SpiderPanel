@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">صفحه اصلی</a><span>/</span><span>تماس با ما</span>
+    </nav>
+    <h1>تماس با کنگان مودم</h1>
+    <p>برای مشاوره خرید، بررسی سازگاری شبکه یا پیگیری سفارش با ما در ارتباط باشید.</p>
+  </div>
+</section>
+
+<section class="section section--flush">
+  <div class="container contact-layout">
+    <div class="panel contact-support">
+      <h2>پشتیبانی کنگان مودم</h2>
+      <a class="contact-phone" href="{{ tel_url }}">{{ support_phone_fa }}</a>
+      <p>برای انتخاب مودم مناسب، بررسی سازگاری شبکه و دریافت راهنمایی خرید با ما تماس بگیرید.</p>
+      <div class="contact-actions">
+        <a class="btn btn--primary btn--lg" href="{{ tel_url }}">{{ icon('phone') }} تماس با پشتیبانی</a>
+        <a class="btn btn--whatsapp btn--lg" href="{{ whatsapp_url }}" target="_blank" rel="noopener">{{ icon('whatsapp') }} مشاوره از طریق واتساپ</a>
+      </div>
+      <ul class="contact-points">
+        <li>{{ icon('headset') }} مشاوره تخصصی پیش از خرید</li>
+        <li>{{ icon('package') }} <a href="/track">پیگیری سفارش با کد رهگیری</a></li>
+        <li>{{ icon('clock') }} پاسخ‌گویی در ساعات کاری فروشگاه</li>
+      </ul>
+    </div>
+
+    <form class="panel contact-form" method="post" action="/contact">
+      <h2>ارسال پیام</h2>
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <label>
+        <span>نام و نام خانوادگی</span>
+        <input type="text" name="name" required minlength="3" autocomplete="name">
+      </label>
+      <label>
+        <span>شماره تماس</span>
+        <input type="tel" name="phone" inputmode="tel" placeholder="۰۹xxxxxxxxx" autocomplete="tel">
+      </label>
+      <label>
+        <span>پیام شما</span>
+        <textarea name="body" rows="5" required minlength="10" placeholder="سؤال یا درخواست خود را بنویسید…"></textarea>
+      </label>
+      <button class="btn btn--primary btn--block" type="submit">ارسال پیام</button>
+      <p class="form-hint">پیام شما در پنل مدیریت فروشگاه ثبت می‌شود و در اولین فرصت پاسخ داده می‌شود.</p>
+    </form>
+  </div>
+</section>
+{% endblock %}

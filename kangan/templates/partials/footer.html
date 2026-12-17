@@ -1,0 +1,75 @@
+{% from "macros.html" import icon %}
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand--footer" href="/">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <defs>
+              <linearGradient id="brandGradFooter" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#42B7FF"/><stop offset="1" stop-color="#1677FF"/>
+              </linearGradient>
+            </defs>
+            <rect width="40" height="40" rx="13" fill="url(#brandGradFooter)"/>
+            <path d="M11.5 24.5a11.5 11.5 0 0 1 17 0" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M15.5 28.4a6.4 6.4 0 0 1 9 0" stroke="#d9edff" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="20" cy="32" r="1.9" fill="#fff"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <strong>کنگان مودم</strong>
+          <small>{{ settings.footer_tagline }}</small>
+        </span>
+      </a>
+      <p class="footer-about">
+        فروشگاه تخصصی مودم‌های سیم‌کارتی 4G و 5G، تجهیزات شبکه و آنتن؛ با مشاوره تخصصی پیش و پس از خرید.
+      </p>
+      <div class="footer-social" aria-label="شبکه‌های اجتماعی">
+        {% if settings.instagram %}<a href="{{ settings.instagram }}" target="_blank" rel="noopener" aria-label="اینستاگرام کنگان مودم">{{ icon('instagram') }}</a>{% endif %}
+        {% if settings.telegram %}<a href="{{ settings.telegram }}" target="_blank" rel="noopener" aria-label="تلگرام کنگان مودم">{{ icon('telegram') }}</a>{% endif %}
+        <a href="{{ whatsapp_url }}" target="_blank" rel="noopener" aria-label="واتساپ کنگان مودم">{{ icon('whatsapp') }}</a>
+        <a href="{{ tel_url }}" aria-label="تماس تلفنی با کنگان مودم">{{ icon('phone') }}</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h3>دسترسی سریع</h3>
+      <a href="/">صفحه اصلی</a>
+      <a href="/shop">فروشگاه</a>
+      <a href="/shop?network=5G">مودم‌های 5G</a>
+      <a href="/shop?network=4G">مودم‌های 4G</a>
+      <a href="/guides">راهنمای خرید</a>
+    </div>
+
+    <div class="footer-col">
+      <h3>خدمات مشتریان</h3>
+      <a href="/contact">پشتیبانی</a>
+      <a href="/faq">سوالات متداول</a>
+      <a href="/track">پیگیری سفارش</a>
+      <a href="/about">شرایط خرید</a>
+      <a href="/contact">تماس با ما</a>
+    </div>
+
+    <div class="footer-col footer-contact">
+      <h3>ارتباط با ما</h3>
+      <p class="footer-phone">
+        <span>شماره پشتیبانی</span>
+        <a href="{{ tel_url }}">{{ support_phone_fa }}</a>
+      </p>
+      {% if settings.address %}<p class="footer-addr">{{ icon('pin') }} {{ settings.address }}</p>{% endif %}
+      {% if settings.email %}<p class="footer-addr">{{ icon('mail') }} <a href="mailto:{{ settings.email }}">{{ settings.email }}</a></p>{% endif %}
+      <div class="footer-trust">
+        <span>{{ icon('shield') }} ضمانت اصالت کالا</span>
+        <span>{{ icon('truck') }} ارسال به سراسر کشور</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>تمامی حقوق این وب‌سایت متعلق به کنگان مودم است.</p>
+    <div class="footer-bottom__links">
+      <a href="/faq">قوانین و مقررات</a>
+      <a href="/admin/login">ورود مدیریت</a>
+    </div>
+  </div>
+</footer>

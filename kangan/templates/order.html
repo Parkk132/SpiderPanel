@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+{% block content %}
+<section class="section section--flush">
+  <div class="container narrow">
+    <div class="order-hero panel">
+      <span class="order-hero__icon">{{ icon('check') }}</span>
+      <h1>سفارش شما ثبت شد</h1>
+      <p>همکاران کنگان مودم برای تأیید نهایی و هماهنگی ارسال با شما تماس می‌گیرند.</p>
+      <div class="order-code">
+        <span>کد رهگیری سفارش</span>
+        <strong>{{ order.code }}</strong>
+        <small class="muted">این کد را برای پیگیری سفارش نگه دارید.</small>
+      </div>
+      <div class="order-hero__actions">
+        <a class="btn btn--primary" href="/shop">ادامه خرید</a>
+        <a class="btn btn--ghost" href="/track">پیگیری سفارش</a>
+      </div>
+    </div>
+
+    {% set steps = [('pending', 'ثبت سفارش'), ('confirmed', 'تأیید سفارش'), ('shipped', 'ارسال'), ('delivered', 'تحویل')] %}
+    {% set statuses = ['pending', 'confirmed', 'shipped', 'delivered'] %}
+    <div class="panel">
+      <div class="panel-head">
+        <h2>وضعیت سفارش</h2>
+        <span class="status status--{{ order.status }}">{{ order_statuses.get(order.status, order.status) }}</span>
+      </div>
+      {% if order.status != 'canceled' %}
+      <ol class="timeline">
+        {% set current = statuses.index(order.status) if order.status in statuses else 0 %}
+        {% for key, label in steps %}
+        <li class="{{ 'is-done' if loop.index0 <= current }} {{ 'is-current' if loop.index0 == current }}">
+          <span class="timeline__dot">{{ icon('check') if loop.index0 <= current else loop.index }}</span>
+          <span class="timeline__label">{{ label }}</span>
+        </li>
+        {% endfor %}
+      </ol>
+      {% else %}
+      <div class="alert alert--error">این سفارش لغو شده است. برای اطلاعات بیشتر با پشتیبانی تماس بگیرید.</div>
+      {% endif %}
+      <p class="muted">آخرین به‌روزرسانی: {{ order.updated_at|fa_date(with_time=True) }}</p>
+    </div>
+
+    <div class="panel">
+      <h2>اقلام سفارش</h2>
+      <ul class="summary-items">
+        {% for item in items %}
+        <li>
+          <div>
+            <strong>{{ item.name }}</strong>
+            <small class="muted">{{ item.qty|fa }} × {{ item.price|money }}</small>
+          </div>
+          <span>{{ (item.price * item.qty)|money }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      <dl class="order-totals">
+        <div><dt>جمع کالاها</dt><dd>{{ order.subtotal|money }}</dd></div>
+        {% if order.discount_amount %}
+        <div><dt>تخفیف {% if order.discount_code %}({{ order.discount_code }}){% endif %}</dt><dd>− {{ order.discount_amount|money }}</dd></div>
+        {% endif %}
+        <div><dt>هزینه ارسال</dt><dd>{{ order.shipping|money if order.shipping else 'رایگان' }}</dd></div>
+        <div class="order-totals__total"><dt>مبلغ کل</dt><dd>{{ order.total|money }}</dd></div>
+      </dl>
+    </div>
+
+    <div class="panel panel--split">
+      <div>
+        <h2>اطلاعات گیرنده</h2>
+        <ul class="detail-list">
+          <li><span>نام</span><strong>{{ order.customer_name }}</strong></li>
+          <li><span>شماره تماس</span><strong>{{ order.phone|fa_digits }}</strong></li>
+          <li><span>نشانی</span><strong>{{ order.province }} {{ order.city }} — {{ order.address }}</strong></li>
+          {% if order.postal_code %}<li><span>کد پستی</span><strong>{{ order.postal_code|fa_digits }}</strong></li>{% endif %}
+          {% if order.note %}<li><span>توضیحات</span><strong>{{ order.note }}</strong></li>{% endif %}
+          <li><span>تاریخ ثبت</span><strong>{{ order.created_at|fa_date(with_time=True) }}</strong></li>
+        </ul>
+      </div>
+      <div class="info-stack">
+        <div class="info-block">
+          <h3>{{ icon('truck') }} ارسال سفارش</h3>
+          <p>{{ settings.shipping_info }}</p>
+        </div>
+        <div class="info-block">
+          <h3>{{ icon('headset') }} پشتیبانی</h3>
+          <p>برای هر سؤالی درباره این سفارش با شماره <a href="{{ tel_url }}">{{ support_phone_fa }}</a> تماس بگیرید.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

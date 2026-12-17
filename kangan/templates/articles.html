@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon, article_card %}
+{% block content %}
+<section class="page-head page-head--compact">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">صفحه اصلی</a><span>/</span><span>{{ heading }}</span>
+    </nav>
+    <h1>{{ heading }}</h1>
+    <p>محتوای آموزشی کنگان مودم برای انتخاب دقیق‌تر مودم و آشنایی با فناوری‌های شبکه.</p>
+  </div>
+</section>
+
+<section class="section section--flush">
+  <div class="container">
+    <div class="article-grid">
+      {% for post in posts %}
+        {{ article_card(post) }}
+      {% endfor %}
+    </div>
+    {% if not posts %}
+    <div class="empty-state empty-state--box">
+      <span class="empty-state__icon">{{ icon('message') }}</span>
+      <h2>محتوایی برای نمایش وجود ندارد</h2>
+      <p>به‌زودی مقالات جدید در این بخش منتشر می‌شود.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

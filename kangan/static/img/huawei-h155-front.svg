@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-label="مودم سیم‌کارتی هواوی H155-381">
+  <defs>
+    <linearGradient id="hBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f6f9fd"/><stop offset="1" stop-color="#dee8f4"/>
+    </linearGradient>
+    <linearGradient id="hEdge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e8f0f9"/>
+    </linearGradient>
+    <radialGradient id="hHalo" cx="50%" cy="42%" r="58%">
+      <stop offset="0" stop-color="#d8ecff" stop-opacity=".95"/><stop offset="1" stop-color="#d8ecff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="hShadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+  <ellipse cx="320" cy="340" rx="250" ry="232" fill="url(#hHalo)"/>
+  <ellipse cx="320" cy="556" rx="150" ry="20" fill="#0b2b57" opacity=".13" filter="url(#hShadow)"/>
+  <path d="M236 176h168a34 34 0 0 1 34 34v286a30 30 0 0 1-30 30H232a30 30 0 0 1-30-30V210a34 34 0 0 1 34-34z" fill="url(#hBody)" stroke="#d2dfee" stroke-width="3"/>
+  <path d="M202 250h236" stroke="#e6eef8" stroke-width="2"/>
+  <path d="M212 208h216" stroke="url(#hEdge)" stroke-width="6" stroke-linecap="round"/>
+  <rect x="272" y="288" width="96" height="96" rx="24" fill="#f9fcff" stroke="#e3edf8" stroke-width="2"/>
+  <g stroke="#1677ff" stroke-width="4.5" stroke-linecap="round" fill="none">
+    <path d="M294 344a30 30 0 0 1 52 0"/>
+    <path d="M306 356a14 14 0 0 1 28 0"/>
+  </g>
+  <circle cx="320" cy="368" r="4" fill="#1677ff"/>
+  <circle cx="320" cy="424" r="5" fill="#3ddc97"/>
+  <rect x="246" y="470" width="148" height="6" rx="3" fill="#eef4fb"/>
+  <path d="M266 556h108" stroke="#cfdcec" stroke-width="10" stroke-linecap="round"/>
+</svg>

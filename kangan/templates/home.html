@@ -1,0 +1,366 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon, product_card, article_card, stars %}
+{% block body_class %}page-home{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <div class="hero__panel">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__grid-bg" aria-hidden="true"></div>
+      <svg class="hero__waves" viewBox="0 0 640 640" fill="none" aria-hidden="true">
+        <circle cx="320" cy="320" r="120" stroke="rgba(120,196,255,.28)" stroke-width="1.2"/>
+        <circle cx="320" cy="320" r="190" stroke="rgba(120,196,255,.20)" stroke-width="1.2"/>
+        <circle cx="320" cy="320" r="260" stroke="rgba(120,196,255,.14)" stroke-width="1.2"/>
+        <circle cx="320" cy="320" r="330" stroke="rgba(120,196,255,.09)" stroke-width="1.2"/>
+        <circle cx="320" cy="320" r="400" stroke="rgba(120,196,255,.06)" stroke-width="1.2"/>
+      </svg>
+
+      <div class="hero__content">
+        <span class="hero__eyebrow">{{ icon('spark') }} فروشگاه تخصصی مودم‌های سیم‌کارتی</span>
+        <h1 class="hero__title">کنگان مودم</h1>
+        <p class="hero__subtitle">اینترنت پرسرعت، بدون محدودیت مکانی</p>
+        <p class="hero__desc">
+          با جدیدترین مودم‌های سیم‌کارتی 4G و 5G، دنیایی از سرعت، اتصال پایدار و آزادی در اینترنت را تجربه کنید.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--light btn--lg" href="/shop">مشاهده فروشگاه {{ icon('arrow-left') }}</a>
+          <a class="btn btn--outline-light btn--lg" href="{{ tel_url }}">{{ icon('headset') }} مشاوره خرید</a>
+        </div>
+        <ul class="hero__points">
+          <li>{{ icon('check') }} ضمانت اصالت کالا</li>
+          <li>{{ icon('check') }} ارسال به سراسر کشور</li>
+          <li>{{ icon('check') }} مشاوره پیش و پس از خرید</li>
+        </ul>
+      </div>
+
+      <div class="hero__showcase">
+        {% for card in cards[:2] %}
+        <a class="hero-product {{ 'hero-product--back' if loop.index == 2 }}" href="/product/{{ card.p.slug }}">
+          <img src="{{ card.image }}" alt="{{ card.p.name }}" width="520" height="520" decoding="async">
+          <span class="hero-product__label">
+            <strong>{{ card.p.brand }} {{ card.p.model }}</strong>
+            <small>{{ card.p.network }} · {{ card.p.price|money }}</small>
+          </span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust-strip" aria-label="خدمات کنگان مودم">
+  <div class="container trust-grid">
+    {% for key, title, text in trust_items %}
+    <div class="trust-item" data-reveal>
+      <span class="trust-item__icon">{{ icon(key) }}</span>
+      <div>
+        <strong>{{ title }}</strong>
+        <small>{{ text }}</small>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section" id="categories">
+  <div class="container">
+    <header class="section-head" data-reveal>
+      <span class="eyebrow">{{ icon('grid') }} دسته‌بندی محصولات</span>
+      <h2>دسته‌بندی محصولات کنگان مودم</h2>
+      <p>از مودم‌های نسل پنجم تا تجهیزات شبکه؛ هر چیزی که برای اینترنت پرسرعت نیاز دارید.</p>
+    </header>
+
+    <div class="category-grid">
+      {% set cat_icons = {'5g': 'wifi', '4g': 'layers', 'sim': 'sim', 'network': 'antenna'} %}
+      {% for cat in categories %}
+      <a class="category-card" href="/shop?category={{ cat.slug }}" data-reveal style="--i: {{ loop.index0 }}">
+        <span class="category-card__icon">{{ icon(cat_icons.get(cat.icon, 'sim')) }}</span>
+        <h3>{{ cat.name }}</h3>
+        <p>{{ cat.description }}</p>
+        <span class="category-card__link">مشاهده محصولات {{ icon('arrow-left') }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" id="featured">
+  <div class="container">
+    <header class="section-head section-head--row" data-reveal>
+      <div>
+        <span class="eyebrow">{{ icon('spark') }} پیشنهاد کنگان مودم</span>
+        <h2>محبوب‌ترین مودم‌های کنگان مودم</h2>
+        <p>محصولات ویژه با مشخصات شفاف و قیمت‌گذاری روشن؛ برای انتخاب دقیق‌تر، با ما مشورت کنید.</p>
+      </div>
+      <a class="btn btn--ghost" href="/shop">همه محصولات {{ icon('arrow-left') }}</a>
+    </header>
+
+    <div class="product-grid">
+      {% for card in cards %}
+        {{ product_card(card, csrf, path, fav_ids) }}
+      {% endfor %}
+    </div>
+
+    {% if not cards %}
+    <p class="empty-state">در حال حاضر محصولی برای نمایش وجود ندارد.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="promo" data-reveal>
+      <div class="promo__content">
+        <span class="promo__eyebrow">{{ icon('wifi') }} نسل پنجم اینترنت</span>
+        <h2>{{ settings.promo_title }}</h2>
+        <p>{{ settings.promo_text }}</p>
+        <ul class="promo__features">
+          <li>{{ icon('check') }} اینترنت 5G</li>
+          <li>{{ icon('check') }} اتصال بی‌سیم</li>
+          <li>{{ icon('check') }} مناسب خانه و محل کار</li>
+          <li>{{ icon('check') }} انتخاب میان مدل‌های متنوع</li>
+        </ul>
+        <a class="btn btn--light btn--lg" href="/shop?network=5G">{{ settings.promo_cta }} {{ icon('arrow-left') }}</a>
+      </div>
+      <div class="promo__media">
+        <img src="/static/img/promo-5g.jpg" alt="مودم 5G کنگان مودم" width="1200" height="675" loading="lazy" decoding="async">
+        <span class="promo__badge">{{ icon('wifi') }} 5G</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <header class="section-head" data-reveal>
+      <span class="eyebrow">{{ icon('shield') }} اعتماد شما، اولویت ما</span>
+      <h2>چرا کنگان مودم؟</h2>
+      <p>تجربه‌ای متفاوت از خرید مودم؛ با اطلاعات دقیق، مشاوره واقعی و پشتیبانی انسانی.</p>
+    </header>
+    <div class="why-grid">
+      {% for key, title, text in why_items %}
+      <article class="why-card" data-reveal>
+        <span class="why-card__icon">{{ icon(key) }}</span>
+        <h3>{{ title }}</h3>
+        <p>{{ text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if cards|length >= 2 %}
+<section class="section section--tight">
+  <div class="container">
+    <header class="section-head section-head--row" data-reveal>
+      <div>
+        <span class="eyebrow">{{ icon('compare') }} انتخاب آگاهانه</span>
+        <h2>مقایسه مودم‌ها در یک نگاه</h2>
+        <p>مشخصات فنی ثبت‌شده در فروشگاه را کنار هم ببینید؛ مشخصات نامشخص با «اطلاعات تکمیلی به‌زودی» نمایش داده می‌شود.</p>
+      </div>
+      <a class="btn btn--ghost" href="/compare">مقایسه محصولات {{ icon('arrow-left') }}</a>
+    </header>
+
+    <div class="compare-wrap" data-reveal>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th scope="col">مشخصات</th>
+            {% for card in cards[:2] %}
+            <th scope="col">
+              <div class="compare-head">
+                <img src="{{ card.image }}" alt="{{ card.p.name }}" width="180" height="180" loading="lazy">
+                <strong>{{ card.p.name }}</strong>
+                <span>{{ card.p.price|money }}</span>
+                <form method="post" action="/compare/toggle" data-ajax>
+                  <input type="hidden" name="product_id" value="{{ card.p.id }}">
+                  <input type="hidden" name="csrf" value="{{ csrf }}">
+                  <button class="btn btn--ghost btn--sm" type="submit">
+                    {{ icon('check') if card.p.id in compare_ids else icon('compare') }}
+                    {{ 'در لیست مقایسه' if card.p.id in compare_ids else 'افزودن به مقایسه' }}
+                  </button>
+                </form>
+              </div>
+            </th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for field in ['برند', 'مدل', 'نوع مودم', 'نسل شبکه', 'باندهای فرکانسی', 'استاندارد وای‌فای', 'تعداد پورت‌های LAN', 'تعداد کاربران هم‌زمان', 'قابلیت اتصال آنتن خارجی'] %}
+          <tr>
+            <th scope="row">{{ field }}</th>
+            {% for card in cards[:2] %}
+            <td class="{{ 'is-muted' if spec_value(card.p, field) == 'اطلاعات تکمیلی به‌زودی' }}">{{ spec_value(card.p, field) }}</td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+          <tr>
+            <th scope="row">قیمت</th>
+            {% for card in cards[:2] %}<td class="is-price">{{ card.p.price|money }}</td>{% endfor %}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="container">
+    <header class="section-head" data-reveal>
+      <span class="eyebrow">{{ icon('layers') }} راهنمای خرید</span>
+      <h2>برای خرید مودم مناسب به راهنمایی نیاز دارید؟</h2>
+      <p>انتخاب مودم مناسب به نوع استفاده، پوشش شبکه و نیاز اینترنتی شما بستگی دارد.</p>
+    </header>
+    <div class="guide-grid">
+      {% for post in guides[:3] %}
+      <a class="guide-card" href="/guides/{{ post.slug }}" data-reveal>
+        <span class="guide-card__cover"><img src="{{ post.cover }}" alt="{{ post.title }}" width="800" height="450" loading="lazy"></span>
+        <div class="guide-card__body">
+          <h3>{{ post.title }}</h3>
+          <p>{{ post.excerpt }}</p>
+          <span class="guide-card__more">مطالعه راهنما {{ icon('arrow-left') }}</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="support">
+  <div class="container">
+    <div class="support" data-reveal>
+      <div class="support__text">
+        <span class="eyebrow eyebrow--light">{{ icon('headset') }} پشتیبانی کنگان مودم</span>
+        <h2>ما همیشه کنار شما هستیم</h2>
+        <p>برای انتخاب مودم مناسب، بررسی سازگاری شبکه و دریافت راهنمایی خرید با ما تماس بگیرید.</p>
+        <div class="support__actions">
+          <a class="btn btn--light btn--lg" href="{{ tel_url }}">{{ icon('phone') }} تماس با پشتیبانی</a>
+          <a class="btn btn--whatsapp btn--lg" href="{{ whatsapp_url }}" target="_blank" rel="noopener">{{ icon('whatsapp') }} مشاوره از طریق واتساپ</a>
+        </div>
+      </div>
+      <div class="support__card">
+        <span class="support__card-label">شماره پشتیبانی</span>
+        <a class="support__phone" href="{{ tel_url }}">{{ support_phone_fa }}</a>
+        <p>پیش از خرید درباره سازگاری سیم‌کارت، پوشش شبکه منطقه و مدل مناسب سؤال کنید.</p>
+        <span class="support__note">{{ icon('clock') }} پاسخ‌گویی در ساعات کاری فروشگاه</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if testimonials %}
+<section class="section">
+  <div class="container">
+    <header class="section-head" data-reveal>
+      <span class="eyebrow">{{ icon('quote') }} نظرات مشتریان</span>
+      <h2>تجربه خرید مشتریان کنگان مودم</h2>
+      <p>تا زمان ثبت دیدگاه‌های واقعی و تأییدشده، نمونه‌های زیر با برچسب «نمونه» نمایش داده می‌شوند.</p>
+    </header>
+    <div class="testimonial-grid">
+      {% for review in testimonials %}
+      <article class="testimonial" data-reveal>
+        <div class="testimonial__head">
+          <span class="avatar">{{ review.author[:1] }}</span>
+          <div>
+            <strong>{{ review.author }}</strong>
+            <small>{{ review.product_name or 'خرید از کنگان مودم' }}</small>
+          </div>
+          <span class="chip chip--sample">نمونه</span>
+        </div>
+        {{ stars(review.rating) }}
+        <p>«{{ review.body }}»</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="stats-section">
+  <div class="container stats-grid">
+    <div class="stat" data-reveal>
+      <strong>{{ stats.products|fa }}</strong>
+      <span>تعداد محصولات</span>
+    </div>
+    <div class="stat" data-reveal>
+      <strong>{{ stats.orders|fa }}</strong>
+      <span>سفارش‌های ثبت‌شده</span>
+    </div>
+    <div class="stat" data-reveal>
+      <strong>{{ stats.customers|fa }}</strong>
+      <span>مشتریان</span>
+    </div>
+    <div class="stat" data-reveal>
+      <strong>{{ stats.years|fa_digits if stats.years else '—' }}</strong>
+      <span>سال‌های فعالیت</span>
+    </div>
+  </div>
+  <p class="stats-note">این اعداد به‌صورت خودکار از فروشگاه به‌روزرسانی می‌شوند.</p>
+</section>
+
+<section class="section">
+  <div class="container">
+    <header class="section-head section-head--row" data-reveal>
+      <div>
+        <span class="eyebrow">{{ icon('message') }} بلاگ کنگان مودم</span>
+        <h2>دنیای اینترنت و تکنولوژی</h2>
+        <p>مقالات آموزشی برای انتخاب بهتر، پیش از خرید مودم.</p>
+      </div>
+      <a class="btn btn--ghost" href="/blog">همه مقالات {{ icon('arrow-left') }}</a>
+    </header>
+    <div class="article-grid">
+      {% for post in blog[:3] %}
+        {{ article_card(post) }}
+      {% endfor %}
+    </div>
+    {% if blog|length > 3 %}
+    <div class="article-grid article-grid--two">
+      {% for post in blog[3:5] %}
+        {{ article_card(post) }}
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="newsletter" data-reveal>
+      <div class="newsletter__text">
+        <h2>از جدیدترین مودم‌ها باخبر شو</h2>
+        <p>جدیدترین محصولات، پیشنهادهای ویژه و اخبار دنیای اینترنت را از کنگان مودم دنبال کن.</p>
+      </div>
+      <form class="newsletter__form" method="post" action="/newsletter" data-ajax data-toast="newsletter" novalidate>
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <label class="sr-only" for="newsletterEmail">آدرس ایمیل</label>
+        <input id="newsletterEmail" type="email" name="email" placeholder="آدرس ایمیل خود را وارد کنید" autocomplete="email" required>
+        <button class="btn btn--light" type="submit">عضویت در خبرنامه</button>
+        <span class="form-note" data-form-note role="status"></span>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="container faq-wrap">
+    <header class="section-head" data-reveal>
+      <span class="eyebrow">{{ icon('support') }} پاسخ پرسش‌های شما</span>
+      <h2>سوالات متداول</h2>
+      <p>اگر پاسخ سؤال خود را پیدا نکردید، با پشتیبانی کنگان مودم تماس بگیرید.</p>
+    </header>
+    <div class="faq-list">
+      {% for question, answer in faqs %}
+      <details class="faq-item" data-reveal {{ 'open' if loop.first }}>
+        <summary>
+          <span>{{ question }}</span>
+          <span class="faq-item__icon">{{ icon('chevron-down') }}</span>
+        </summary>
+        <p>{{ answer }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

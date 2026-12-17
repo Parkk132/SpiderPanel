@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if meta_title %}{{ meta_title }} | کنگان مودم{% else %}کنگان مودم | اینترنت پرسرعت، بدون محدودیت مکانی{% endif %}</title>
+  <meta name="description" content="{{ meta_description or 'کنگان مودم؛ فروشگاه تخصصی مودم‌های سیم‌کارتی 4G و 5G، تجهیزات شبکه و آنتن. مشاوره تخصصی خرید، ضمانت اصالت کالا و ارسال به سراسر کشور.' }}">
+  <meta name="theme-color" content="#071C3A">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="کنگان مودم">
+  <meta property="og:title" content="{% if meta_title %}{{ meta_title }} | کنگان مودم{% else %}کنگان مودم | اینترنت پرسرعت، بدون محدودیت مکانی{% endif %}">
+  <meta property="og:description" content="{{ meta_description or 'فروشگاه تخصصی مودم‌های سیم‌کارتی 4G و 5G در ایران.' }}">
+  {% if noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  <link rel="preload" href="/static/fonts/Vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/site.css?v=2">
+  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
+  {% block header %}{% include "partials/header.html" %}{% endblock %}
+
+  <div class="toast-stack" id="toastStack" aria-live="polite">
+    {% if flash %}<div class="toast toast--ok" role="status">{{ flash }}</div>{% endif %}
+    {% if error %}<div class="toast toast--err" role="alert">{{ error }}</div>{% endif %}
+  </div>
+
+  <main id="main">{% block content %}{% endblock %}</main>
+
+  {% block footer %}{% include "partials/footer.html" %}{% endblock %}
+  {% block mobile_nav %}{% include "partials/mobile-nav.html" %}{% endblock %}
+
+  <script src="/static/js/site.js?v=2" defer></script>
+</body>
+</html>

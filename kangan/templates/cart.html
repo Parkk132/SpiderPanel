@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+{% block content %}
+<section class="page-head page-head--compact">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">صفحه اصلی</a><span>/</span><span>سبد خرید</span>
+    </nav>
+    <h1>سبد خرید</h1>
+  </div>
+</section>
+
+<section class="section section--flush">
+  <div class="container">
+    {% if totals.lines %}
+    <div class="cart-layout">
+      <div class="cart-items">
+        {% for line in totals.lines %}
+        <article class="cart-row">
+          <a class="cart-row__img" href="/product/{{ line.product.slug }}">
+            <img src="{{ line.image }}" alt="{{ line.product.name }}" width="160" height="160" loading="lazy">
+          </a>
+          <div class="cart-row__info">
+            <h2><a href="/product/{{ line.product.slug }}">{{ line.product.name }}</a></h2>
+            <p class="muted">{{ line.product.brand }} {{ line.product.model }} · {{ line.product.network }}</p>
+            <span class="stock {{ 'is-out' if not line.product.stock }}">{{ 'موجود در انبار' if line.product.stock else 'ناموجود' }}</span>
+          </div>
+          <div class="cart-row__price">
+            <strong>{{ line.price|money }}</strong>
+            <small class="muted">قیمت واحد</small>
+          </div>
+          <form class="cart-row__qty" method="post" action="/cart/update" data-ajax>
+            <input type="hidden" name="product_id" value="{{ line.product.id }}">
+            <input type="hidden" name="csrf" value="{{ csrf }}">
+            <input type="hidden" name="next" value="/cart">
+            <div class="qty" data-qty>
+              <button type="button" data-qty-step="-1" aria-label="کاهش تعداد">{{ icon('minus') }}</button>
+              <input type="number" name="qty" value="{{ line.qty }}" min="1" max="10" aria-label="تعداد">
+              <button type="button" data-qty-step="1" aria-label="افزایش تعداد">{{ icon('plus') }}</button>
+            </div>
+            <button class="link-btn" type="submit">به‌روزرسانی</button>
+          </form>
+          <div class="cart-row__total">
+            <strong>{{ line.line_total|money }}</strong>
+            <form method="post" action="/cart/remove" data-ajax>
+              <input type="hidden" name="product_id" value="{{ line.product.id }}">
+              <input type="hidden" name="csrf" value="{{ csrf }}">
+              <input type="hidden" name="next" value="/cart">
+              <button class="icon-btn icon-btn--danger" type="submit" aria-label="حذف از سبد خرید">{{ icon('trash') }}</button>
+            </form>
+          </div>
+        </article>
+        {% endfor %}
+
+        <a class="cart-continue" href="/shop">{{ icon('arrow-left') }} ادامه خرید از فروشگاه</a>
+      </div>
+
+      <aside class="cart-summary">
+        <h2>خلاصه سفارش</h2>
+        <dl>
+          <div><dt>تعداد اقلام</dt><dd>{{ totals.count|fa }} عدد</dd></div>
+          <div><dt>جمع کالاها</dt><dd>{{ totals.subtotal|money }}</dd></div>
+          <div><dt>هزینه ارسال</dt><dd>{{ totals.shipping|money if totals.shipping else 'رایگان' }}</dd></div>
+          <div class="cart-summary__total"><dt>مبلغ قابل پرداخت</dt><dd>{{ totals.total|money }}</dd></div>
+        </dl>
+        <a class="btn btn--primary btn--lg btn--block" href="/checkout">تکمیل سفارش {{ icon('arrow-left') }}</a>
+        <p class="cart-summary__note">{{ icon('shield') }} سفارش شما پس از تأیید تلفنی برای ارسال آماده می‌شود.</p>
+        <a class="link-btn" href="{{ tel_url }}">{{ icon('headset') }} مشاوره خرید: {{ support_phone_fa }}</a>
+      </aside>
+    </div>
+    {% else %}
+    <div class="empty-state empty-state--box">
+      <span class="empty-state__icon">{{ icon('cart') }}</span>
+      <h2>سبد خرید شما خالی است</h2>
+      <p>محصول مورد نظر خود را انتخاب کنید و به سبد خرید اضافه کنید.</p>
+      <div class="empty-state__actions">
+        <a class="btn btn--primary" href="/shop">مشاهده محصولات</a>
+        <a class="btn btn--ghost" href="/guides">راهنمای خرید</a>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

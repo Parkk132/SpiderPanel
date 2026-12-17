@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon, product_card, stars %}
+{% block content %}
+<section class="page-head page-head--compact">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">صفحه اصلی</a><span>/</span>
+      <a href="/shop">فروشگاه</a><span>/</span>
+      <span>{{ product.name }}</span>
+    </nav>
+  </div>
+</section>
+
+<section class="section section--flush">
+  <div class="container product-layout">
+    <div class="product-gallery">
+      <div class="product-gallery__main">
+        {% if product.badge %}<span class="p-card__badge">{{ product.badge }}</span>{% endif %}
+        <img id="galleryMain" src="{{ images[0] }}" alt="{{ product.name }}" width="900" height="900" data-gallery-main>
+      </div>
+      {% if images|length > 1 %}
+      <div class="product-gallery__thumbs" role="tablist" aria-label="تصاویر محصول">
+        {% for image in images %}
+        <button type="button" class="gallery-thumb {{ 'is-active' if loop.first }}" data-gallery-src="{{ image }}" role="tab" aria-selected="{{ 'true' if loop.first else 'false' }}" aria-label="تصویر {{ loop.index }}">
+          <img src="{{ image }}" alt="" width="160" height="160" loading="lazy">
+        </button>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="product-info">
+      <span class="p-card__cat">{{ product.category_name or 'مودم سیم‌کارتی' }}</span>
+      <h1>{{ product.name }}</h1>
+      <p class="product-info__desc">{{ product.short_desc }}</p>
+
+      <div class="product-info__meta">
+        {% if rating %}
+        <span class="product-rating">{{ stars(rating) }} <strong>{{ rating|fa }}</strong> <span class="muted">({{ review_count|fa }} دیدگاه)</span></span>
+        {% else %}
+        <span class="muted">امتیاز پس از ثبت دیدگاه واقعی نمایش داده می‌شود</span>
+        {% endif %}
+        <span class="stock {{ 'is-out' if not product.stock }}">{{ 'موجود در انبار' if product.stock else 'ناموجود' }}</span>
+      </div>
+
+      <div class="product-buy">
+        <div class="price price--lg">
+          <strong>{{ product.price|money }}</strong>
+          {% if product.old_price %}<del>{{ product.old_price|money }}</del>{% endif %}
+        </div>
+        <form class="buy-form" method="post" action="/cart/add" data-ajax data-toast="cart">
+          <input type="hidden" name="product_id" value="{{ product.id }}">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <input type="hidden" name="next" value="/cart">
+          <div class="qty" data-qty>
+            <button type="button" data-qty-step="-1" aria-label="کاهش تعداد">{{ icon('minus') }}</button>
+            <input type="number" name="qty" value="1" min="1" max="10" aria-label="تعداد">
+            <button type="button" data-qty-step="1" aria-label="افزایش تعداد">{{ icon('plus') }}</button>
+          </div>
+          <button class="btn btn--primary btn--lg" type="submit" {{ 'disabled' if not product.stock }}>{{ icon('cart') }} افزودن به سبد خرید</button>
+        </form>
+        <div class="buy-actions">
+          <form method="post" action="/favorites/toggle" data-ajax data-toast="fav">
+            <input type="hidden" name="product_id" value="{{ product.id }}">
+            <input type="hidden" name="csrf" value="{{ csrf }}">
+            <input type="hidden" name="next" value="{{ path }}">
+            <button class="btn btn--ghost btn--sm {{ 'is-on' if product.id in fav_ids }}" type="submit">{{ icon('heart') }} {{ 'در علاقه‌مندی‌ها' if product.id in fav_ids else 'افزودن به علاقه‌مندی‌ها' }}</button>
+          </form>
+          <form method="post" action="/compare/toggle" data-ajax>
+            <input type="hidden" name="product_id" value="{{ product.id }}">
+            <input type="hidden" name="csrf" value="{{ csrf }}">
+            <input type="hidden" name="next" value="/compare">
+            <button class="btn btn--ghost btn--sm" type="submit">{{ icon('compare') }} {{ 'در لیست مقایسه' if in_compare else 'افزودن به مقایسه' }}</button>
+          </form>
+        </div>
+      </div>
+
+      <ul class="product-assurance">
+        <li>{{ icon('shield') }} ضمانت اصالت کالا</li>
+        <li>{{ icon('truck') }} ارسال به سراسر کشور</li>
+        <li>{{ icon('headset') }} مشاوره تخصصی خرید</li>
+      </ul>
+
+      <div class="product-short-specs">
+        <h2>ویژگی‌های کلیدی</h2>
+        <ul>
+          {% for feature in features %}
+          <li>{{ icon('check') }} {{ feature }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container product-details">
+    <div class="panel">
+      <h2>توضیحات محصول</h2>
+      <p class="lead">{{ product.description }}</p>
+      <p class="muted">
+        اطلاعات فنی این صفحه بر اساس داده‌های ثبت‌شده در فروشگاه نمایش داده می‌شود. مشخصاتی که هنوز تأیید نشده‌اند با عنوان «اطلاعات تکمیلی به‌زودی» درج می‌شوند و به‌روزرسانی آن‌ها از طریق پنل مدیریت انجام می‌شود.
+      </p>
+    </div>
+
+    <div class="panel">
+      <h2>مشخصات فنی</h2>
+      <table class="spec-table">
+        <tbody>
+          {% for spec in specs %}
+          <tr>
+            <th scope="row">{{ spec.label }}</th>
+            <td class="{{ 'is-muted' if spec.value == 'اطلاعات تکمیلی به‌زودی' }}">{{ spec.value }}</td>
+          </tr>
+          {% endfor %}
+          <tr>
+            <th scope="row">قیمت</th>
+            <td class="is-price">{{ product.price|money }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel panel--split">
+      <div>
+        <h2>مزایای محصول</h2>
+        <ul class="check-list">
+          {% for feature in features %}
+          <li>{{ icon('check') }} {{ feature }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="info-stack">
+        <div class="info-block">
+          <h3>{{ icon('layers') }} سازگاری</h3>
+          <p>سازگاری سیم‌کارت و شبکه به مدل دستگاه و اپراتور شما بستگی دارد. پیش از خرید با پشتیبانی کنگان مودم مشورت کنید.</p>
+        </div>
+        <div class="info-block">
+          <h3>{{ icon('shield') }} گارانتی</h3>
+          <p>{{ settings.warranty_info }}</p>
+        </div>
+        <div class="info-block">
+          <h3>{{ icon('truck') }} ارسال سفارش</h3>
+          <p>{{ settings.shipping_info }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>دیدگاه‌های مشتریان</h2>
+        <span class="muted">{{ reviews|length|fa }} دیدگاه ثبت‌شده</span>
+      </div>
+
+      {% if reviews %}
+      <div class="review-list">
+        {% for review in reviews %}
+        <article class="review">
+          <div class="review__head">
+            <span class="avatar">{{ review.author[:1] }}</span>
+            <div>
+              <strong>{{ review.author }}</strong>
+              {{ stars(review.rating, 'stars--sm') }}
+            </div>
+            {% if review.is_sample %}<span class="chip chip--sample">نمونه</span>{% endif %}
+            <time class="muted">{{ review.created_at|fa_date }}</time>
+          </div>
+          <p>{{ review.body }}</p>
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="empty-inline">هنوز دیدگاهی برای این محصول ثبت نشده است. اولین دیدگاه را شما بنویسید.</p>
+      {% endif %}
+
+      <form class="review-form" method="post" action="/product/{{ product.slug }}/review">
+        <h3>ثبت دیدگاه</h3>
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <div class="form-row">
+          <label>
+            <span>نام شما</span>
+            <input type="text" name="author" required minlength="2" autocomplete="name">
+          </label>
+          <label>
+            <span>امتیاز</span>
+            <select name="rating">
+              <option value="5">۵ — عالی</option>
+              <option value="4">۴ — خوب</option>
+              <option value="3">۳ — متوسط</option>
+              <option value="2">۲ — ضعیف</option>
+              <option value="1">۱ — نامناسب</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          <span>متن دیدگاه</span>
+          <textarea name="body" rows="4" required minlength="10" placeholder="تجربه خود از این محصول را بنویسید…"></textarea>
+        </label>
+        <button class="btn btn--primary" type="submit">ثبت دیدگاه</button>
+        <p class="form-hint">دیدگاه شما پس از تأیید مدیر فروشگاه نمایش داده می‌شود.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+{% if related %}
+<section class="section">
+  <div class="container">
+    <header class="section-head section-head--row">
+      <div>
+        <span class="eyebrow">{{ icon('layers') }} محصولات مرتبط</span>
+        <h2>شاید این محصولات را هم بخواهید</h2>
+      </div>
+      <a class="btn btn--ghost" href="/shop">همه محصولات {{ icon('arrow-left') }}</a>
+    </header>
+    <div class="product-grid">
+      {% for card in related %}
+        {{ product_card(card, csrf, path, fav_ids) }}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

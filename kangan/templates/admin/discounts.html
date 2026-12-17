@@ -1,0 +1,43 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<div class="admin-grid">
+  <section class="panel">
+    <div class="panel-head"><h2>کدهای تخفیف</h2></div>
+    {% if discounts %}
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>کد</th><th>درصد</th><th>وضعیت</th><th></th></tr></thead>
+        <tbody>
+          {% for discount in discounts %}
+          <tr>
+            <td dir="ltr">{{ discount.code }}</td>
+            <td>{{ discount.percent|fa }}٪</td>
+            <td><span class="chip {{ 'chip--ok' if discount.is_active else 'chip--muted' }}">{{ 'فعال' if discount.is_active else 'غیرفعال' }}</span></td>
+            <td class="table-actions">
+              <form method="post" action="/admin/discounts/{{ discount.id }}/delete" onsubmit="return confirm('این کد حذف شود؟')">
+                <input type="hidden" name="csrf" value="{{ csrf }}">
+                <button class="btn btn--ghost btn--sm btn--danger" type="submit">حذف</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="empty-inline">کد تخفیفی ثبت نشده است.</p>
+    {% endif %}
+  </section>
+
+  <section class="panel admin-form">
+    <h2>افزودن کد تخفیف</h2>
+    <form method="post" action="/admin/discounts/save">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <label><span>کد تخفیف</span><input type="text" name="code" dir="ltr" required minlength="3" placeholder="KANGAN10"></label>
+      <label><span>درصد تخفیف</span><input type="number" name="percent" value="10" min="1" max="90"></label>
+      <button class="btn btn--primary btn--sm" type="submit">ذخیره کد</button>
+    </form>
+    <p class="form-hint">کد تخفیف در صفحه تکمیل سفارش توسط مشتری وارد می‌شود.</p>
+  </section>
+</div>
+{% endblock %}

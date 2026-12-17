@@ -1,0 +1,65 @@
+{
+  "log": {
+    "loglevel": "warning"
+  },
+  "inbounds": [
+    {
+      "tag": "inbound-default-reality",
+      "listen": "0.0.0.0",
+      "port": 8443,
+      "protocol": "vless",
+      "settings": {
+        "clients": [
+          {
+            "id": "42617fbb-7bb4-45be-93b0-7b6023a24f7f",
+            "flow": ""
+          }
+        ],
+        "decryption": "none"
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "reality",
+        "realitySettings": {
+          "show": false,
+          "target": "is1-ssl.mzstatic.com:443",
+          "xver": 0,
+          "serverNames": [
+            "is1-ssl.mzstatic.com"
+          ],
+          "privateKey": "MPLVlX54Ddj7zxa1KCadW4ytxxa4hSmsJZz8q5L_g20",
+          "shortIds": [
+            "7f007065c7"
+          ]
+        },
+        "xhttpSettings": {
+          "path": "/",
+          "host": "",
+          "mode": "stream-up",
+          "xPaddingBytes": "100-1000",
+          "scMaxEachPostBytes": "1000000",
+          "scMaxBufferedPosts": 30,
+          "scStreamUpServerSecs": "20-80"
+        }
+      },
+      "sniffing": {
+        "enabled": true,
+        "destOverride": [
+          "http",
+          "tls",
+          "quic"
+        ]
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "protocol": "freedom",
+      "tag": "direct"
+    }
+  ],
+  "routing": {
+    "domainStrategy": "IPIfNonMatch",
+    "rules": []
+  }
+}

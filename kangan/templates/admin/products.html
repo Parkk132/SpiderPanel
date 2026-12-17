@@ -1,0 +1,46 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<section class="panel">
+  <div class="panel-head">
+    <h2>محصولات فروشگاه</h2>
+    <a class="btn btn--primary btn--sm" href="/admin/products/new">افزودن محصول</a>
+  </div>
+
+  {% if products %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr><th>تصویر</th><th>نام</th><th>دسته</th><th>قیمت</th><th>موجودی</th><th>وضعیت</th><th>عملیات</th></tr>
+      </thead>
+      <tbody>
+        {% for product in products %}
+        <tr>
+          <td><img class="admin-thumb" src="{{ product_images(product)[0] }}" alt="" width="56" height="56" loading="lazy"></td>
+          <td>
+            <strong>{{ product.name }}</strong>
+            <small class="muted">{{ product.brand }} {{ product.model }}</small>
+          </td>
+          <td>{{ product.category_name or '—' }}</td>
+          <td>{{ product.price|money }}</td>
+          <td>{{ product.stock|fa }}</td>
+          <td>
+            <span class="chip {{ 'chip--ok' if product.is_active else 'chip--muted' }}">{{ 'فعال' if product.is_active else 'غیرفعال' }}</span>
+            {% if product.is_featured %}<span class="chip chip--soft">ویژه</span>{% endif %}
+          </td>
+          <td class="table-actions">
+            <a class="btn btn--ghost btn--sm" href="/admin/products/{{ product.id }}/edit">ویرایش</a>
+            <form method="post" action="/admin/products/{{ product.id }}/delete" onsubmit="return confirm('این محصول حذف شود؟')">
+              <input type="hidden" name="csrf" value="{{ csrf }}">
+              <button class="btn btn--ghost btn--sm btn--danger" type="submit">حذف</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="empty-inline">محصولی ثبت نشده است. با دکمه «افزودن محصول» شروع کنید.</p>
+  {% endif %}
+</section>
+{% endblock %}

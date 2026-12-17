@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon, product_card %}
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">صفحه اصلی</a>
+      <span>/</span>
+      <span>{{ active_category.name if active_category else 'فروشگاه' }}</span>
+    </nav>
+    <h1>{{ active_category.name if active_category else 'فروشگاه کنگان مودم' }}</h1>
+    <p>{{ active_category.description if active_category else 'مودم‌های سیم‌کارتی 4G و 5G، تجهیزات شبکه و آنتن؛ با مشخصات شفاف و مشاوره تخصصی.' }}</p>
+  </div>
+</section>
+
+<section class="section section--flush">
+  <div class="container shop-layout">
+    <aside class="shop-sidebar">
+      <form class="filters" method="get" action="/shop" data-filter-form>
+        <div class="filters__head">
+          <strong>{{ icon('filter') }} فیلترها</strong>
+          <a href="/shop" class="filters__reset">حذف فیلترها</a>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label" for="filterQ">جستجو</label>
+          <input id="filterQ" type="search" name="q" value="{{ filters.q }}" placeholder="نام، برند یا مدل…">
+        </div>
+
+        <fieldset class="filter-group">
+          <legend class="filter-label">دسته‌بندی</legend>
+          <label class="radio-row">
+            <input type="radio" name="category" value="" {{ 'checked' if not filters.category }}>
+            <span>همه محصولات</span>
+          </label>
+          {% for cat in categories %}
+          <label class="radio-row">
+            <input type="radio" name="category" value="{{ cat.slug }}" {{ 'checked' if filters.category == cat.slug }}>
+            <span>{{ cat.name }}</span>
+          </label>
+          {% endfor %}
+        </fieldset>
+
+        <fieldset class="filter-group">
+          <legend class="filter-label">نسل شبکه</legend>
+          <div class="chip-row">
+            <label class="chip-radio">
+              <input type="radio" name="network" value="" {{ 'checked' if not filters.network }}>
+              <span>همه</span>
+            </label>
+            <label class="chip-radio">
+              <input type="radio" name="network" value="5G" {{ 'checked' if filters.network == '5G' }}>
+              <span>5G</span>
+            </label>
+            <label class="chip-radio">
+              <input type="radio" name="network" value="4G" {{ 'checked' if filters.network == '4G' }}>
+              <span>4G</span>
+            </label>
+          </div>
+        </fieldset>
+
+        {% if brands %}
+        <fieldset class="filter-group">
+          <legend class="filter-label">برند</legend>
+          <label class="radio-row">
+            <input type="radio" name="brand" value="" {{ 'checked' if not filters.brand }}>
+            <span>همه برندها</span>
+          </label>
+          {% for brand in brands %}
+          <label class="radio-row">
+            <input type="radio" name="brand" value="{{ brand }}" {{ 'checked' if filters.brand == brand }}>
+            <span>{{ brand }}</span>
+          </label>
+          {% endfor %}
+        </fieldset>
+        {% endif %}
+
+        <div class="filter-group">
+          <label class="filter-label" for="filterSort">مرتب‌سازی</label>
+          <select id="filterSort" name="sort">
+            <option value="" {{ 'selected' if not filters.sort }}>پیشنهاد کنگان مودم</option>
+            <option value="price_asc" {{ 'selected' if filters.sort == 'price_asc' }}>ارزان‌ترین</option>
+            <option value="price_desc" {{ 'selected' if filters.sort == 'price_desc' }}>گران‌ترین</option>
+            <option value="newest" {{ 'selected' if filters.sort == 'newest' }}>جدیدترین</option>
+          </select>
+        </div>
+
+        <button class="btn btn--primary btn--block" type="submit">اعمال فیلترها</button>
+      </form>
+    </aside>
+
+    <div class="shop-main">
+      <div class="shop-toolbar">
+        <span class="shop-count">{{ cards|length|fa }} محصول</span>
+        {% if filters.q or filters.category or filters.network or filters.brand %}
+        <div class="active-filters">
+          {% if filters.q %}<span class="chip chip--soft">جستجو: {{ filters.q }}</span>{% endif %}
+          {% if filters.network %}<span class="chip chip--soft">{{ filters.network }}</span>{% endif %}
+          {% if filters.brand %}<span class="chip chip--soft">{{ filters.brand }}</span>{% endif %}
+        </div>
+        {% endif %}
+      </div>
+
+      {% if cards %}
+      <div class="product-grid">
+        {% for card in cards %}
+          {{ product_card(card, csrf, path, fav_ids) }}
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state empty-state--box">
+        <span class="empty-state__icon">{{ icon('search') }}</span>
+        <h2>محصولی با این فیلترها پیدا نشد</h2>
+        <p>فیلترها را تغییر دهید یا برای انتخاب مدل مناسب با کارشناسان کنگان مودم تماس بگیرید.</p>
+        <div class="empty-state__actions">
+          <a class="btn btn--primary" href="/shop">مشاهده همه محصولات</a>
+          <a class="btn btn--ghost" href="{{ tel_url }}">{{ icon('phone') }} مشاوره خرید</a>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

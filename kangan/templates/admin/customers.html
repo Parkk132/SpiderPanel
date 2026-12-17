@@ -1,0 +1,59 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<section class="panel">
+  <div class="panel-head"><h2>مشتریان</h2></div>
+  {% if customers %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>نام</th><th>ایمیل</th><th>تلفن</th><th>سفارش‌ها</th><th>ثبت‌نام</th><th>ذخیره</th></tr></thead>
+      <tbody>
+        {% for customer in customers %}
+        <tr>
+          <td>
+            <form class="inline-form" method="post" action="/admin/customers/{{ customer.id }}/save">
+              <input type="hidden" name="csrf" value="{{ csrf }}">
+              <input type="text" name="name" value="{{ customer.name }}" aria-label="نام">
+          </td>
+          <td dir="ltr">{{ customer.email }}</td>
+          <td><input type="tel" name="phone" value="{{ customer.phone or '' }}" aria-label="تلفن"></td>
+          <td>{{ customer.order_count|fa }}</td>
+          <td>{{ customer.created_at|fa_date }}</td>
+          <td><button class="btn btn--ghost btn--sm" type="submit">ذخیره</button></form></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="empty-inline">هنوز مشتری ثبت‌نام نکرده است.</p>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <h2>بازنشانی رمز مشتری</h2>
+  <form class="form-row" method="post" action="/admin/customers/0/password" id="passwordForm">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>
+      <span>مشتری</span>
+      <select id="customerSelect">
+        {% for customer in customers %}
+        <option value="{{ customer.id }}">{{ customer.name }} — {{ customer.email }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      <span>رمز عبور جدید (حداقل ۶ کاراکتر)</span>
+      <input type="password" name="password" minlength="6" required>
+    </label>
+    <button class="btn btn--primary btn--sm" type="submit">تغییر رمز</button>
+  </form>
+  <p class="form-hint">با انتخاب مشتری، رمز عبور جدید برای همان حساب ذخیره می‌شود.</p>
+</section>
+
+<script>
+  document.getElementById('passwordForm').addEventListener('submit', function () {
+    var select = document.getElementById('customerSelect');
+    this.action = '/admin/customers/' + select.value + '/password';
+  });
+</script>
+{% endblock %}

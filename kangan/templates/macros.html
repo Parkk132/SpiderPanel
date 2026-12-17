@@ -1,0 +1,68 @@
+{% macro icon(name, cls='') -%}
+<svg class="icon {{ cls }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{{ ICONS.get(name, '')|safe }}</svg>
+{%- endmacro %}
+
+{% macro stars(value, cls='') -%}
+<span class="stars {{ cls }}" aria-label="{{ value|fa }} از ۵">
+  {% for i in range(1, 6) %}<span class="star {{ 'is-on' if i <= value }}">{{ icon('star') }}</span>{% endfor %}
+</span>
+{%- endmacro %}
+
+{% macro product_card(card, csrf, path, fav_ids) -%}
+<article class="p-card">
+  <div class="p-card__media">
+    {% if card.p.badge %}<span class="p-card__badge">{{ card.p.badge }}</span>{% endif %}
+    <form method="post" action="/favorites/toggle" data-ajax data-toast="fav" class="fav-form">
+      <input type="hidden" name="product_id" value="{{ card.p.id }}">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <button type="submit" class="fav-btn {{ 'is-on' if card.p.id in fav_ids }}" aria-label="افزودن به علاقه‌مندی‌ها" aria-pressed="{{ 'true' if card.p.id in fav_ids else 'false' }}">{{ icon('heart') }}</button>
+    </form>
+    <a class="p-card__img" href="/product/{{ card.p.slug }}">
+      <img src="{{ card.image }}" alt="{{ card.p.name }}" width="640" height="640" loading="lazy" decoding="async">
+    </a>
+  </div>
+  <div class="p-card__body">
+    <span class="p-card__cat">{{ card.p.category_name or 'مودم سیم‌کارتی' }}</span>
+    <h3 class="p-card__title"><a href="/product/{{ card.p.slug }}">{{ card.p.name }}</a></h3>
+    <p class="p-card__desc">{{ card.p.short_desc }}</p>
+    <div class="p-card__meta">
+      {% if card.rating %}
+        <span class="p-card__rating">{{ icon('star') }} {{ card.rating|fa }} <span class="muted">({{ card.reviews|fa }} دیدگاه)</span></span>
+      {% else %}
+        <span class="muted">امتیاز پس از ثبت دیدگاه واقعی</span>
+      {% endif %}
+      <span class="stock {{ 'is-out' if not card.p.stock }}">{{ 'موجود در انبار' if card.p.stock else 'ناموجود' }}</span>
+    </div>
+    <div class="p-card__foot">
+      <div class="price">
+        <strong>{{ card.p.price|money }}</strong>
+        {% if card.p.old_price %}<del>{{ card.p.old_price|money }}</del>{% endif %}
+      </div>
+      <form method="post" action="/cart/add" data-ajax data-toast="cart">
+        <input type="hidden" name="product_id" value="{{ card.p.id }}">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <input type="hidden" name="next" value="{{ path }}">
+        <button type="submit" class="btn btn--primary btn--sm" {{ 'disabled' if not card.p.stock }}>{{ icon('cart') }} افزودن به سبد</button>
+      </form>
+    </div>
+    <a class="p-card__more" href="/product/{{ card.p.slug }}">مشاهده جزئیات {{ icon('arrow-left') }}</a>
+  </div>
+</article>
+{%- endmacro %}
+
+{% macro article_card(post) -%}
+<article class="a-card">
+  <a class="a-card__media" href="{{ '/guides/' if post.kind == 'guide' else '/blog/' }}{{ post.slug }}">
+    <img src="{{ post.cover }}" alt="{{ post.title }}" width="800" height="450" loading="lazy" decoding="async">
+  </a>
+  <div class="a-card__body">
+    <div class="a-card__meta">
+      <span class="chip chip--soft">{{ 'راهنمای خرید' if post.kind == 'guide' else 'مقالات' }}</span>
+      <span class="muted">{{ icon('clock') }} {{ post.body|reading_time|fa }} دقیقه مطالعه</span>
+    </div>
+    <h3><a href="{{ '/guides/' if post.kind == 'guide' else '/blog/' }}{{ post.slug }}">{{ post.title }}</a></h3>
+    <p>{{ post.excerpt }}</p>
+    <a class="a-card__more" href="{{ '/guides/' if post.kind == 'guide' else '/blog/' }}{{ post.slug }}">ادامه مطلب {{ icon('arrow-left') }}</a>
+  </div>
+</article>
+{%- endmacro %}

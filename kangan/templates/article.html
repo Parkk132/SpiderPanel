@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon, article_card %}
+{% block content %}
+<article class="article-page">
+  <div class="container narrow">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">صفحه اصلی</a><span>/</span>
+      <a href="{{ '/guides' if post.kind == 'guide' else '/blog' }}">{{ 'راهنمای خرید' if post.kind == 'guide' else 'بلاگ' }}</a><span>/</span>
+      <span>{{ post.title }}</span>
+    </nav>
+
+    <header class="article-head">
+      <span class="chip chip--soft">{{ 'راهنمای خرید' if post.kind == 'guide' else 'مقاله' }}</span>
+      <h1>{{ post.title }}</h1>
+      <div class="article-meta">
+        <span>{{ icon('clock') }} {{ post.body|reading_time|fa }} دقیقه مطالعه</span>
+        <span>{{ icon('user') }} تیم محتوای کنگان مودم</span>
+        <span>{{ post.created_at|fa_date }}</span>
+      </div>
+    </header>
+
+    <figure class="article-cover">
+      <img src="{{ post.cover }}" alt="{{ post.title }}" width="1200" height="675">
+    </figure>
+
+    <div class="article-body">
+      {% for paragraph in paragraphs %}
+      <p>{{ paragraph }}</p>
+      {% endfor %}
+
+      <div class="article-cta">
+        <div>
+          <strong>برای انتخاب مودم مطمئن نیستید؟</strong>
+          <p>کارشناسان کنگان مودم بر اساس پوشش شبکه و نیاز شما راهنمایی می‌کنند.</p>
+        </div>
+        <div class="article-cta__actions">
+          <a class="btn btn--primary" href="/shop">مشاهده محصولات</a>
+          <a class="btn btn--ghost" href="{{ tel_url }}">{{ icon('phone') }} مشاوره خرید</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+{% if others %}
+<section class="section">
+  <div class="container">
+    <header class="section-head section-head--row">
+      <div>
+        <span class="eyebrow">{{ icon('message') }} مطالعه بیشتر</span>
+        <h2>مقالات مرتبط</h2>
+      </div>
+    </header>
+    <div class="article-grid">
+      {% for other in others %}
+        {{ article_card(other) }}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

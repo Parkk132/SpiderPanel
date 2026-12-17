@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">صفحه اصلی</a><span>/</span><span>درباره ما</span>
+    </nav>
+    <h1>درباره کنگان مودم</h1>
+    <p>فروشگاه تخصصی مودم‌های سیم‌کارتی 4G و 5G، تجهیزات شبکه و آنتن؛ با تمرکز بر اطلاعات دقیق و مشاوره واقعی.</p>
+  </div>
+</section>
+
+<section class="section section--flush">
+  <div class="container about-layout">
+    <div class="panel about-story">
+      <h2>ما چه کاری انجام می‌دهیم؟</h2>
+      <p>
+        کنگان مودم یک فروشگاه تخصصی در حوزه تجهیزات اتصال به اینترنت است. تمرکز ما روی مودم‌های سیم‌کارتی
+        نسل چهارم و پنجم، تجهیزات شبکه و آنتن است؛ محصولاتی که به شما امکان می‌دهند بدون وابستگی به خط تلفن،
+        اینترنت پرسرعت را در خانه یا محل کار داشته باشید.
+      </p>
+      <p>
+        باور ما این است که خرید مودم نباید حدس و گمان باشد. به همین دلیل مشخصات هر محصول را شفاف منتشر می‌کنیم؛
+        اگر مشخصه‌ای از یک محصول تأیید نشده باشد، آن را با عنوان «اطلاعات تکمیلی به‌زودی» نمایش می‌دهیم و
+        هرگز عدد و ادعای ساختگی نمی‌سازیم.
+      </p>
+
+      <h2>اصول ما</h2>
+      <ul class="check-list">
+        <li>{{ icon('check') }} اطلاعات دقیق و قابل ویرایش برای هر محصول</li>
+        <li>{{ icon('check') }} مشاوره تخصصی پیش از خرید، بر اساس پوشش شبکه و نیاز شما</li>
+        <li>{{ icon('check') }} قیمت‌گذاری شفاف و بدون هزینه پنهان</li>
+        <li>{{ icon('check') }} پشتیبانی انسانی پیش و پس از خرید</li>
+        <li>{{ icon('check') }} آماده‌سازی سفارش برای ارسال به سراسر کشور</li>
+      </ul>
+    </div>
+
+    <aside class="about-side">
+      <div class="panel support-card">
+        <span class="support-card__icon">{{ icon('headset') }}</span>
+        <h2>مشاوره خرید</h2>
+        <p>برای انتخاب مدل مناسب و بررسی سازگاری شبکه، با ما تماس بگیرید.</p>
+        <a class="support-card__phone" href="{{ tel_url }}">{{ support_phone_fa }}</a>
+        <a class="btn btn--whatsapp btn--block" href="{{ whatsapp_url }}" target="_blank" rel="noopener">{{ icon('whatsapp') }} مشاوره از طریق واتساپ</a>
+      </div>
+      <div class="panel">
+        <h2>چه محصولاتی داریم؟</h2>
+        <ul class="mini-list">
+          {% for cat in categories %}
+          <li><a href="/shop?category={{ cat.slug }}">{{ cat.name }}</a><span>{{ icon('arrow-left') }}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

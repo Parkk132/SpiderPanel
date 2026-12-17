@@ -1,0 +1,11 @@
+{% from "macros.html" import icon %}
+<nav class="mobile-bar" aria-label="دسترسی سریع موبایل">
+  <a href="/" class="{{ 'is-active' if path == '/' }}">{{ icon('home') }}<span>خانه</span></a>
+  <a href="/shop" class="{{ 'is-active' if path == '/shop' }}">{{ icon('grid') }}<span>فروشگاه</span></a>
+  <a href="/cart" class="{{ 'is-active' if path == '/cart' }}">
+    {{ icon('cart') }}<span>سبد خرید</span>
+    <span class="count-badge count-badge--bar" data-cart-count {{ 'hidden' if not cart_count }}>{{ cart_count|fa }}</span>
+  </a>
+  <a href="/account" class="{{ 'is-active' if path == '/account' }}">{{ icon('user') }}<span>حساب من</span></a>
+  <a href="{{ tel_url }}" class="mobile-bar__call">{{ icon('phone') }}<span>تماس</span></a>
+</nav>

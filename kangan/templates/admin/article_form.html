@@ -1,0 +1,42 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<form class="panel admin-form" method="post" action="/admin/articles/save">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <input type="hidden" name="article_id" value="{{ article.id if article else 0 }}">
+  <div class="panel-head">
+    <h2>{{ 'ویرایش مقاله' if article else 'افزودن مقاله' }}</h2>
+    <a class="link-btn" href="/admin/articles">بازگشت</a>
+  </div>
+
+  <div class="form-row">
+    <label><span>عنوان</span><input type="text" name="title" value="{{ article.title if article else '' }}" required minlength="3"></label>
+    <label><span>نامک انگلیسی</span><input type="text" name="slug" value="{{ article.slug if article else '' }}" dir="ltr"></label>
+  </div>
+
+  <label><span>خلاصه</span><textarea name="excerpt" rows="2">{{ article.excerpt if article else '' }}</textarea></label>
+
+  <div class="form-row form-row--three">
+    <label>
+      <span>نوع محتوا</span>
+      <select name="kind">
+        <option value="blog" {{ 'selected' if not article or article.kind == 'blog' }}>مقاله بلاگ</option>
+        <option value="guide" {{ 'selected' if article and article.kind == 'guide' }}>راهنمای خرید</option>
+      </select>
+    </label>
+    <label><span>آدرس تصویر کاور</span><input type="text" name="cover" value="{{ article.cover if article else '/static/img/cover-5g.svg' }}" dir="ltr"></label>
+    <div class="checkbox-row">
+      <label class="checkbox"><input type="checkbox" name="is_published" value="1" {{ 'checked' if not article or article.is_published }}><span>منتشر شود</span></label>
+    </div>
+  </div>
+
+  <label>
+    <span>متن مقاله — هر پاراگراف را با یک خط خالی جدا کنید</span>
+    <textarea name="body" rows="14">{{ article.body if article else '' }}</textarea>
+  </label>
+
+  <div class="form-actions">
+    <button class="btn btn--primary" type="submit">ذخیره مقاله</button>
+    <a class="btn btn--ghost" href="/admin/articles">انصراف</a>
+  </div>
+</form>
+{% endblock %}

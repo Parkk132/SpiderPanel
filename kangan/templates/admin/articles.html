@@ -1,0 +1,31 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<section class="panel">
+  <div class="panel-head">
+    <h2>مقالات و راهنماها</h2>
+    <a class="btn btn--primary btn--sm" href="/admin/articles/new">افزودن مقاله</a>
+  </div>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>عنوان</th><th>نوع</th><th>نامک</th><th>وضعیت</th><th></th></tr></thead>
+      <tbody>
+        {% for article in articles %}
+        <tr>
+          <td>{{ article.title }}</td>
+          <td><span class="chip chip--soft">{{ 'راهنمای خرید' if article.kind == 'guide' else 'مقاله' }}</span></td>
+          <td dir="ltr">{{ article.slug }}</td>
+          <td><span class="chip {{ 'chip--ok' if article.is_published else 'chip--muted' }}">{{ 'منتشرشده' if article.is_published else 'پیش‌نویس' }}</span></td>
+          <td class="table-actions">
+            <a class="btn btn--ghost btn--sm" href="/admin/articles/{{ article.id }}/edit">ویرایش</a>
+            <form method="post" action="/admin/articles/{{ article.id }}/delete" onsubmit="return confirm('این مقاله حذف شود؟')">
+              <input type="hidden" name="csrf" value="{{ csrf }}">
+              <button class="btn btn--ghost btn--sm btn--danger" type="submit">حذف</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

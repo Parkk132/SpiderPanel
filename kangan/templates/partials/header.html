@@ -1,0 +1,85 @@
+{% from "macros.html" import icon %}
+
+<div class="announce">
+  <div class="container announce__inner">
+    <span>{{ settings.announcement }}</span>
+    <a href="/track" class="announce__link">{{ icon('package') }} پیگیری سفارش</a>
+  </div>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="کنگان مودم — صفحه اصلی">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none" role="img">
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#42B7FF"/><stop offset="1" stop-color="#1677FF"/>
+            </linearGradient>
+          </defs>
+          <rect width="40" height="40" rx="13" fill="url(#brandGrad)"/>
+          <path d="M11.5 24.5a11.5 11.5 0 0 1 17 0" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M15.5 28.4a6.4 6.4 0 0 1 9 0" stroke="#d9edff" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="20" cy="32" r="1.9" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="brand__text">
+        <strong>کنگان مودم</strong>
+        <small>KANGAN MODEM · 4G &amp; 5G</small>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="منوی اصلی">
+      <a href="/" class="{{ 'is-active' if path == '/' }}">صفحه اصلی</a>
+      <a href="/shop" class="{{ 'is-active' if path == '/shop' and not query.get('network') }}">فروشگاه</a>
+      <a href="/shop?network=5G" class="{{ 'is-active' if query.get('network') == '5G' }}">مودم‌های 5G</a>
+      <a href="/shop?network=4G" class="{{ 'is-active' if query.get('network') == '4G' }}">مودم‌های 4G</a>
+      <a href="/shop?category=network-equipment" class="{{ 'is-active' if query.get('category') == 'network-equipment' }}">تجهیزات شبکه</a>
+      <a href="/guides" class="{{ 'is-active' if path.startswith('/guides') }}">راهنمای خرید</a>
+      <a href="/about" class="{{ 'is-active' if path == '/about' }}">درباره ما</a>
+      <a href="/contact" class="{{ 'is-active' if path == '/contact' }}">تماس با ما</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-search-toggle aria-label="جستجو" aria-expanded="false">{{ icon('search') }}</button>
+      <a class="icon-btn" href="/account" aria-label="حساب کاربری">{{ icon('user') }}</a>
+      <a class="icon-btn" href="/favorites" aria-label="علاقه‌مندی‌ها">
+        {{ icon('heart') }}
+        <span class="count-badge" data-fav-count {{ 'hidden' if not fav_ids|length }}>{{ fav_ids|length|fa }}</span>
+      </a>
+      <a class="icon-btn" href="/cart" aria-label="سبد خرید">
+        {{ icon('cart') }}
+        <span class="count-badge" data-cart-count {{ 'hidden' if not cart_count }}>{{ cart_count|fa }}</span>
+      </a>
+      <a class="btn btn--primary btn--sm header-cta" href="/shop">مشاهده محصولات</a>
+      <button class="icon-btn nav-toggle" type="button" data-menu-toggle aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobileMenu">{{ icon('menu') }}</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <form class="search-bar" action="/shop" method="get" role="search" data-search-bar hidden>
+      <label class="sr-only" for="siteSearch">جستجوی محصول</label>
+      <input id="siteSearch" type="search" name="q" placeholder="جستجوی مودم، برند یا مدل…" value="{{ query.get('q', '') }}">
+      <button class="btn btn--primary btn--sm" type="submit">{{ icon('search') }} جستجو</button>
+    </form>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <nav aria-label="منوی موبایل">
+    <a href="/">صفحه اصلی</a>
+    <a href="/shop">فروشگاه</a>
+    <a href="/shop?network=5G">مودم‌های 5G</a>
+    <a href="/shop?network=4G">مودم‌های 4G</a>
+    <a href="/shop?category=network-equipment">تجهیزات شبکه</a>
+    <a href="/guides">راهنمای خرید</a>
+    <a href="/compare">مقایسه محصولات</a>
+    <a href="/blog">بلاگ</a>
+    <a href="/about">درباره ما</a>
+    <a href="/contact">تماس با ما</a>
+  </nav>
+  <div class="mobile-menu__foot">
+    <a class="btn btn--primary btn--block" href="/shop">مشاهده محصولات</a>
+    <a class="btn btn--ghost btn--block" href="{{ tel_url }}">{{ icon('phone') }} تماس با پشتیبانی</a>
+  </div>
+</div>

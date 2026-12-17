@@ -1,0 +1,79 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<section class="admin-stats">
+  <article class="admin-stat"><span>{{ stats.products|fa }}</span><small>محصولات</small></article>
+  <article class="admin-stat"><span>{{ stats.orders|fa }}</span><small>کل سفارش‌ها</small></article>
+  <article class="admin-stat"><span>{{ stats.pending|fa }}</span><small>در انتظار بررسی</small></article>
+  <article class="admin-stat"><span>{{ stats.revenue|money }}</span><small>مجموع مبالغ سفارش‌ها</small></article>
+  <article class="admin-stat"><span>{{ stats.customers|fa }}</span><small>مشتریان</small></article>
+  <article class="admin-stat"><span>{{ stats.messages|fa }}</span><small>پیام‌ها</small></article>
+</section>
+
+<div class="admin-grid">
+  <section class="panel">
+    <div class="panel-head">
+      <h2>آخرین سفارش‌ها</h2>
+      <a class="link-btn" href="/admin/orders">همه سفارش‌ها</a>
+    </div>
+    {% if orders %}
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>کد</th><th>مشتری</th><th>مبلغ</th><th>وضعیت</th><th></th></tr></thead>
+        <tbody>
+          {% for order in orders %}
+          <tr>
+            <td>{{ order.code }}</td>
+            <td>{{ order.customer_name }}</td>
+            <td>{{ order.total|money }}</td>
+            <td><span class="status status--{{ order.status }}">{{ order_statuses.get(order.status, order.status) }}</span></td>
+            <td><a class="link-btn" href="/admin/orders/{{ order.id }}">جزئیات</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="empty-inline">هنوز سفارشی ثبت نشده است.</p>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>موجودی محصولات</h2>
+      <a class="link-btn" href="/admin/products">مدیریت محصولات</a>
+    </div>
+    <ul class="mini-list">
+      {% for product in products %}
+      <li>
+        <a href="/admin/products/{{ product.id }}/edit">{{ product.name }}</a>
+        <span class="{{ 'is-danger' if product.stock == 0 }}">{{ product.stock|fa }} عدد</span>
+      </li>
+      {% endfor %}
+    </ul>
+    <div class="admin-quick">
+      <a class="btn btn--primary btn--sm" href="/admin/products/new">افزودن محصول</a>
+      <a class="btn btn--ghost btn--sm" href="/admin/articles/new">افزودن مقاله</a>
+      <a class="btn btn--ghost btn--sm" href="/admin/discounts">کد تخفیف</a>
+    </div>
+  </section>
+</div>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>پیام‌های اخیر</h2>
+    <a class="link-btn" href="/admin/messages">همه پیام‌ها</a>
+  </div>
+  {% if messages %}
+  <ul class="message-list">
+    {% for message in messages %}
+    <li>
+      <div class="message-list__head"><strong>{{ message.name }}</strong><span class="muted">{{ message.phone|fa_digits }}</span><time class="muted">{{ message.created_at|fa_date }}</time></div>
+      <p>{{ message.body }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty-inline">پیامی ثبت نشده است.</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<div class="admin-grid">
+  <section class="panel">
+    <div class="panel-head">
+      <h2>سفارش {{ order.code }}</h2>
+      <a class="link-btn" href="/admin/orders">بازگشت</a>
+    </div>
+    <ul class="detail-list">
+      <li><span>وضعیت فعلی</span><strong><span class="status status--{{ order.status }}">{{ order_statuses.get(order.status, order.status) }}</span></strong></li>
+      <li><span>مشتری</span><strong>{{ order.customer_name }}</strong></li>
+      <li><span>تلفن</span><strong>{{ order.phone|fa_digits }}</strong></li>
+      {% if order.email %}<li><span>ایمیل</span><strong dir="ltr">{{ order.email }}</strong></li>{% endif %}
+      <li><span>نشانی</span><strong>{{ order.province }} {{ order.city }} — {{ order.address }}</strong></li>
+      {% if order.postal_code %}<li><span>کد پستی</span><strong>{{ order.postal_code|fa_digits }}</strong></li>{% endif %}
+      {% if order.note %}<li><span>توضیحات</span><strong>{{ order.note }}</strong></li>{% endif %}
+      <li><span>تاریخ ثبت</span><strong>{{ order.created_at|fa_date(with_time=True) }}</strong></li>
+      <li><span>آخرین تغییر</span><strong>{{ order.updated_at|fa_date(with_time=True) }}</strong></li>
+    </ul>
+
+    <form class="inline-form" method="post" action="/admin/orders/{{ order.id }}/status">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <label>
+        <span>تغییر وضعیت سفارش</span>
+        <select name="status">
+          {% for key, label in order_statuses.items() %}
+          <option value="{{ key }}" {{ 'selected' if order.status == key }}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button class="btn btn--primary btn--sm" type="submit">ذخیره وضعیت</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>اقلام سفارش</h2>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>محصول</th><th>تعداد</th><th>قیمت واحد</th><th>جمع</th></tr></thead>
+        <tbody>
+          {% for item in items %}
+          <tr>
+            <td>{{ item.name }}</td>
+            <td>{{ item.qty|fa }}</td>
+            <td>{{ item.price|money }}</td>
+            <td>{{ (item.price * item.qty)|money }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <dl class="order-totals">
+      <div><dt>جمع کالاها</dt><dd>{{ order.subtotal|money }}</dd></div>
+      {% if order.discount_amount %}<div><dt>تخفیف {% if order.discount_code %}({{ order.discount_code }}){% endif %}</dt><dd>− {{ order.discount_amount|money }}</dd></div>{% endif %}
+      <div><dt>هزینه ارسال</dt><dd>{{ order.shipping|money }}</dd></div>
+      <div class="order-totals__total"><dt>مبلغ کل</dt><dd>{{ order.total|money }}</dd></div>
+    </dl>
+    <a class="btn btn--ghost btn--sm" href="/order/{{ order.code }}" target="_blank" rel="noopener">مشاهده صفحه سفارش مشتری</a>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+{% block content %}
+<section class="page-head page-head--compact">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">صفحه اصلی</a><span>/</span><span>مقایسه محصولات</span>
+    </nav>
+    <h1>مقایسه محصولات</h1>
+    <p>حداکثر چهار مودم را کنار هم بگذارید و مشخصات ثبت‌شده را مقایسه کنید.</p>
+  </div>
+</section>
+
+<section class="section section--flush">
+  <div class="container">
+    {% if products %}
+    <div class="compare-wrap">
+      <table class="compare-table compare-table--full">
+        <thead>
+          <tr>
+            <th scope="col">مشخصات</th>
+            {% for product in products %}
+            <th scope="col">
+              <div class="compare-head">
+                <img src="{{ product_images(product)[0] }}" alt="{{ product.name }}" width="180" height="180" loading="lazy">
+                <strong><a href="/product/{{ product.slug }}">{{ product.name }}</a></strong>
+                <span>{{ product.price|money }}</span>
+                <form method="post" action="/compare/toggle">
+                  <input type="hidden" name="product_id" value="{{ product.id }}">
+                  <input type="hidden" name="csrf" value="{{ csrf }}">
+                  <input type="hidden" name="next" value="/compare">
+                  <button class="link-btn link-btn--danger" type="submit">{{ icon('trash') }} حذف از مقایسه</button>
+                </form>
+              </div>
+            </th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for field in fields %}
+          <tr>
+            <th scope="row">{{ field }}</th>
+            {% for product in products %}
+            <td class="{{ 'is-muted' if spec_value(product, field) == 'اطلاعات تکمیلی به‌زودی' }}">{{ spec_value(product, field) }}</td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+          <tr>
+            <th scope="row">قیمت</th>
+            {% for product in products %}<td class="is-price">{{ product.price|money }}</td>{% endfor %}
+          </tr>
+          <tr>
+            <th scope="row">افزودن به سبد</th>
+            {% for product in products %}
+            <td>
+              <form method="post" action="/cart/add" data-ajax data-toast="cart">
+                <input type="hidden" name="product_id" value="{{ product.id }}">
+                <input type="hidden" name="csrf" value="{{ csrf }}">
+                <input type="hidden" name="next" value="/compare">
+                <button class="btn btn--primary btn--sm" type="submit" {{ 'disabled' if not product.stock }}>افزودن به سبد</button>
+              </form>
+            </td>
+            {% endfor %}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty-state empty-state--box">
+      <span class="empty-state__icon">{{ icon('compare') }}</span>
+      <h2>لیست مقایسه خالی است</h2>
+      <p>محصول مورد نظر را به لیست مقایسه اضافه کنید تا مشخصات آن‌ها را کنار هم ببینید.</p>
+    </div>
+    {% endif %}
+
+    {% if options %}
+    <div class="compare-add panel">
+      <h2>افزودن محصول به مقایسه</h2>
+      <div class="compare-options">
+        {% for product in options %}
+        <form class="compare-option" method="post" action="/compare/toggle">
+          <input type="hidden" name="product_id" value="{{ product.id }}">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <input type="hidden" name="next" value="/compare">
+          <img src="{{ product_images(product)[0] }}" alt="" width="72" height="72" loading="lazy">
+          <div>
+            <strong>{{ product.name }}</strong>
+            <small class="muted">{{ product.price|money }}</small>
+          </div>
+          <button class="btn btn--ghost btn--sm" type="submit">
+            {{ icon('check') if product.id in compare_ids else icon('plus') }}
+            {{ 'حذف' if product.id in compare_ids else 'افزودن' }}
+          </button>
+        </form>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

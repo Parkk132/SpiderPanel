@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+{% block content %}
+<section class="page-head page-head--compact">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">صفحه اصلی</a><span>/</span><span>پیگیری سفارش</span>
+    </nav>
+    <h1>پیگیری سفارش</h1>
+    <p>کد رهگیری سفارش و شماره تماسی که هنگام خرید وارد کردید را بنویسید.</p>
+  </div>
+</section>
+
+<section class="section section--flush">
+  <div class="container narrow">
+    <form class="panel track-form" method="post" action="/track">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      {% if error %}<div class="alert alert--error" role="alert">{{ error }}</div>{% endif %}
+      <label>
+        <span>کد رهگیری سفارش</span>
+        <input type="text" name="code" value="{{ code or '' }}" placeholder="مثال: KM1A2B3C" required autocomplete="off">
+      </label>
+      <label>
+        <span>شماره تماس</span>
+        <input type="tel" name="phone" placeholder="۰۹xxxxxxxxx" required inputmode="tel" autocomplete="tel">
+      </label>
+      <button class="btn btn--primary btn--lg btn--block" type="submit">مشاهده وضعیت سفارش</button>
+      <p class="form-hint">کد رهگیری پس از ثبت سفارش نمایش داده می‌شود. اگر کد را ندارید، با پشتیبانی تماس بگیرید.</p>
+    </form>
+
+    <div class="support-mini">
+      <span>{{ icon('headset') }}</span>
+      <div>
+        <strong>نیاز به کمک دارید؟</strong>
+        <small>برای بررسی سفارش با پشتیبانی کنگان مودم تماس بگیرید.</small>
+      </div>
+      <a class="btn btn--ghost btn--sm" href="{{ tel_url }}">{{ support_phone_fa }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

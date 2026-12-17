@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+{% block content %}
+<section class="page-head page-head--compact">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">صفحه اصلی</a><span>/</span><span>سوالات متداول</span>
+    </nav>
+    <h1>سوالات متداول</h1>
+    <p>پاسخ پرسش‌های رایج درباره مودم‌های سیم‌کارتی، خرید و پیگیری سفارش.</p>
+  </div>
+</section>
+
+<section class="section section--flush">
+  <div class="container narrow">
+    <div class="faq-list">
+      {% for question, answer in faqs %}
+      <details class="faq-item" {{ 'open' if loop.first }}>
+        <summary>
+          <span>{{ question }}</span>
+          <span class="faq-item__icon">{{ icon('chevron-down') }}</span>
+        </summary>
+        <p>{{ answer }}</p>
+      </details>
+      {% endfor %}
+    </div>
+
+    <div class="support-mini">
+      <span>{{ icon('headset') }}</span>
+      <div>
+        <strong>پاسخ سؤال خود را پیدا نکردید؟</strong>
+        <small>کارشناسان کنگان مودم آماده راهنمایی شما هستند.</small>
+      </div>
+      <a class="btn btn--primary btn--sm" href="{{ tel_url }}">{{ support_phone_fa }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

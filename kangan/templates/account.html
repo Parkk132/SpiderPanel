@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+{% block content %}
+<section class="page-head page-head--compact">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">صفحه اصلی</a><span>/</span><span>حساب کاربری</span>
+    </nav>
+    <h1>{{ 'حساب کاربری' if account_user else 'ورود و ثبت‌نام' }}</h1>
+    <p>{{ 'سفارش‌ها و اطلاعات حساب خود را مدیریت کنید.' if account_user else 'برای پیگیری آسان سفارش‌ها و ذخیره علاقه‌مندی‌ها وارد شوید.' }}</p>
+  </div>
+</section>
+
+<section class="section section--flush">
+  <div class="container">
+    {% if account_user %}
+    <div class="account-layout">
+      <aside class="account-side panel">
+        <span class="avatar avatar--lg">{{ account_user.name[:1] }}</span>
+        <h2>{{ account_user.name }}</h2>
+        <p class="muted">{{ account_user.email }}</p>
+        <div class="account-actions">
+          <a class="btn btn--ghost btn--block" href="/favorites">{{ icon('heart') }} علاقه‌مندی‌ها</a>
+          <a class="btn btn--ghost btn--block" href="/track">{{ icon('package') }} پیگیری سفارش</a>
+          <form method="post" action="/account/logout">
+            <input type="hidden" name="csrf" value="{{ csrf }}">
+            <button class="btn btn--ghost btn--block" type="submit">{{ icon('logout') }} خروج از حساب</button>
+          </form>
+        </div>
+      </aside>
+
+      <div class="account-main">
+        <div class="panel">
+          <h2>اطلاعات حساب</h2>
+          <form class="form-row" method="post" action="/account/profile">
+            <input type="hidden" name="csrf" value="{{ csrf }}">
+            <label>
+              <span>نام و نام خانوادگی</span>
+              <input type="text" name="name" value="{{ account_user.name }}" required>
+            </label>
+            <label>
+              <span>شماره تماس</span>
+              <input type="tel" name="phone" value="{{ account_user.phone or '' }}" inputmode="tel">
+            </label>
+            <button class="btn btn--primary" type="submit">ذخیره اطلاعات</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>سفارش‌های من</h2>
+            <a class="link-btn" href="/track">پیگیری با کد</a>
+          </div>
+          {% if orders %}
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr><th>کد</th><th>تاریخ</th><th>مبلغ</th><th>وضعیت</th><th></th></tr>
+              </thead>
+              <tbody>
+                {% for order in orders %}
+                <tr>
+                  <td>{{ order.code }}</td>
+                  <td>{{ order.created_at|fa_date }}</td>
+                  <td>{{ order.total|money }}</td>
+                  <td><span class="status status--{{ order.status }}">{{ order_statuses.get(order.status, order.status) }}</span></td>
+                  <td><a class="link-btn" href="/order/{{ order.code }}">مشاهده</a></td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% else %}
+          <p class="empty-inline">هنوز سفارشی ثبت نکرده‌اید. <a href="/shop">مشاهده محصولات</a></p>
+          {% endif %}
+        </div>
+
+        {% if favorites %}
+        <div class="panel">
+          <div class="panel-head"><h2>علاقه‌مندی‌ها</h2><a class="link-btn" href="/favorites">همه</a></div>
+          <ul class="mini-list">
+            {% for product in favorites %}
+            <li>
+              <a href="/product/{{ product.slug }}">{{ product.name }}</a>
+              <span>{{ product.price|money }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    {% else %}
+    <div class="auth-layout">
+      <form class="panel auth-card" method="post" action="/account/login">
+        <h2>ورود به حساب</h2>
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <label>
+          <span>ایمیل</span>
+          <input type="email" name="email" required autocomplete="email">
+        </label>
+        <label>
+          <span>رمز عبور</span>
+          <input type="password" name="password" required autocomplete="current-password">
+        </label>
+        <button class="btn btn--primary btn--block" type="submit">ورود</button>
+      </form>
+
+      <form class="panel auth-card" method="post" action="/account/register">
+        <h2>ساخت حساب جدید</h2>
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <label>
+          <span>نام و نام خانوادگی</span>
+          <input type="text" name="name" required minlength="3" autocomplete="name">
+        </label>
+        <label>
+          <span>ایمیل</span>
+          <input type="email" name="email" required autocomplete="email">
+        </label>
+        <label>
+          <span>شماره تماس</span>
+          <input type="tel" name="phone" inputmode="tel" placeholder="۰۹xxxxxxxxx" autocomplete="tel">
+        </label>
+        <label>
+          <span>رمز عبور (حداقل ۶ کاراکتر)</span>
+          <input type="password" name="password" required minlength="6" autocomplete="new-password">
+        </label>
+        <button class="btn btn--primary btn--block" type="submit">ثبت‌نام</button>
+      </form>
+    </div>
+    <p class="auth-hint">بدون حساب هم می‌توانید سفارش ثبت کنید و با کد رهگیری، سفارش را پیگیری کنید.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

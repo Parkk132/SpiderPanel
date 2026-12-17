@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon, product_card %}
+{% block content %}
+<section class="page-head page-head--compact">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">صفحه اصلی</a><span>/</span><span>علاقه‌مندی‌ها</span>
+    </nav>
+    <h1>علاقه‌مندی‌های من</h1>
+    <p>محصولاتی که ذخیره کرده‌اید، در این صفحه نگه‌داری می‌شوند.</p>
+  </div>
+</section>
+
+<section class="section section--flush">
+  <div class="container">
+    {% if cards %}
+    <div class="product-grid">
+      {% for card in cards %}
+        {{ product_card(card, csrf, path, fav_ids) }}
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state empty-state--box">
+      <span class="empty-state__icon">{{ icon('heart') }}</span>
+      <h2>هنوز محصولی را ذخیره نکرده‌اید</h2>
+      <p>با زدن آیکن قلب روی هر محصول، آن را به علاقه‌مندی‌ها اضافه کنید.</p>
+      <a class="btn btn--primary" href="/shop">مشاهده محصولات</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

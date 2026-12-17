@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+{% block content %}
+<section class="page-head page-head--compact">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">صفحه اصلی</a><span>/</span><a href="/cart">سبد خرید</a><span>/</span><span>تکمیل سفارش</span>
+    </nav>
+    <h1>تکمیل سفارش</h1>
+    <p>اطلاعات خود را وارد کنید؛ پس از ثبت سفارش برای تأیید نهایی با شما تماس می‌گیریم.</p>
+  </div>
+</section>
+
+<section class="section section--flush">
+  <div class="container checkout-layout">
+    <form class="checkout-form panel" method="post" action="/checkout" novalidate>
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <input type="hidden" name="discount_code" value="{{ discount_code }}">
+
+      {% if form_error %}
+      <div class="alert alert--error" role="alert">{{ form_error }}</div>
+      {% endif %}
+
+      <h2>اطلاعات گیرنده</h2>
+      <div class="form-row">
+        <label>
+          <span>نام و نام خانوادگی <em>*</em></span>
+          <input type="text" name="name" value="{{ form.name or (user.name if user) }}" required minlength="3" autocomplete="name">
+        </label>
+        <label>
+          <span>شماره تماس <em>*</em></span>
+          <input type="tel" name="phone" value="{{ form.phone or (user.phone if user) }}" required inputmode="tel" placeholder="۰۹xxxxxxxxx" autocomplete="tel">
+        </label>
+      </div>
+      <div class="form-row">
+        <label>
+          <span>استان</span>
+          <input type="text" name="province" value="{{ form.province }}" autocomplete="address-level1">
+        </label>
+        <label>
+          <span>شهر <em>*</em></span>
+          <input type="text" name="city" value="{{ form.city }}" required autocomplete="address-level2">
+        </label>
+      </div>
+      <label>
+        <span>نشانی کامل پستی <em>*</em></span>
+        <textarea name="address" rows="3" required minlength="10" autocomplete="street-address">{{ form.address }}</textarea>
+      </label>
+      <div class="form-row">
+        <label>
+          <span>کد پستی</span>
+          <input type="text" name="postal_code" value="{{ form.postal_code }}" inputmode="numeric" autocomplete="postal-code">
+        </label>
+        <label>
+          <span>ایمیل (اختیاری)</span>
+          <input type="email" name="email" value="{{ form.email or (user.email if user) }}" autocomplete="email">
+        </label>
+      </div>
+      <label>
+        <span>توضیحات سفارش (اختیاری)</span>
+        <textarea name="note" rows="2" placeholder="مثلاً: ساعت مناسب تماس">{{ form.note }}</textarea>
+      </label>
+
+      <div class="checkout-note">
+        {{ icon('lock') }}
+        <p>ثبت سفارش به معنای پرداخت آنلاین نیست؛ مبلغ و روش پرداخت هنگام تأیید سفارش با شما هماهنگ می‌شود.</p>
+      </div>
+
+      <button class="btn btn--primary btn--lg btn--block" type="submit">ثبت سفارش</button>
+    </form>
+
+    <aside class="cart-summary">
+      <h2>خلاصه سفارش</h2>
+      <ul class="summary-items">
+        {% for line in totals.lines %}
+        <li>
+          <img src="{{ line.image }}" alt="" width="64" height="64" loading="lazy">
+          <div>
+            <strong>{{ line.product.name }}</strong>
+            <small class="muted">{{ line.qty|fa }} × {{ line.price|money }}</small>
+          </div>
+          <span>{{ line.line_total|money }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+
+      <form class="discount-form" method="get" action="/checkout">
+        <label for="discountCode">کد تخفیف</label>
+        <div class="discount-form__row">
+          <input id="discountCode" type="text" name="code" value="{{ discount_code }}" placeholder="کد تخفیف را وارد کنید">
+          <button class="btn btn--ghost btn--sm" type="submit">اعمال</button>
+        </div>
+        {% if invalid_discount %}<p class="form-hint form-hint--error">این کد تخفیف معتبر نیست.</p>{% endif %}
+        {% if discount %}<p class="form-hint form-hint--ok">کد «{{ discount.code }}» اعمال شد: {{ discount.percent|fa }}٪ تخفیف</p>{% endif %}
+      </form>
+
+      <dl>
+        <div><dt>جمع کالاها</dt><dd>{{ totals.subtotal|money }}</dd></div>
+        {% if totals.discount %}
+        <div class="is-discount"><dt>تخفیف</dt><dd>− {{ totals.discount|money }}</dd></div>
+        {% endif %}
+        <div><dt>هزینه ارسال</dt><dd>{{ totals.shipping|money if totals.shipping else 'رایگان' }}</dd></div>
+        <div class="cart-summary__total"><dt>مبلغ قابل پرداخت</dt><dd>{{ totals.total|money }}</dd></div>
+      </dl>
+      <a class="link-btn" href="/cart">{{ icon('arrow-left') }} بازگشت به سبد خرید</a>
+    </aside>
+  </div>
+</section>
+{% endblock %}
